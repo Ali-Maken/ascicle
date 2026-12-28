@@ -196,6 +196,16 @@ One code style applies to the framework and the scenes. The example above shows 
 
 One rule bends: "no mutated arguments". Things in a scene move, so a function given to `every_frame` changes the thing it receives. Only things, the scene and the mouse hold changing data. Shading, colour and picture code takes data in and returns results.
 
+## What Belongs in the Framework
+
+Ascicle stays general however many scenes are made with it.
+
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder.
+2. **Two scenes before one feature.** A new feature joins only when at least two different scenes need it, and only in a general form. "Move away from a point" fits, because fish, birds and leaves can use it. "Fish flee from the mouse" does not.
+3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
+
+`LOG.md` names the two scenes behind each new feature. Fixing a mistake in the framework needs no second scene.
+
 ## Testing Strategy
 
 Tests use `unittest`, which comes with Python.
@@ -209,7 +219,7 @@ Tests use `unittest`, which comes with Python.
 
 - **Always**: log what each task taught us in `LOG.md`, follow the code style file, run all tests after each task, restore the terminal on exit.
 - **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
-- **Never**: change the `../coffee/` folder, put terminal codes in a scene, add a framework feature that only one scene needs.
+- **Never**: change the `../coffee/` folder, put terminal codes in a scene, put code for one scene in the framework, add a feature that fewer than two scenes need.
 
 ## Success Criteria
 
@@ -228,6 +238,7 @@ Tests use `unittest`, which comes with Python.
 6. Every scene averages under 67 ms per frame at 200x60 on this Mac.
 7. After Ctrl+C, a kill signal or an error in the user's code, the cursor, colours and typing work normally.
 8. Every file in `ascicle/` is under 200 lines.
+9. The framework follows all three rules in "What Belongs in the Framework". The final judge checks each one.
 
 ## Out of Scope (Deferred)
 

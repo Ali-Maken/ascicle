@@ -23,6 +23,7 @@ Every scene: under 100 lines, only `ascicle` and the standard library, under 67 
 - [x] 13 Solar system: a glowing sun, shaded planets passing in front and behind, stars, clicking a planet does something visible
 - [x] 14 City: a bit far away, rows sliding at different speeds, many lights, a small cruiser on a highway, holding the mouse speeds it up
 - [x] 14b: smooth colours behind every character, and each scene in its own folder
+- [ ] 14c Movements get their own file, once you approve the before and after
 - [ ] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
 - [ ] 16 Mountains: layers fading into the distance, clouds, a lake
 - [ ] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
@@ -31,6 +32,6 @@ Every scene: under 100 lines, only `ascicle` and the standard library, under 67 
 
 ## Phase 5: Final check
 
-- [ ] 19 A fresh judge checks the whole framework, and its findings are fixed
+- [ ] 19 A fresh judge checks the whole framework, and its findings are fixed. The judge also checks the three rules in `SPEC.md`, "What Belongs in the Framework": no scene code inside, every new feature used by two scenes, a small `Thing`
 - [ ] 20 Every success criterion in `SPEC.md` is checked and reported
 - [ ] You make a small scene of your own using only the guide
