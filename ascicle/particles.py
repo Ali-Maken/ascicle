@@ -16,6 +16,8 @@ class Particle:
     size: float
     lifetime: float
     age: float = 0
+    wind_x: float = 0
+    wind_y: float = 0
 
 
 class Particles(Thing):
@@ -33,7 +35,7 @@ class Particles(Thing):
         sway=0,
         size=4,
         growth=0,
-        thickness=0.2,
+        thickness=1,
         colour="grey",
         pushed_by_mouse=False,
         layer=0,
@@ -68,7 +70,8 @@ class Particles(Thing):
         self.is_flowing = True
         longest_lifetime = max(self.lifetime) if isinstance(self.lifetime, tuple) else self.lifetime
         for _ in range(60):
-            self.flow(place, longest_lifetime / 60, mouse_path=[])
+            self.give_birth(place, longest_lifetime / 60)
+            self.alive = move_particles(self.alive, self, place.scale, longest_lifetime / 60)
 
     def give_birth(self, place, seconds):
         self.births_due += self.per_second * seconds
@@ -90,7 +93,8 @@ def new_particle(source, place):
 
 
 def pick_value(value):
-    if isinstance(value, tuple):
+    is_range = isinstance(value, tuple)
+    if is_range:
         return random.uniform(*value)
     return value
 
@@ -107,14 +111,16 @@ def move_particles(particles, source, scale, seconds):
 
 def move_particle(particle, source, scale, seconds):
     sway = source.sway * scale * math.cos(particle.age * 2)
+    wind_left = math.exp(-seconds)
     return replace(
         particle,
-        x=particle.x + (particle.speed_x + sway) * seconds,
-        y=particle.y + particle.speed_y * seconds,
-        speed_x=particle.speed_x * math.exp(-seconds),
-        speed_y=particle.speed_y * math.exp(-0.35 * seconds) + source.gravity * scale * seconds,
+        x=particle.x + (particle.speed_x + particle.wind_x + sway) * seconds,
+        y=particle.y + (particle.speed_y + particle.wind_y) * seconds,
+        speed_y=particle.speed_y + source.gravity * scale * seconds,
         size=particle.size + source.growth * scale * seconds,
         age=particle.age + seconds,
+        wind_x=particle.wind_x * wind_left,
+        wind_y=particle.wind_y * wind_left,
     )
 
 
@@ -127,28 +133,28 @@ def push_particles(particles, mouse_path, scale):
 def push_particle(particle, start, end, scale):
     start_x, start_y = start
     end_x, end_y = end
-    distance = math.hypot(particle.x - end_x, particle.y - end_y) / (18 * scale)
+    reach = 18 * scale
+    distance = math.hypot(particle.x - end_x, particle.y - end_y) / reach
     is_out_of_reach = distance >= 1
     if is_out_of_reach:
         return particle
 
     push = 3 * fade_towards_edge(distance)
-    return replace(
-        particle,
-        speed_x=particle.speed_x + push * limit(end_x - start_x, 10 * scale),
-        speed_y=push_without_turning_back(particle.speed_y, push * limit(end_y - start_y, 10 * scale)),
-    )
+    strongest_push = 10 * scale
+    wind_x = particle.wind_x + push * limit(end_x - start_x, strongest_push)
+    wind_y = particle.wind_y + push * limit(end_y - start_y, strongest_push)
+    return replace(particle, wind_x=wind_x, wind_y=wind_without_turning_back(wind_y, particle.speed_y))
 
 
 def limit(movement, largest):
     return max(-largest, min(movement, largest))
 
 
-def push_without_turning_back(speed, push):
-    is_rising = speed < 0
-    is_falling = speed > 0
+def wind_without_turning_back(wind_y, speed_y):
+    is_rising = speed_y < 0
+    is_falling = speed_y > 0
     if is_rising:
-        return min(speed + push, 0)
+        return min(wind_y, -speed_y)
     if is_falling:
-        return max(speed + push, 0)
-    return push
+        return max(wind_y, -speed_y)
+    return wind_y

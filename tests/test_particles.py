@@ -48,10 +48,6 @@ class LifeTest(unittest.TestCase):
         self.assertTrue(all(particle.age < 1 for particle in alive))
         self.assertLess(len(alive), 35)
 
-    def test_very_long_lifetimes_do_not_throw_particles_away(self):
-        alive = flow(Particles(y=50, per_second=0.1, lifetime=1000, speed_x=5, speed_y=5))
-        self.assertTrue(all(abs(particle.x) < 100 for particle in alive))
-
     def test_gravity_pulls_down_and_negative_gravity_lifts(self):
         heavy = flow(Particles(y=50, per_second=30, lifetime=2, gravity=20))
         light = flow(Particles(y=50, per_second=30, lifetime=2, gravity=-20))

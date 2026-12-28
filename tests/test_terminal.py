@@ -83,6 +83,10 @@ class TerminalTest(unittest.TestCase):
         output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGTERM)
         self.assert_terminal_is_restored(output, are_settings_restored)
 
+    def test_ctrl_backslash_restores_the_terminal(self):
+        output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGQUIT)
+        self.assert_terminal_is_restored(output, are_settings_restored)
+
     def test_error_restores_the_terminal_and_is_shown_afterwards(self):
         output, are_settings_restored = play_in_terminal(BREAK_WHILE_PLAYING)
         self.assert_terminal_is_restored(output, are_settings_restored)

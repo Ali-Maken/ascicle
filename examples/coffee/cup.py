@@ -5,11 +5,11 @@ from ascicle import Drawn, Group, Ring, light_from_upper_left
 
 def make_cup():
     cup = Group(y=50, scale=0.8)
-    cup.add(Drawn(saucer_light, y=37, width=120, height=28, colour="cream"))
+    cup.add(Drawn(saucer_light, y=37, width=120, height=28, colour="cream", still=True))
     cup.add(Ring(x=39, y=17, width=36, height=36, thickness=9, colour="cream"))
-    cup.add(Drawn(body_light, y=22.5, width=74, height=45, colour="cream"))
-    cup.add(Drawn(rim_light, width=74, height=21, colour="cream"))
-    cup.add(Drawn(coffee_light, width=60, height=16, colour="brown"))
+    cup.add(Drawn(body_light, y=22.5, width=74, height=45, colour="cream", still=True))
+    cup.add(Drawn(rim_light, width=74, height=21, colour="cream", still=True))
+    cup.add(Drawn(coffee_light, width=60, height=16, colour="brown", still=True))
     return cup
 
 

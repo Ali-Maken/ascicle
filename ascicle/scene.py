@@ -18,6 +18,8 @@ class Scene:
         self.view = View(columns, rows)
         self.left = self.view.x_of(-0.5)
         self.right = self.view.x_of(columns - 0.5)
+        self.top = self.view.y_of(-0.5)
+        self.bottom = self.view.y_of(rows - 0.5)
         self.mouse = Mouse()
         self.things = []
         self.drawings = {}
@@ -32,7 +34,8 @@ class Scene:
 
     def play(self):
         frame_number = read_frame_number()
-        if frame_number is not None:
+        is_one_frame_wanted = frame_number is not None
+        if is_one_frame_wanted:
             self.print_frame(frame_number)
             return
 
@@ -63,7 +66,8 @@ class Scene:
 
     def move_particles(self):
         for thing, place in find_visible_things(self.things, Place()):
-            if isinstance(thing, Particles):
+            is_particles = isinstance(thing, Particles)
+            if is_particles:
                 thing.flow(place, self.seconds, self.mouse.path)
 
     def to_text(self, coloured=False):

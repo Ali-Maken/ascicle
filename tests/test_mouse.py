@@ -43,15 +43,15 @@ class PushTest(unittest.TestCase):
 
     def test_mouse_pushes_nearby_particles_the_way_it_moves(self):
         alive = self.sweep_right(pushed_by_mouse=True)
-        self.assertTrue(all(particle.speed_x > 5 for particle in alive))
+        self.assertTrue(all(particle.wind_x > 5 for particle in alive))
 
     def test_particles_ignore_the_mouse_unless_asked(self):
         alive = self.sweep_right()
-        self.assertTrue(all(particle.speed_x == 0 for particle in alive))
+        self.assertTrue(all(particle.wind_x == 0 for particle in alive))
 
     def test_particles_out_of_reach_are_not_pushed(self):
         alive = self.sweep_right(pushed_by_mouse=True, x=60)
-        self.assertTrue(all(particle.speed_x == 0 for particle in alive))
+        self.assertTrue(all(particle.wind_x == 0 for particle in alive))
 
     def test_resting_mouse_pushes_nothing(self):
         particles = Particles(y=50, per_second=30, lifetime=2, pushed_by_mouse=True)
@@ -61,7 +61,7 @@ class PushTest(unittest.TestCase):
         scene.move(1 / 15)
         scene.mouse.follow([])
         scene.move(1 / 15)
-        self.assertTrue(all(particle.speed_x == 0 for particle in particles.alive))
+        self.assertTrue(all(particle.wind_x == 0 for particle in particles.alive))
 
     def test_steam_pushed_down_does_not_start_falling(self):
         particles = Particles(y=50, per_second=30, lifetime=2, speed_y=-5, pushed_by_mouse=True)
@@ -69,7 +69,7 @@ class PushTest(unittest.TestCase):
         scene.add(particles)
         scene.mouse.follow([(0, 40), (0, 50)])
         scene.move(1 / 15)
-        self.assertTrue(all(particle.speed_y <= 0 for particle in particles.alive))
+        self.assertTrue(all(particle.speed_y + particle.wind_y <= 0 for particle in particles.alive))
 
     def test_still_particles_can_be_pushed_up(self):
         particles = Particles(y=50, per_second=30, lifetime=2, pushed_by_mouse=True)
@@ -77,4 +77,4 @@ class PushTest(unittest.TestCase):
         scene.add(particles)
         scene.mouse.follow([(0, 60), (0, 50)])
         scene.move(1 / 15)
-        self.assertTrue(all(particle.speed_y < 0 for particle in particles.alive))
+        self.assertTrue(all(particle.wind_y < 0 for particle in particles.alive))

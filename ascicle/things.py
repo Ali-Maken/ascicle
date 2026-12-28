@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 
 class Thing:
+    still = True
+
     def __init__(self, x, y, layer, scale=1, flipped=False):
         self.x = x
         self.y = y
@@ -47,7 +49,8 @@ def find_visible_things(things, outer_place):
     visible_things = []
     for thing in sorted(things, key=lambda thing: thing.layer):
         place = place_inside(thing, outer_place)
-        if isinstance(thing, Group):
+        is_group = isinstance(thing, Group)
+        if is_group:
             visible_things += find_visible_things(thing.things, place)
         else:
             visible_things.append((thing, place))

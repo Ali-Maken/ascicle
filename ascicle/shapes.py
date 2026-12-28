@@ -13,6 +13,8 @@ class Backdrop(Thing):
 
 
 class Shape(Thing):
+    has_two_sides = False
+
     def __init__(self, x=0, y=0, width=10, height=10, colour="grey", brightness=1, layer=0):
         super().__init__(x, y, layer)
         self.width = width
@@ -50,7 +52,7 @@ class Ring(Shape):
         right = x / (self.width / 2)
         down = y / (self.height / 2)
         distance = math.hypot(right, down)
-        half_thickness = self.thickness / self.width
+        half_thickness = min(self.thickness / self.width, 0.5)
         is_in_hole_or_outside = distance <= 1 - 2 * half_thickness or distance >= 1
         if is_in_hole_or_outside:
             return 0
@@ -60,6 +62,9 @@ class Ring(Shape):
 
 
 class Drawn(Shape):
-    def __init__(self, light_at, x=0, y=0, width=10, height=10, colour="grey", brightness=1, layer=0):
+    has_two_sides = True
+
+    def __init__(self, light_at, x=0, y=0, width=10, height=10, colour="grey", brightness=1, layer=0, still=False):
         super().__init__(x, y, width, height, colour, brightness, layer)
         self.light_at = light_at
+        self.still = still

@@ -10,7 +10,7 @@ from contextlib import contextmanager
 @contextmanager
 def full_screen():
     ignore_ctrl_z()
-    treat_kill_like_ctrl_c()
+    stop_cleanly_when_killed()
     normal_input = termios.tcgetattr(sys.stdin)
     try:
         open_screen()
@@ -25,8 +25,9 @@ def ignore_ctrl_z():
     signal.signal(signal.SIGTSTP, signal.SIG_IGN)
 
 
-def treat_kill_like_ctrl_c():
+def stop_cleanly_when_killed():
     signal.signal(signal.SIGTERM, signal.default_int_handler)
+    signal.signal(signal.SIGQUIT, signal.default_int_handler)
 
 
 def open_screen():
