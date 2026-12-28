@@ -5,9 +5,10 @@ import time
 from ascicle.picture.picture import draw_changed_things, find_front_thing, picture_to_text, stack_drawings
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
-from ascicle.terminal.screen import full_screen, read_input, show_on_screen
+from ascicle.terminal.screen import check_terminal, full_screen, read_input, show_on_screen
+from ascicle.things.mistakes import check_is_inside, check_thing
 from ascicle.things.particles import Particles
-from ascicle.things.thing import Place, find_visible_things, find_with_groups
+from ascicle.things.thing import Place, Thing, find_visible_things, find_with_groups
 
 FRAME_TIME = 1 / 15
 
@@ -27,9 +28,11 @@ class Scene:
         self.time = 0
 
     def add(self, thing):
+        check_thing(thing, Thing)
         self.things.append(thing)
 
     def remove(self, thing):
+        check_is_inside(thing, self.things)
         self.things.remove(thing)
 
     def play(self):
@@ -39,8 +42,14 @@ class Scene:
             self.print_frame(frame_number)
             return
 
+        self.rehearse()
+        check_terminal()
         with full_screen():
             self.animate()
+
+    def rehearse(self):
+        self.move(FRAME_TIME)
+        self.to_text()
 
     def print_frame(self, frame_number):
         for _ in range(frame_number):

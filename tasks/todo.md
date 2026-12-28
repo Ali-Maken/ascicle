@@ -12,13 +12,7 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 - [x] 8c: installing, and tidy folders
 - [x] 9: hovering and clicking
 - [x] 10 and 11: glow, rough surfaces, polygons
-
-## Phase 3: Finish the parts
-
-### [ ] Task 12: Explain mistakes in plain words
-
-- [ ] A wrong colour, a backwards range, a list instead of a range, or adding something that is not a thing gives one plain sentence.
-- [ ] Mistakes in the user's own functions show up before the screen opens.
+- [x] 12: mistakes explained in plain words
 
 ## Phase 4: Scenes
 

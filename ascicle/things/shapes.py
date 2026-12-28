@@ -1,12 +1,16 @@
 import copy
 import math
 
+from ascicle.picture.colours import check_colour
 from ascicle.picture.light import light_from_upper_left
+from ascicle.things.mistakes import check_polygon
 from ascicle.things.thing import Thing
 
 
 class Backdrop(Thing):
     def __init__(self, top="black", bottom="navy", brightness=0.35, layer=-100):
+        check_colour(top)
+        check_colour(bottom)
         super().__init__(x=0, y=0, layer=layer)
         self.top = top
         self.bottom = bottom
@@ -15,6 +19,7 @@ class Backdrop(Thing):
 
 class Shape(Thing):
     def __init__(self, x=0, y=0, width=10, height=10, colour="grey", brightness=1, glow=0, grain=0, layer=0):
+        check_colour(colour)
         super().__init__(x, y, layer)
         self.width = width
         self.height = height
@@ -85,6 +90,7 @@ class Box(Shape):
 
 class Polygon(Shape):
     def __init__(self, points, **settings):
+        check_polygon(points, settings)
         super().__init__(**settings)
         self.points = tuple(points)
 

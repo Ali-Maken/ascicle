@@ -3,7 +3,9 @@ import math
 import random
 from dataclasses import dataclass, replace
 
+from ascicle.picture.colours import check_colour
 from ascicle.picture.light import fade_towards_edge
+from ascicle.things.mistakes import check_range
 from ascicle.things.thing import Thing
 
 
@@ -40,6 +42,11 @@ class Particles(Thing):
         pushed_by_mouse=False,
         layer=0,
     ):
+        check_colour(colour)
+        check_range("lifetime", lifetime)
+        check_range("speed_x", speed_x)
+        check_range("speed_y", speed_y)
+        check_range("size", size)
         super().__init__(x, y, layer)
         self.width = width
         self.height = height

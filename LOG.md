@@ -5,7 +5,6 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 ## Next
 
 - Clicking, glow, rough surfaces and polygons, then the solar system and city.
-- Wrong settings, such as `lifetime=[3, 5]`, still give confusing errors (Task 14).
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
@@ -15,6 +14,11 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Task 12: Mistakes
+
+- Found: 12 common mistakes gave confusing errors or none. Improved: each gets one plain sentence, often with the fix.
+- Found: errors in your own functions flashed past after the screen opened. Improved: one frame is rehearsed first.
 
 ## Tasks 10 and 11: Glow, grain and polygons
 

@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from ascicle.things.mistakes import check_function, check_is_inside, check_thing
+
 
 class Thing:
     still = True
@@ -15,9 +17,11 @@ class Thing:
         self.click_functions = []
 
     def every_frame(self, function):
+        check_function(function)
         self.movements.append(function)
 
     def on_click(self, function):
+        check_function(function)
         self.click_functions.append(function)
 
     def move(self, scene):
@@ -35,10 +39,12 @@ class Group(Thing):
         self.things = []
 
     def add(self, thing):
+        check_thing(thing, Thing)
         thing.group = self
         self.things.append(thing)
 
     def remove(self, thing):
+        check_is_inside(thing, self.things)
         self.things.remove(thing)
 
     def move(self, scene):

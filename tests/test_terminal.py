@@ -27,12 +27,14 @@ print("mouse was right of the middle:", scene.mouse.x > 0)
 BREAK_WHILE_PLAYING = """
 from ascicle import Ball, Scene
 
-class BrokenBall(Ball):
-    def light_at(self, x, y):
+def break_later(ball, scene):
+    if scene.time > 0.3:
         raise ValueError("my mistake")
 
 scene = Scene()
-scene.add(BrokenBall(y=50))
+ball = Ball(y=50)
+ball.every_frame(break_later)
+scene.add(ball)
 scene.play()
 """
 

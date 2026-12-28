@@ -1,7 +1,23 @@
+import difflib
+
+
 def find_colours(colour):
+    check_colour(colour)
     if isinstance(colour, str):
         return NAMED_COLOURS[colour]
     return colour
+
+
+def check_colour(colour):
+    is_number = isinstance(colour, int)
+    if is_number:
+        raise TypeError(f"Put an exact colour in a list: colour=[{colour}], not colour={colour}.")
+
+    is_unknown_name = isinstance(colour, str) and colour not in NAMED_COLOURS
+    if is_unknown_name:
+        similar_names = difflib.get_close_matches(colour, NAMED_COLOURS, n=1, cutoff=0.5)
+        suggestion = f'Did you mean "{similar_names[0]}"?' if similar_names else f"Choose from {', '.join(NAMED_COLOURS)}."
+        raise ValueError(f'There is no colour called "{colour}". {suggestion}')
 
 
 NAMED_COLOURS = {

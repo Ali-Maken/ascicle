@@ -7,6 +7,12 @@ import tty
 from contextlib import contextmanager
 
 
+def check_terminal():
+    has_terminal = sys.stdin.isatty() and sys.stdout.isatty()
+    if not has_terminal:
+        raise RuntimeError("Playing needs a terminal window. To print one frame instead, add --frame 30.")
+
+
 @contextmanager
 def full_screen():
     ignore_ctrl_z()
