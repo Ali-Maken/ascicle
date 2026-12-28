@@ -27,9 +27,10 @@ class Scene:
         self.seconds = 0
         self.time = 0
 
-    def add(self, thing):
-        check_thing(thing, Thing)
-        self.things.append(thing)
+    def add(self, *things):
+        for thing in things:
+            check_thing(thing, Thing)
+            self.things.append(thing)
 
     def remove(self, thing):
         check_is_inside(thing, self.things)

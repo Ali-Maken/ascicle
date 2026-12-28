@@ -120,6 +120,16 @@ class OrbitTest(unittest.TestCase):
         self.assertAlmostEqual(moon.x, earth.x - 5)
 
 
+class AddSeveralTest(unittest.TestCase):
+    def test_scene_and_group_take_several_things_at_once(self):
+        first, second = Ball(x=-30, y=50), Ball(x=30, y=50)
+        scene, group = make_scene(), Group()
+        scene.add(first, second)
+        group.add(first, second)
+        self.assertEqual(scene.things, [first, second])
+        self.assertEqual(group.things, [first, second])
+
+
 class WrapAroundTest(unittest.TestCase):
     def test_leaving_one_side_comes_back_on_the_other(self):
         scene = make_scene()

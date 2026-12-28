@@ -60,11 +60,11 @@ See every colour with `python -m ascicle`:
 
 - black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
-- fire and ocean, which change colour from dark to bright
+- fire, ocean and earth, which change colour from dark to bright. Earth has seas and land when you add `grain=0.5`
 
 Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and the shade of the colour.
 
-For exact colours, give a list of terminal numbers from dark to bright: `colour=[18, 26, 33, 71, 255]`. With `grain`, such a list makes a planet with seas, land and ice.
+For exact colours, give a list of terminal numbers from dark to bright: `colour=[52, 124, 203]`.
 
 ## Move things
 
@@ -85,8 +85,8 @@ scene.play()
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
-- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0.5` begins half way round.
-- `scene.remove(ball)` takes it away.
+- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind.
+- `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
 - A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
 
 ## Group things
@@ -255,14 +255,15 @@ from ascicle import Ball, Scene, Stars
 
 scene = Scene()
 sun = Ball(y=50, width=30, height=30, colour="fire", glow=20)
-earth = Ball(width=14, height=14, colour="ocean", grain=0.5, lit_by=sun)
+earth = Ball(width=14, height=14, colour="earth", grain=0.5, lit_by=sun)
 earth.orbit(around=sun, width=110, height=40, seconds=20)
 moon = Ball(width=4, height=4, lit_by=sun)
 moon.orbit(around=earth, width=24, height=10, seconds=5)
-for thing in (Stars(), sun, earth, moon):
-    scene.add(thing)
+scene.add(Stars(), sun, earth, moon)
 scene.play()
 ```
+
+A ring such as Saturn's is many small balls, each with its own `start`. See `examples/solar_system.py`.
 
 **Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` with `flat=True` is the cheapest.
 

@@ -55,10 +55,11 @@ class Group(Thing):
         super().__init__(x, y, layer, scale, flipped)
         self.things = []
 
-    def add(self, thing):
-        check_thing(thing, Thing)
-        thing.group = self
-        self.things.append(thing)
+    def add(self, *things):
+        for thing in things:
+            check_thing(thing, Thing)
+            thing.group = self
+            self.things.append(thing)
 
     def remove(self, thing):
         check_is_inside(thing, self.things)

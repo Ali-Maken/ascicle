@@ -5,7 +5,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 ## Next
 
 - Simpler code for the solar system and city, then the aquarium and mountains.
-- Ideas: ready-made objects, stripes and spots, smoother large areas.
+- Ideas: ready-made objects, a ring that passes behind its planet, stripes and spots, smoother large areas.
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
@@ -29,6 +29,7 @@ Two builders used only the guide. Both scenes looked great, but both needed thei
 - Found: everyone wrote stars and "come back on the other side" by hand. Improved: `Stars` and `scene.wrap_around`.
 - Found: a sliding city took 54 ms per frame. Improved: 15 ms, because flat boxes are filled in one go.
 - Found: things coming back on the other side slowly drifted together. Improved: they keep their distance.
+- Found: the rewritten solar system still repeated itself. Improved: `scene.add(sun, earth, moon)` and an `earth` colour.
 - Found: 15 things the guide did not say. Improved: they are in, with four recipes.
 
 ## Task 12: Mistakes
