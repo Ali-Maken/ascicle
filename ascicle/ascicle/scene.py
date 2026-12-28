@@ -101,7 +101,7 @@ class Scene:
         for thing, place in find_visible_things(self.things, Place()):
             is_particles = isinstance(thing, Particles)
             if is_particles:
-                thing.flow(place, self.seconds, self.mouse.path)
+                thing.flow(place, self.pace * self.seconds, self.mouse.path)
 
     def to_text(self, coloured=False):
         self.drawings = draw_changed_things(self.things, self.view, self.drawings)

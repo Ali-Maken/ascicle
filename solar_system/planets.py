@@ -1,4 +1,4 @@
-from ascicle import Ball, Group, Ring
+from ascicle import Ball, Group, Ring, orbit
 
 
 def make_planet(size, colour, sun):
@@ -16,7 +16,7 @@ def add_stripes(planet, sun):
 def add_ring_of_pebbles(planet, sun, scene):
     for number in range(80):
         pebble = Ball(width=3, height=3, colour="cream", lit_by=sun)
-        pebble.orbit(around=planet, width=40, height=10, seconds=30, start=number / 80)
+        orbit(pebble, around=planet, width=40, height=10, seconds=30, start=number / 80)
         scene.add(pebble)
 
 

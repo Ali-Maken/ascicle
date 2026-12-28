@@ -43,17 +43,26 @@ def play_in_terminal(code, stop_signal=None, mouse_signals=b""):
     controller, terminal = pty.openpty()
     settings_before = termios.tcgetattr(terminal)
     process = subprocess.Popen([sys.executable, "-c", code], stdin=terminal, stdout=terminal, stderr=terminal)
-    output = read_for(controller, seconds=0.7)
+    output = read_until_the_scene_opens(controller)
+    output += read_for(controller, seconds=0.5)
     os.write(controller, mouse_signals)
     output += read_for(controller, seconds=0.3)
     if stop_signal:
         process.send_signal(stop_signal)
     output += read_for(controller, seconds=0.5)
-    process.wait(timeout=3)
+    process.wait(timeout=10)
     settings_after = termios.tcgetattr(terminal)
     os.close(controller)
     os.close(terminal)
     return output, settings_before == settings_after
+
+
+def read_until_the_scene_opens(controller):
+    output = ""
+    latest = time.monotonic() + 10
+    while "\033[?1049h" not in output and time.monotonic() < latest:
+        output += read_for(controller, seconds=0.05)
+    return output
 
 
 def read_for(controller, seconds):

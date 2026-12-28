@@ -1,6 +1,6 @@
 import unittest
 
-from ascicle import Backdrop, Ball, Box, Group, Scene
+from ascicle import Backdrop, Ball, Box, Group, Scene, bob, orbit, slide
 from tests.helpers import make_scene, print_things, read_letter_colours
 
 RED = [196]
@@ -88,7 +88,7 @@ class MovementTest(unittest.TestCase):
 class OrbitTest(unittest.TestCase):
     def test_orbit_circles_and_comes_back(self):
         sun, earth = Ball(x=5, y=50), Ball()
-        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        orbit(earth, around=sun, width=60, height=20, seconds=4)
         scene = make_scene()
         scene.add(sun)
         scene.add(earth)
@@ -100,7 +100,7 @@ class OrbitTest(unittest.TestCase):
 
     def test_near_side_is_in_front_and_larger(self):
         sun, earth = Ball(y=50), Ball(scale=2)
-        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        orbit(earth, around=sun, width=60, height=20, seconds=4)
         scene = make_scene()
         scene.add(sun)
         scene.add(earth)
@@ -115,8 +115,8 @@ class OrbitTest(unittest.TestCase):
 
     def test_moon_follows_a_moving_planet(self):
         sun, earth, moon = Ball(y=50), Ball(), Ball()
-        earth.orbit(around=sun, width=60, height=20, seconds=4)
-        moon.orbit(around=earth, width=10, height=4, seconds=1, start=0.5)
+        orbit(earth, around=sun, width=60, height=20, seconds=4)
+        orbit(moon, around=earth, width=10, height=4, seconds=1, start=0.5)
         scene = make_scene()
         for thing in (sun, earth, moon):
             scene.add(thing)
@@ -126,7 +126,7 @@ class OrbitTest(unittest.TestCase):
 
     def test_negative_seconds_circles_the_other_way(self):
         sun, earth = Ball(y=50), Ball()
-        earth.orbit(around=sun, width=60, height=20, seconds=-4)
+        orbit(earth, around=sun, width=60, height=20, seconds=-4)
         scene = make_scene()
         scene.add(sun, earth)
         scene.move(1)
@@ -134,7 +134,7 @@ class OrbitTest(unittest.TestCase):
 
     def test_pace_slows_and_stops_an_orbit(self):
         sun, earth = Ball(y=50), Ball()
-        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        orbit(earth, around=sun, width=60, height=20, seconds=4)
         scene = make_scene()
         scene.add(sun, earth)
         scene.pace = 0.5
@@ -148,7 +148,7 @@ class OrbitTest(unittest.TestCase):
 class BobTest(unittest.TestCase):
     def test_bobs_up_and_down_around_its_own_place(self):
         boat = Ball(y=50)
-        boat.bob(height=4, seconds=4)
+        bob(boat, height=4, seconds=4)
         scene = make_scene()
         scene.add(boat)
         scene.move(1)
@@ -172,7 +172,7 @@ class AddSeveralTest(unittest.TestCase):
 class SlideTest(unittest.TestCase):
     def test_slides_at_its_speed_and_comes_back_after_the_loop(self):
         house = Ball(x=-140)
-        house.slide(speed=-20, loop=300)
+        slide(house, speed=-20, loop=300)
         scene = make_scene()
         scene.add(house)
         scene.move(0.25)
@@ -182,7 +182,7 @@ class SlideTest(unittest.TestCase):
 
     def test_pace_slows_and_stops_everything_that_slides(self):
         house = Ball()
-        house.slide(speed=20)
+        slide(house, speed=20)
         scene = make_scene()
         scene.add(house)
         scene.pace = 0.5
@@ -194,26 +194,12 @@ class SlideTest(unittest.TestCase):
 
     def test_speed_can_change_on_the_way(self):
         car = Ball()
-        car.slide(speed=20)
+        slide(car, speed=20)
         scene = make_scene()
         scene.add(car)
         car.speed = -10
         scene.move(1)
         self.assertAlmostEqual(car.x, -10)
-
-
-class BlinkTest(unittest.TestCase):
-    def test_blinks_between_its_own_brightness_and_half(self):
-        light = Ball(brightness=0.8)
-        light.blink(seconds=2)
-        scene = make_scene()
-        scene.add(light)
-        scene.move(0.5)
-        self.assertAlmostEqual(light.brightness, 0.8)
-        scene.move(1)
-        self.assertAlmostEqual(light.brightness, 0.4)
-        scene.move(1)
-        self.assertAlmostEqual(light.brightness, 0.8)
 
 
 class WrapAroundTest(unittest.TestCase):

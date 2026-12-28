@@ -1,4 +1,4 @@
-from ascicle import Ball, Box, Group, Particles, Text
+from ascicle import Ball, Box, Group, Particles, Text, slide
 
 
 def add_highway(scene):
@@ -10,7 +10,7 @@ def add_highway(scene):
 def add_lines(scene):
     for x in range(-150, 150, 15):
         line = Text("----", x=x, y=93, colour="cream", layer=4)
-        line.slide(speed=-25)
+        slide(line, speed=-25)
         scene.add(line)
 
 
@@ -19,7 +19,7 @@ def add_lamps(scene):
         lamp = Group(x=x, y=90, layer=3)
         lamp.add(Box(y=-7, width=1, height=14, colour="grey", flat=True, brightness=0.5))
         lamp.add(Ball(x=1, y=-14, width=3, height=2, colour="yellow", glow=9))
-        lamp.slide(speed=-25)
+        slide(lamp, speed=-25)
         scene.add(lamp)
 
 

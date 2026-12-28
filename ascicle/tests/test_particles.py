@@ -95,6 +95,16 @@ class DrawingTest(unittest.TestCase):
 
 
 class SpeedTest(unittest.TestCase):
+    def test_pace_slows_particles_too(self):
+        particles = Particles(per_second=30, lifetime=4, speed_x=30)
+        scene = make_scene()
+        scene.add(particles)
+        scene.move(1 / 15)
+        scene.pace = 0
+        places_before = [particle.x for particle in particles.alive]
+        scene.move(1)
+        self.assertEqual([particle.x for particle in particles.alive], places_before)
+
     def test_particles_travel_at_the_speed_they_are_given(self):
         particles = Particles(per_second=30, lifetime=4, speed_x=30, speed_y=10)
         scene = make_scene()

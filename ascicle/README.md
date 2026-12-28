@@ -63,7 +63,7 @@ See every colour with `python -m ascicle`:
 - midnight blue, midnight teal, midnight red, midnight purple, midnight grey, which stay dark however bright the light, for walls and roads at night
 - haze, for things far away
 - moonlight, for a moon with `glow=40` that shines softly into a dark sky
-- fire, ocean and earth, which change colour from dark to bright. Earth has seas and land when you add `grain=0.5`
+- fire and ocean, which change colour from dark to bright
 
 Light decides three things at once: the character, from `.` through `:-=+*#%` to `@`, the shade of its colour, and a darker shade that fills the space behind it. That is why a scene looks like a photo from afar.
 
@@ -89,12 +89,12 @@ scene.play()
 ```
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
-- `house.slide(speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. Change `house.speed` whenever you like.
-- `scene.pace = 0.5` halves the speed of everything that slides or orbits, and 0 stops it.
-- `boat.bob(height=2, seconds=2)` moves gently up and down.
-- `light.blink(seconds=2)` makes a shape blink.
+- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. Change `house.speed` whenever you like.
+- `scene.pace = 0.5` halves the speed of particles and of everything that slides or orbits, and 0 stops it.
+- `bob(boat, height=2, seconds=2)` moves gently up and down.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
-- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
+- `orbit(earth, around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
+- `slide`, `orbit` and `bob` are ready-made movements: `from ascicle import bob, orbit, slide`. Make your own the same way, with `every_frame`.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
 - A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
 
@@ -230,13 +230,13 @@ scene.play()
 **A street that slides past, like in old cartoons**
 
 ```python
-from ascicle import Backdrop, Box, Scene
+from ascicle import Backdrop, Box, Scene, slide
 
 
 def add_row(scene, speed, height, colour):
     for x in range(-150, 150, 30):
         house = Box(x=x, y=100 - height / 2, width=22, height=height, colour=colour, flat=True, brightness=0.8)
-        house.slide(speed)
+        slide(house, speed)
         scene.add(house)
 
 
@@ -253,14 +253,14 @@ Far rows move slowly and near rows quickly, which makes a flat picture look deep
 **A planet lit by its sun**
 
 ```python
-from ascicle import Ball, Scene, Stars
+from ascicle import Ball, Scene, Stars, orbit
 
 scene = Scene()
 sun = Ball(y=50, width=30, height=30, colour="fire", glow=20)
-earth = Ball(width=14, height=14, colour="earth", grain=0.5, lit_by=sun)
-earth.orbit(around=sun, width=110, height=40, seconds=20)
+earth = Ball(width=14, height=14, colour="blue", grain=0.5, lit_by=sun)
+orbit(earth, around=sun, width=110, height=40, seconds=20)
 moon = Ball(width=4, height=4, lit_by=sun)
-moon.orbit(around=earth, width=24, height=10, seconds=5)
+orbit(moon, around=earth, width=24, height=10, seconds=5)
 scene.add(Stars(), sun, earth, moon)
 scene.play()
 ```

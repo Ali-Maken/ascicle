@@ -1,6 +1,6 @@
 import random
 
-from ascicle import Box, Group, Text
+from ascicle import Box, Group, Text, slide
 
 
 def add_buildings(scene):
@@ -13,7 +13,7 @@ def add_row(scene, colours, brightness, tallest, speed):
     for x in range(-150, 150, 10):
         height = random.randint(tallest // 2, tallest)
         tower = make_tower(x, height, random.choice(colours), brightness * random.uniform(0.7, 1))
-        tower.slide(speed)
+        slide(tower, speed)
         scene.add(tower)
 
 

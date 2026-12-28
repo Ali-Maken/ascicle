@@ -3,6 +3,7 @@ from typing import NamedTuple
 
 from ascicle.picture.colours import add_light, pick_by_light, pick_colour, red_green_blue
 from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part, fill_cell
+from ascicle.things.shapes import Shape
 from ascicle.things.thing import Place, find_visible_things
 
 
@@ -15,7 +16,8 @@ class Drawing(NamedTuple):
 def draw_changed_things(things, view, old_drawings):
     drawings = {}
     for thing, place in find_visible_things(things, Place()):
-        thing.face_the_light()
+        if isinstance(thing, Shape):
+            thing.face_the_light()
         drawing = old_drawings.get((thing, place))
         if has_changed(thing, drawing):
             drawing = Drawing(
