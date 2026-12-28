@@ -4,7 +4,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- Simpler code for the solar system and city, then the aquarium and mountains.
+- The aquarium and mountains, then the train and autumn.
 - Ideas: ready-made objects, a ring that passes behind its planet, stripes and spots, smoother large areas.
 - A faint line shows above some bright edges against the sky.
 
@@ -32,6 +32,8 @@ Two builders used only the guide. Both scenes looked great, but both needed thei
 - Found: the rewritten solar system still repeated itself. Improved: `scene.add(sun, earth, moon)` and an `earth` colour.
 - Found: skies looked speckled. Improved: colours melt into each other, and a sky can have a `middle` colour.
 - Found: glow covered what was behind it. Improved: it mixes in, so a lamp lights up the wall behind it.
+- Found: sliding, stopping and blinking were written by hand. Improved: `house.slide(speed=-10)`, `scene.pace` and `light.blink()`.
+- Found: dark walls needed colour numbers. Improved: `midnight blue` and friends, and `haze` for far away.
 - Found: 15 things the guide did not say. Improved: they are in, with four recipes.
 
 ## Task 12: Mistakes

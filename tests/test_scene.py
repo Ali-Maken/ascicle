@@ -130,6 +130,53 @@ class AddSeveralTest(unittest.TestCase):
         self.assertEqual(group.things, [first, second])
 
 
+class SlideTest(unittest.TestCase):
+    def test_slides_at_its_speed_and_comes_back_after_the_loop(self):
+        house = Ball(x=-140)
+        house.slide(speed=-20, loop=300)
+        scene = make_scene()
+        scene.add(house)
+        scene.move(0.25)
+        self.assertAlmostEqual(house.x, -145)
+        scene.move(0.5)
+        self.assertAlmostEqual(house.x, 145)
+
+    def test_pace_slows_and_stops_everything_that_slides(self):
+        house = Ball()
+        house.slide(speed=20)
+        scene = make_scene()
+        scene.add(house)
+        scene.pace = 0.5
+        scene.move(1)
+        self.assertAlmostEqual(house.x, 10)
+        scene.pace = 0
+        scene.move(1)
+        self.assertAlmostEqual(house.x, 10)
+
+    def test_speed_can_change_on_the_way(self):
+        car = Ball()
+        car.slide(speed=20)
+        scene = make_scene()
+        scene.add(car)
+        car.speed = -10
+        scene.move(1)
+        self.assertAlmostEqual(car.x, -10)
+
+
+class BlinkTest(unittest.TestCase):
+    def test_blinks_between_its_own_brightness_and_half(self):
+        light = Ball(brightness=0.8)
+        light.blink(seconds=2)
+        scene = make_scene()
+        scene.add(light)
+        scene.move(0.5)
+        self.assertAlmostEqual(light.brightness, 0.8)
+        scene.move(1)
+        self.assertAlmostEqual(light.brightness, 0.4)
+        scene.move(1)
+        self.assertAlmostEqual(light.brightness, 0.8)
+
+
 class WrapAroundTest(unittest.TestCase):
     def test_leaving_one_side_comes_back_on_the_other(self):
         scene = make_scene()

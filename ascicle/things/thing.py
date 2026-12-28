@@ -38,6 +38,15 @@ class Thing:
 
         self.every_frame(circle)
 
+    def slide(self, speed, loop=300):
+        self.speed = speed
+
+        def slide_and_come_back(thing, scene):
+            new_x = thing.x + thing.speed * scene.pace * scene.seconds
+            thing.x = (new_x + loop / 2) % loop - loop / 2
+
+        self.every_frame(slide_and_come_back)
+
     def move(self, scene):
         for function in self.movements:
             function(self, scene)

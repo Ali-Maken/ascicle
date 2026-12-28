@@ -46,6 +46,15 @@ class Shape(Thing):
         self.lit_by = lit_by
         self.light_direction = UPPER_LEFT
 
+    def blink(self, seconds=2):
+        full_brightness = self.brightness
+
+        def switch(shape, scene):
+            is_on = scene.time % seconds < seconds / 2
+            shape.brightness = full_brightness if is_on else full_brightness / 2
+
+        self.every_frame(switch)
+
     def face_the_light(self):
         is_glowing = self.glow > 0
         if is_glowing:

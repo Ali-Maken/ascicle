@@ -140,7 +140,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `thing.every_frame(function)` calls `function(thing, scene)` on every frame.
 - `thing.on_click(function)` calls `function(thing, scene)` when the thing is clicked.
-- `thing.orbit(around=other, ...)` circles another thing. `scene.wrap_around(thing)` brings it back on the other side.
+- `thing.orbit(around=other, ...)` circles another thing. `thing.slide(speed)` slides for ever, and `scene.pace` slows all sliding. `shape.blink()` blinks.
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
 - `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.

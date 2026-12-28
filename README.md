@@ -60,6 +60,8 @@ See every colour with `python -m ascicle`:
 
 - black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
+- midnight blue, midnight teal, midnight red, midnight purple, midnight grey, which stay dark however bright the light, for walls and roads at night
+- haze, for things far away
 - fire, ocean and earth, which change colour from dark to bright. Earth has seas and land when you add `grain=0.5`
 
 Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and the shade of the colour.
@@ -84,6 +86,9 @@ scene.play()
 ```
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
+- `house.slide(speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. Change `house.speed` whenever you like.
+- `scene.pace = 0.5` halves the speed of everything that slides, and 0 stops it.
+- `light.blink(seconds=2)` makes a shape blink.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
 - `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
@@ -225,28 +230,22 @@ scene.play()
 from ascicle import Backdrop, Box, Scene
 
 
-def add_row(scene, nearness, height, colour):
-    for x in range(-100, 100, 40):
-        house = Box(x=x, y=100 - height / 2, width=30, height=height, colour=colour, flat=True)
-        house.nearness = nearness
-        house.every_frame(slide)
+def add_row(scene, speed, height, colour):
+    for x in range(-150, 150, 30):
+        house = Box(x=x, y=100 - height / 2, width=22, height=height, colour=colour, flat=True, brightness=0.8)
+        house.slide(speed)
         scene.add(house)
 
 
-def slide(house, scene):
-    house.x -= 40 * house.nearness * scene.seconds
-    scene.wrap_around(house, margin=20)
-
-
 scene = Scene()
-scene.add(Backdrop(top="navy", bottom="purple"))
-add_row(scene, nearness=0.2, height=70, colour="dark blue")
-add_row(scene, nearness=0.5, height=45, colour="dark teal")
-add_row(scene, nearness=1, height=20, colour="dark brown")
+scene.add(Backdrop(top="navy", middle="purple", bottom="pink", brightness=0.7))
+add_row(scene, speed=-3, height=70, colour="haze")
+add_row(scene, speed=-7, height=45, colour="midnight teal")
+add_row(scene, speed=-14, height=20, colour="midnight blue")
 scene.play()
 ```
 
-Far rows move slowly and near rows quickly, which makes a flat picture look deep. Keep `margin` wider than half a house, so houses only jump back while they are out of sight.
+Far rows move slowly and near rows quickly, which makes a flat picture look deep. See `examples/city.py` for a whole city.
 
 **A planet lit by its sun**
 

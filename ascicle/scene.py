@@ -26,6 +26,7 @@ class Scene:
         self.drawings = {}
         self.seconds = 0
         self.time = 0
+        self.pace = 1
 
     def add(self, *things):
         for thing in things:
