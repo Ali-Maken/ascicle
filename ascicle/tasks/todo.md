@@ -32,6 +32,6 @@ Every scene: under 100 lines, only `ascicle` and the standard library, under 67 
 
 ## Phase 5: Final check
 
-- [ ] 19 A fresh judge checks the whole framework, and its findings are fixed. The judge also checks the three rules in `SPEC.md`, "What Belongs in the Framework": no scene code inside, every new feature used by two scenes, a small `Thing`
+- [ ] 19 A fresh judge checks the whole framework, and its findings are fixed. The judge also checks the three rules in `SPEC.md`, "What Belongs in the Framework": no scene code inside, tools instead of finished results, a small `Thing`
 - [ ] 20 Every success criterion in `SPEC.md` is checked and reported
 - [ ] You make a small scene of your own using only the guide

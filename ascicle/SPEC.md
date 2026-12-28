@@ -201,10 +201,12 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 Ascicle stays general however many scenes are made with it.
 
 1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder.
-2. **Two scenes before one feature.** A new feature joins only when at least two different scenes need it, and only in a general form. "Move away from a point" fits, because fish, birds and leaves can use it. "Fish flee from the mouse" does not.
+2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. If the tools already there are enough, add nothing and show how in the guide.
 3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
 
-`LOG.md` names the two scenes behind each new feature. Fixing a mistake in the framework needs no second scene.
+For example, fish that flee and birds that scatter both need to know which way is "away". A tool that tells them belongs here. The fleeing and the scattering stay in their scenes.
+
+`LOG.md` says what was missing and which tool was added.
 
 ## Testing Strategy
 
@@ -219,7 +221,7 @@ Tests use `unittest`, which comes with Python.
 
 - **Always**: log what each task taught us in `LOG.md`, follow the code style file, run all tests after each task, restore the terminal on exit.
 - **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
-- **Never**: change the `../coffee/` folder, put terminal codes in a scene, put code for one scene in the framework, add a feature that fewer than two scenes need.
+- **Never**: change the `../coffee/` folder, put terminal codes in a scene, put scene code in the framework, add a finished result where a general tool would do.
 
 ## Success Criteria
 
