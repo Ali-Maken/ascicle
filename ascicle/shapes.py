@@ -4,11 +4,12 @@ from ascicle.light import light_from_upper_left
 
 
 class Ball:
-    def __init__(self, x=0, y=0, width=10, height=10):
+    def __init__(self, x=0, y=0, width=10, height=10, colour="grey"):
         self.x = x
         self.y = y
         self.width = width
         self.height = height
+        self.colour = colour
 
     def light_at(self, x, y):
         tilt_x = x / (self.width / 2)

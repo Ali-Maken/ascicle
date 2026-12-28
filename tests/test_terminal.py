@@ -1,0 +1,82 @@
+import os
+import pty
+import select
+import signal
+import subprocess
+import sys
+import termios
+import time
+import unittest
+
+PLAY_BALL = """
+from ascicle import Ball, Scene
+
+scene = Scene()
+scene.add(Ball(y=50, width=60, height=60))
+scene.play()
+"""
+
+BREAK_WHILE_PLAYING = """
+from ascicle import Ball, Scene
+
+class BrokenBall(Ball):
+    def light_at(self, x, y):
+        raise ValueError("my mistake")
+
+scene = Scene()
+scene.add(BrokenBall(y=50))
+scene.play()
+"""
+
+
+def play_in_terminal(code, stop_signal=None):
+    controller, terminal = pty.openpty()
+    settings_before = termios.tcgetattr(terminal)
+    process = subprocess.Popen([sys.executable, "-c", code], stdin=terminal, stdout=terminal, stderr=terminal)
+    output = read_for(controller, seconds=1)
+    if stop_signal:
+        process.send_signal(stop_signal)
+    output += read_for(controller, seconds=0.5)
+    process.wait(timeout=3)
+    settings_after = termios.tcgetattr(terminal)
+    os.close(controller)
+    os.close(terminal)
+    return output, settings_before == settings_after
+
+
+def read_for(controller, seconds):
+    output = b""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        has_output = select.select([controller], [], [], 0.05)[0]
+        if has_output:
+            output += os.read(controller, 65536)
+    return output.decode(errors="ignore")
+
+
+class TerminalTest(unittest.TestCase):
+    def assert_terminal_is_restored(self, output, are_settings_restored):
+        self.assertIn("\033[?1049h", output)
+        end = output[output.rindex("\033[?1049h") :]
+        self.assertIn("\033[0m", end)
+        self.assertIn("\033[?25h", end)
+        self.assertIn("\033[?1049l", end)
+        self.assertTrue(are_settings_restored)
+
+    def test_ctrl_c_restores_the_terminal(self):
+        output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGINT)
+        self.assert_terminal_is_restored(output, are_settings_restored)
+        self.assertNotIn("Traceback", output)
+
+    def test_kill_restores_the_terminal(self):
+        output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGTERM)
+        self.assert_terminal_is_restored(output, are_settings_restored)
+
+    def test_error_restores_the_terminal_and_is_shown_afterwards(self):
+        output, are_settings_restored = play_in_terminal(BREAK_WHILE_PLAYING)
+        self.assert_terminal_is_restored(output, are_settings_restored)
+        self.assertGreater(output.index("my mistake"), output.index("\033[?1049l"))
+
+    def test_picture_is_redrawn_many_times(self):
+        output, _ = play_in_terminal(PLAY_BALL, signal.SIGINT)
+        self.assertGreater(output.count("\033[H"), 8)
