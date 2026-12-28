@@ -1,5 +1,5 @@
 from ascicle import Particles, Scene
-from examples.coffee.cup import make_cup
+from cup import make_cup
 
 
 def main():

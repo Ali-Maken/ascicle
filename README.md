@@ -1,6 +1,14 @@
 # Ascicle
 
-Make moving ASCII scenes in the terminal. Put this folder's `ascicle/` next to your file, then:
+Make moving ASCII scenes in the terminal.
+
+Install it once, from this folder. After that it works from anywhere:
+
+```
+python -m pip install -e .
+```
+
+Save this as `my_scene.py` and run `python my_scene.py`:
 
 ```python
 from ascicle import Backdrop, Ball, Scene

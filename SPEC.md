@@ -161,8 +161,9 @@ A wrong value stops the scene before the screen opens, with one plain sentence. 
 Run from this folder:
 
 ```
-Play an example:    mise exec -- python -m examples.city
-Print one frame:    mise exec -- python -m examples.city --frame 30
+Install once:       python -m pip install -e .
+Play an example:    python examples/city/city.py
+Print one frame:    python examples/city/city.py --frame 30
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
 ```

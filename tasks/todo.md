@@ -65,7 +65,7 @@ Measures a stand-in city: a backdrop, 40 buildings with 20 windows each, and 10 
 
 ### Checkpoint A: the foundation works and is fast
 
-- [ ] You have watched the street: `mise exec -- python -m examples.street`. This example goes away when the city replaces it.
+- [ ] You have watched the street: `python examples/street.py`. This example goes away when the city replaces it.
 - [x] The measured speed is reported to you: 9 ms per frame at 200x60, against a limit of 45 ms.
 
 ---

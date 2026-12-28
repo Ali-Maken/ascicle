@@ -18,6 +18,11 @@ Starts as its own spec, once 2D passes all of these:
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
 
+## First try by the user
+
+- Found: `python ascicle/examples/street.py` could not find `ascicle`. Improved: install once, then it works from any folder.
+- Found: a scene saved beside the project folder would have failed too. Improved: a build tool that avoids it.
+
 ## Task 8b: First judge
 
 - Found: particles were invisible over a backdrop. Improved: they show without extra settings.
