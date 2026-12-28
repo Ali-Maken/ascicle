@@ -2,20 +2,20 @@ import random
 
 from ascicle.colours import find_colours
 from ascicle.shapes import Backdrop
+from ascicle.things import Place, find_visible_things
 
 
 def draw_picture(things, view):
-    back_to_front = sorted(things, key=lambda thing: thing.layer)
     picture = {}
-    for thing in back_to_front:
-        picture |= draw_thing(thing, view)
+    for thing, place in find_visible_things(things, Place()):
+        picture |= draw_thing(thing, place, view)
     return picture
 
 
-def draw_thing(thing, view):
+def draw_thing(thing, place, view):
     if isinstance(thing, Backdrop):
         return draw_backdrop(thing, view)
-    return draw_shape(thing, view)
+    return draw_shape(thing, place, view)
 
 
 def draw_backdrop(backdrop, view):
@@ -32,13 +32,19 @@ def draw_backdrop(backdrop, view):
     return drawing
 
 
-def draw_shape(shape, view):
+def draw_shape(shape, place, view):
     colours = find_colours(shape.colour)
-    left, right = shape.x - shape.width / 2, shape.x + shape.width / 2
-    top, bottom = shape.y - shape.height / 2, shape.y + shape.height / 2
+    half_width = shape.width / 2 * place.scale
+    half_height = shape.height / 2 * place.scale
+    points = view.points_inside(
+        left=place.x - half_width,
+        right=place.x + half_width,
+        top=place.y - half_height,
+        bottom=place.y + half_height,
+    )
     drawing = {}
-    for point, x, y in view.points_inside(left, right, top, bottom):
-        light = shape.light_at(x - shape.x, y - shape.y) * shape.brightness
+    for point, x, y in points:
+        light = shape.light_at((x - place.x) / place.scale, (y - place.y) / place.scale) * shape.brightness
         if light:
             drawing[point] = light, colours
     return drawing
@@ -54,22 +60,28 @@ def picture_to_text(picture, view, coloured):
 
 def average_cell(picture, row, column):
     nothing = 0, None
-    top_light, top_colours = picture.get((row, column, 0), nothing)
-    middle_light, middle_colours = picture.get((row, column, 1), nothing)
-    bottom_light, bottom_colours = picture.get((row, column, 2), nothing)
-    light = (top_light + middle_light + bottom_light) / 3
-    return light, middle_colours or top_colours or bottom_colours
+    top = picture.get((row, column, 0), nothing)
+    middle = picture.get((row, column, 1), nothing)
+    bottom = picture.get((row, column, 2), nothing)
+    average_light = (top[0] + middle[0] + bottom[0]) / 3
+    return average_light, find_cell_colour(top, middle, bottom)
+
+
+def find_cell_colour(top, middle, bottom):
+    for light, colours in (middle, top, bottom):
+        if colours:
+            return pick_by_light(colours, light)
+    return None
 
 
 def cells_to_text(cells, coloured):
     text = ""
     last_colour = None
-    for light, colours in cells:
-        colour = pick_by_light(colours, light) if coloured and colours else last_colour
-        is_new_colour = colour != last_colour
+    for light, colour in cells:
+        is_new_colour = coloured and colour and colour != last_colour
         if is_new_colour:
             text += f"\033[38;5;{colour}m"
-        last_colour = colour
+            last_colour = colour
         text += pick_by_light(" .:-=+*#%@", light)
     return text
 

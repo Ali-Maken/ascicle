@@ -1,8 +1,13 @@
+from dataclasses import dataclass
+
+
 class Thing:
-    def __init__(self, x, y, layer):
+    def __init__(self, x, y, layer, scale=1, flipped=False):
         self.x = x
         self.y = y
         self.layer = layer
+        self.scale = scale
+        self.flipped = flipped
         self.movements = []
 
     def every_frame(self, function):
@@ -11,3 +16,49 @@ class Thing:
     def move(self, scene):
         for function in self.movements:
             function(self, scene)
+
+
+class Group(Thing):
+    def __init__(self, x=0, y=0, scale=1, flipped=False, layer=0):
+        super().__init__(x, y, layer, scale, flipped)
+        self.things = []
+
+    def add(self, thing):
+        self.things.append(thing)
+
+    def remove(self, thing):
+        self.things.remove(thing)
+
+    def move(self, scene):
+        super().move(scene)
+        for thing in list(self.things):
+            thing.move(scene)
+
+
+@dataclass(frozen=True)
+class Place:
+    x: float = 0
+    y: float = 0
+    scale: float = 1
+    flipped: bool = False
+
+
+def find_visible_things(things, outer_place):
+    visible_things = []
+    for thing in sorted(things, key=lambda thing: thing.layer):
+        place = place_inside(thing, outer_place)
+        if isinstance(thing, Group):
+            visible_things += find_visible_things(thing.things, place)
+        else:
+            visible_things.append((thing, place))
+    return visible_things
+
+
+def place_inside(thing, outer_place):
+    direction = -1 if outer_place.flipped else 1
+    return Place(
+        x=outer_place.x + thing.x * outer_place.scale * direction,
+        y=outer_place.y + thing.y * outer_place.scale,
+        scale=outer_place.scale * thing.scale,
+        flipped=outer_place.flipped != thing.flipped,
+    )
