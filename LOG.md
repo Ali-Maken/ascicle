@@ -5,7 +5,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 ## Next
 
 - The aquarium and mountains, then the train and autumn.
-- Ideas: ready-made objects, a ring that passes behind its planet, stripes and spots, smoother large areas.
+- Ideas: one number to view a whole scene from farther away, ready-made objects, a ring that passes behind its planet, stripes and spots, smoother large areas.
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
