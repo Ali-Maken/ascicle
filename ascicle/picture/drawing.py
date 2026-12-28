@@ -3,7 +3,7 @@ import math
 import random
 from typing import NamedTuple
 
-from ascicle.picture.colours import find_colours
+from ascicle.picture.colours import blend_colours, find_colours, pick_by_light
 from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
@@ -39,16 +39,27 @@ def draw_soft_part(thing, place, view):
 
 
 def draw_backdrop(backdrop, view):
-    top_colours = find_colours(backdrop.top)
-    bottom_colours = find_colours(backdrop.bottom)
     same_every_time = random.Random(1)
     points = {}
     for row, column in itertools.product(range(view.rows), range(view.columns)):
-        is_bottom_colour = same_every_time.random() < (row + 0.5) / view.rows
-        colours = bottom_colours if is_bottom_colour else top_colours
+        way_down = (row + same_every_time.uniform(-1, 2)) / view.rows
+        colour = find_sky_colour(backdrop, min(1, max(0, way_down)))
         light = backdrop.brightness * same_every_time.uniform(0.7, 1)
-        points |= fill_cell(row, column, Point(light, colours))
+        points |= fill_cell(row, column, Point(light, [colour]))
     return points
+
+
+def find_sky_colour(backdrop, way_down):
+    top = pick_by_light(find_colours(backdrop.top), backdrop.brightness)
+    bottom = pick_by_light(find_colours(backdrop.bottom), backdrop.brightness)
+    if backdrop.middle is None:
+        return blend_colours(top, bottom, round(way_down, 2))
+
+    middle = pick_by_light(find_colours(backdrop.middle), backdrop.brightness)
+    is_upper_half = way_down < 0.5
+    if is_upper_half:
+        return blend_colours(top, middle, round(way_down * 2, 2))
+    return blend_colours(middle, bottom, round(way_down * 2 - 1, 2))
 
 
 def fill_cell(row, column, point):

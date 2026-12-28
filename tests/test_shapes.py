@@ -1,7 +1,15 @@
+import re
 import unittest
 
 from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene, Stars
+from ascicle.picture.colours import blend_colours, red_green_blue
 from tests.helpers import make_scene, print_things
+
+
+def count_yellow_parts(scene):
+    colours = [int(colour) for colour in re.findall(r"38;5;(\d+)m", scene.to_text(coloured=True))]
+    parts = [red_green_blue(colour) for colour in colours]
+    return sum(red > 2 * blue and green > 2 * blue for red, green, blue in parts)
 
 
 def print_ball(columns, rows):
@@ -269,11 +277,9 @@ class LightTest(unittest.TestCase):
         lamp = Ball(y=50, width=10, height=10, glow=30, colour=[226], layer=1)
         scene = make_scene()
         scene.add(dark_wall)
-        text_before = scene.to_text(coloured=True).count("38;5;226m")
+        self.assertEqual(count_yellow_parts(scene), 0)
         scene.add(lamp)
-        halo_line = scene.to_text(coloured=True).split("\n")[8]
-        self.assertEqual(text_before, 0)
-        self.assertIn("38;5;226m", halo_line)
+        self.assertGreater(count_yellow_parts(scene), 20)
 
     def test_glowing_ring_keeps_its_hole(self):
         middle_line = print_things(Ring(y=50, width=80, height=80, thickness=4, glow=8)).split("\n")[12]
@@ -286,6 +292,30 @@ class LightTest(unittest.TestCase):
 
     def test_every_shape_has_a_scale(self):
         self.assertEqual(print_things(Ball(y=50, scale=2)), print_things(Ball(y=50, width=20, height=20)))
+
+
+class BlendTest(unittest.TestCase):
+    def test_blend_goes_from_one_colour_to_the_other(self):
+        red, violet, blue = 196, 90, 21
+        self.assertEqual(blend_colours(red, blue, 0), red)
+        self.assertEqual(blend_colours(red, blue, 0.5), violet)
+        self.assertEqual(blend_colours(red, blue, 1), blue)
+
+    def test_sky_goes_through_its_middle_colour(self):
+        scene = make_scene()
+        scene.add(Backdrop(top=[21], middle=[196], bottom=[46]))
+        lines = scene.to_text(coloured=True).split("\n")
+        self.assertIn("38;5;21m", lines[0])
+        self.assertIn("38;5;196m", lines[12])
+        self.assertIn("38;5;46m", lines[23])
+        self.assertNotIn("38;5;46m", lines[12])
+
+    def test_glow_melts_into_the_sky(self):
+        scene = make_scene()
+        scene.add(Backdrop(top=[21], bottom=[21]))
+        scene.add(Ball(y=50, width=10, height=10, colour=[231], glow=40))
+        colours = set(re.findall(r"38;5;(\d+)m", scene.to_text(coloured=True)))
+        self.assertGreater(len(colours - {"21", "231"}), 2)
 
 
 class StarsTest(unittest.TestCase):

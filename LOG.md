@@ -30,6 +30,8 @@ Two builders used only the guide. Both scenes looked great, but both needed thei
 - Found: a sliding city took 54 ms per frame. Improved: 15 ms, because flat boxes are filled in one go.
 - Found: things coming back on the other side slowly drifted together. Improved: they keep their distance.
 - Found: the rewritten solar system still repeated itself. Improved: `scene.add(sun, earth, moon)` and an `earth` colour.
+- Found: skies looked speckled. Improved: colours melt into each other, and a sky can have a `middle` colour.
+- Found: glow covered what was behind it. Improved: it mixes in, so a lamp lights up the wall behind it.
 - Found: 15 things the guide did not say. Improved: they are in, with four recipes.
 
 ## Task 12: Mistakes

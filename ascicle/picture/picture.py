@@ -1,6 +1,6 @@
 from typing import NamedTuple
 
-from ascicle.picture.colours import seen_brightness
+from ascicle.picture.colours import blend_colours, pick_by_light, seen_brightness
 from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part, fill_cell
 from ascicle.things.thing import Place, find_visible_things
 
@@ -43,19 +43,26 @@ def find_front_thing(drawings, view, x, y):
 def stack_drawings(drawings):
     picture = {}
     for drawing in drawings.values():
-        picture |= find_visible_soft_points(drawing.soft, picture)
+        picture |= lay_soft_part_over(drawing.soft, picture)
         picture |= drawing.solid
     return picture
 
 
-def find_visible_soft_points(soft_cells, picture):
-    visible_points = {}
+def lay_soft_part_over(soft_cells, picture):
+    points = {}
     for (row, column), point in soft_cells.items():
         behind = picture.get((row, column, "middle"))
-        is_visible = behind is None or seen_light(point) > seen_light(behind)
-        if is_visible:
-            visible_points |= fill_cell(row, column, point)
-    return visible_points
+        points |= fill_cell(row, column, shine_over(point, behind) if behind else point)
+    return points
+
+
+def shine_over(point, behind):
+    own_light, light_behind = seen_light(point), seen_light(behind)
+    own_share = own_light / max(0.001, own_light + light_behind)
+    colour = pick_by_light(point.colours, point.light)
+    colour_behind = pick_by_light(behind.colours, behind.light)
+    mixed_colour = blend_colours(colour_behind, colour, round(own_share, 1))
+    return Point(max(point.light, behind.light), [mixed_colour], behind.character)
 
 
 def seen_light(point):
@@ -97,9 +104,3 @@ def cells_to_text(cells, coloured):
             last_colour = colour
         text += character
     return text
-
-
-def pick_by_light(dark_to_bright, light):
-    position = int(light * len(dark_to_bright))
-    last_position = len(dark_to_bright) - 1
-    return dark_to_bright[min(position, last_position)]

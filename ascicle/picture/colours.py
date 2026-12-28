@@ -1,4 +1,5 @@
 import difflib
+import math
 from functools import lru_cache
 
 
@@ -9,17 +10,38 @@ def find_colours(colour):
     return colour
 
 
-@lru_cache
+STRENGTHS = 0, 0.37, 0.53, 0.69, 0.84, 1
+
+
+def pick_by_light(dark_to_bright, light):
+    position = int(light * len(dark_to_bright))
+    last_position = len(dark_to_bright) - 1
+    return dark_to_bright[min(position, last_position)]
+
+
+@lru_cache(maxsize=None)
 def seen_brightness(colour):
+    red, green, blue = red_green_blue(colour)
+    return 0.3 * red + 0.6 * green + 0.1 * blue
+
+
+@lru_cache(maxsize=None)
+def blend_colours(first, second, amount):
+    mixed = [
+        start + (end - start) * amount
+        for start, end in zip(red_green_blue(first), red_green_blue(second))
+    ]
+    return min(range(16, 256), key=lambda colour: math.dist(red_green_blue(colour), mixed))
+
+
+@lru_cache(maxsize=None)
+def red_green_blue(colour):
     is_grey = colour >= 232
     if is_grey:
-        return (colour - 231) / 25
+        grey = (colour - 231) / 25
+        return grey, grey, grey
 
-    strengths = 0, 0.37, 0.53, 0.69, 0.84, 1
-    red = strengths[(colour - 16) // 36]
-    green = strengths[(colour - 16) // 6 % 6]
-    blue = strengths[(colour - 16) % 6]
-    return 0.3 * red + 0.6 * green + 0.1 * blue
+    return STRENGTHS[(colour - 16) // 36], STRENGTHS[(colour - 16) // 6 % 6], STRENGTHS[(colour - 16) % 6]
 
 
 def check_colour(colour):

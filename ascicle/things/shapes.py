@@ -8,11 +8,12 @@ from ascicle.things.thing import Thing, find_place
 
 
 class Backdrop(Thing):
-    def __init__(self, top="black", bottom="navy", brightness=0.35, layer=-100):
-        check_colour(top)
-        check_colour(bottom)
+    def __init__(self, top="black", bottom="navy", middle=None, brightness=0.35, layer=-100):
+        for colour in (top, bottom, middle or top):
+            check_colour(colour)
         super().__init__(x=0, y=0, layer=layer)
         self.top = top
+        self.middle = middle
         self.bottom = bottom
         self.brightness = brightness
 

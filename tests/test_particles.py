@@ -108,7 +108,7 @@ class ParticleVisibilityTest(unittest.TestCase):
         scene.add(Backdrop())
         scene.add(Particles(y=50, width=100, height=60, colour=[196]))
         scene.move(1 / 15)
-        self.assertIn("38;5;196m", scene.to_text(coloured=True))
+        self.assertRegex(scene.to_text(coloured=True), "38;5;(88|124|160|196)m")
 
     def test_tiny_particle_never_blinks_as_it_moves(self):
         particles = Particles(per_second=0.02, lifetime=100, size=1)

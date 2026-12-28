@@ -33,7 +33,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 
 | Shape | Made with |
 |---|---|
-| `Backdrop` | `top`, `bottom`: two colours |
+| `Backdrop` | `top`, `bottom` and, if you like, `middle`: colours that melt into each other |
 | `Stars` | `count`; they twinkle by themselves |
 | `Ball`, `Box` | `width`, `height` |
 | `Ring` | `width`, `height`, `thickness` (at least 2 looks best) |
@@ -48,7 +48,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `colour` | A name or a list of numbers, see below |
 | `brightness` | 0 to 1. At 0 it is solid black, not invisible |
 | `flat` | `True` gives even light, for walls, windows and signs. Otherwise it looks round |
-| `glow` | How far light spreads around it, for suns, lamps and headlights. Try 10 to 30 |
+| `glow` | How far light spreads around it and onto what is behind, for suns, lamps and headlights. Try 10 to 30 |
 | `grain` | How rough it looks, 0 to 1, for rock, trees and planets |
 | `lit_by` | The thing that lights it: `lit_by=sun`. Otherwise light comes from the upper left |
 
