@@ -1,6 +1,9 @@
+import math
 import random
 
 from ascicle.colours import find_colours
+from ascicle.light import fade_towards_edge
+from ascicle.particles import Particles
 from ascicle.shapes import Backdrop
 from ascicle.things import Place, find_visible_things
 
@@ -18,14 +21,28 @@ def draw_changed_things(things, view, old_drawings):
 
 def stack_drawings(drawings):
     picture = {}
-    for _, drawing in drawings.values():
+    for (thing, _), (_, drawing) in drawings.items():
+        if isinstance(thing, Particles):
+            drawing = keep_brighter_points(drawing, picture)
         picture |= drawing
     return picture
+
+
+def keep_brighter_points(drawing, picture):
+    nothing = 0, None
+    brighter_points = {}
+    for point, (light, colours) in drawing.items():
+        light_behind, _ = picture.get(point, nothing)
+        if light > light_behind:
+            brighter_points[point] = light, colours
+    return brighter_points
 
 
 def draw_thing(thing, place, view):
     if isinstance(thing, Backdrop):
         return draw_backdrop(thing, view)
+    if isinstance(thing, Particles):
+        return draw_particles(thing, view)
     return draw_shape(thing, place, view)
 
 
@@ -41,6 +58,37 @@ def draw_backdrop(backdrop, view):
             light = backdrop.brightness * same_every_time.uniform(0.7, 1)
             drawing |= {(row, column, part): (light, colours) for part in range(3)}
     return drawing
+
+
+def draw_particles(particles, view):
+    colours = find_colours(particles.colour)
+    drawing = {}
+    for (row, column), thickness in cloud_thickness(particles, view).items():
+        light = 1 - math.exp(-thickness)
+        for part in range(3):
+            drawing[row, column, part] = light, colours
+    return drawing
+
+
+def cloud_thickness(particles, view):
+    cloud = {}
+    for particle in particles.alive:
+        for cell, thickness in puff_thickness(particle, view).items():
+            cloud[cell] = cloud.get(cell, 0) + thickness * particles.thickness
+    return cloud
+
+
+def puff_thickness(particle, view):
+    radius = particle.size / 2
+    strength = 1 - particle.age / particle.lifetime
+    columns = view.columns_between(particle.x - radius, particle.x + radius)
+    puff = {}
+    for row in view.rows_between(particle.y - radius, particle.y + radius):
+        down = (view.y_of(row) - particle.y) / radius
+        for column in columns:
+            right = (view.x_of(column) - particle.x) / radius
+            puff[row, column] = strength * fade_towards_edge(math.hypot(right, down))
+    return puff
 
 
 def draw_shape(shape, place, view):

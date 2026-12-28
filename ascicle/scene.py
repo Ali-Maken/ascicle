@@ -2,8 +2,10 @@ import argparse
 import shutil
 import time
 
+from ascicle.particles import Particles
 from ascicle.picture import draw_changed_things, picture_to_text, stack_drawings
 from ascicle.terminal import full_screen, show_on_screen
+from ascicle.things import Place, find_visible_things
 from ascicle.view import View
 
 FRAME_TIME = 1 / 15
@@ -54,6 +56,12 @@ class Scene:
         self.time += seconds
         for thing in list(self.things):
             thing.move(self)
+        self.move_particles()
+
+    def move_particles(self):
+        for thing, place in find_visible_things(self.things, Place()):
+            if isinstance(thing, Particles):
+                thing.flow(place, self.seconds)
 
     def to_text(self, coloured=False):
         self.drawings = draw_changed_things(self.things, self.view, self.drawings)

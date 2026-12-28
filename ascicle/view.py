@@ -16,10 +16,15 @@ class View:
     def row_of(self, y):
         return int(self.rows / 2 + (y - 50) * self.rows_per_unit)
 
+    def columns_between(self, left, right):
+        return range(max(0, self.column_of(left) - 1), min(self.columns, self.column_of(right) + 2))
+
+    def rows_between(self, top, bottom):
+        return range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
+
     def points_inside(self, left, right, top, bottom):
-        columns = range(max(0, self.column_of(left) - 1), min(self.columns, self.column_of(right) + 2))
-        rows = range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
-        for row in rows:
+        columns = self.columns_between(left, right)
+        for row in self.rows_between(top, bottom):
             for part in range(3):
                 y = self.y_of(row + (part - 1) * 0.33)
                 for column in columns:

@@ -83,13 +83,13 @@ Adds `Ring` and `Drawn`, then rebuilds the cup with them.
 - **Needs:** Task 5
 - **Files:** `ascicle/shapes.py`, `ascicle/__init__.py`, `examples/coffee/`, `tests/test_coffee.py`
 
-### [ ] Task 7: Add steam
+### [x] Task 7: Add steam
 
 Adds `Particles` with every setting in the spec except `pushed_by_mouse`.
 
 - **Done when:**
-  - [ ] Particles are born in their area, stay within their ranges, and disappear at the end of their lifetime.
-  - [ ] Particles born in a moving group stay behind when it moves.
+  - [x] Particles are born in their area, stay within their ranges, and disappear at the end of their lifetime.
+  - [x] Particles born in a moving group stay behind when it moves.
 - **Check:** play the coffee next to the original.
 - **Needs:** Task 6
 - **Files:** `ascicle/particles.py`, `ascicle/picture.py`, `ascicle/scene.py`, `examples/coffee/`, `tests/test_particles.py`
