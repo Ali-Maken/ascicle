@@ -11,18 +11,9 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 - [x] 8b: fixes from the first judge, `Text`, `Canvas`, the guide
 - [x] 8c: installing, and tidy folders
 - [x] 9: hovering and clicking
+- [x] 10 and 11: glow, rough surfaces, polygons
 
 ## Phase 3: Finish the parts
-
-### [ ] Task 10: Add glow and rough surfaces
-
-- [ ] Glow fades with distance and never darkens what is behind it, while the shape stays solid.
-- [ ] Grain stays fixed to the surface and does not flicker as the thing moves.
-
-### [ ] Task 11: Add polygons
-
-- [ ] Any outline can be drawn, including ones with dents.
-- [ ] Glow, grain, flipping, groups and the mouse work on it like on other shapes.
 
 ### [ ] Task 12: Explain mistakes in plain words
 

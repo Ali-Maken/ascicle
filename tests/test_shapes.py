@@ -1,6 +1,6 @@
 import unittest
 
-from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Ring, Scene
+from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene
 from tests.helpers import make_scene, print_things
 
 
@@ -153,3 +153,78 @@ class ColourTest(unittest.TestCase):
         scene = Scene()
         scene.add(Ball(y=50, width=60, height=60, colour="red"))
         self.assertNotIn("\033", scene.to_text())
+
+
+class GlowTest(unittest.TestCase):
+    def test_glow_lights_the_space_around_a_shape_and_fades(self):
+        middle_line = print_things(Ball(y=50, width=20, height=20, glow=40)).split("\n")[12]
+        dark_to_bright = " .:-=+*#%@"
+        beside, further, far = (dark_to_bright.index(middle_line[column]) for column in (46, 52, 75))
+        self.assertGreater(beside, further)
+        self.assertGreater(further, 0)
+        self.assertEqual(far, 0)
+
+    def test_glow_never_darkens_a_bright_wall_behind_it(self):
+        wall = Box(y=50, width=80, height=80, colour=[21])
+        lamp = Ball(y=50, width=10, height=10, glow=20, colour=[196], brightness=0.5)
+        scene = make_scene()
+        scene.add(wall)
+        text_before = scene.to_text().split("\n")[3]
+        scene.add(lamp)
+        self.assertEqual(scene.to_text().split("\n")[3], text_before)
+
+    def test_things_in_front_cover_the_glow(self):
+        lamp = Ball(y=50, width=10, height=10, glow=30, colour=[196])
+        dark_wall = Box(y=50, width=90, height=90, brightness=0.1, colour=[21], layer=1)
+        scene = make_scene()
+        scene.add(lamp)
+        scene.add(dark_wall)
+        self.assertNotIn("38;5;196m", scene.to_text(coloured=True))
+
+    def test_every_shape_can_glow(self):
+        square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
+        drawn = Drawn(lambda x, y: 0.5, y=50, width=20, height=20, glow=20)
+        for shape in (Ball(y=50, glow=20), Box(y=50, glow=20), Ring(y=50, glow=20), Polygon(square, y=50, glow=20), drawn):
+            self.assertNotEqual(print_things(shape).split("\n")[12][47], " ")
+
+
+class GrainTest(unittest.TestCase):
+    def test_grain_makes_a_flat_wall_uneven(self):
+        smooth = print_things(Box(y=50, width=80, height=80)).split("\n")[12][30:50]
+        rough = print_things(Box(y=50, width=80, height=80, grain=0.8)).split("\n")[12][30:50]
+        self.assertGreater(len(set(rough)), len(set(smooth)))
+
+    def test_grain_moves_with_the_shape(self):
+        scene = make_scene()
+        width_of_a_character = scene.view.x_of(1) - scene.view.x_of(0)
+        here = print_things(Ball(y=50, width=40, height=40, grain=0.8)).split("\n")[12]
+        moved = print_things(Ball(x=width_of_a_character * 5, y=50, width=40, height=40, grain=0.8)).split("\n")[12]
+        self.assertEqual(here.strip(), moved.strip())
+
+
+class PolygonTest(unittest.TestCase):
+    def test_outline_with_a_dent_stays_open_in_the_dent(self):
+        letter_v = Polygon([(-30, -30), (0, 10), (30, -30), (0, 30)], y=50)
+        lines = print_things(letter_v).split("\n")
+        self.assertEqual(lines[7][40], " ")
+        self.assertNotEqual(lines[15][40], " ")
+
+    def test_flipped_polygon_faces_the_other_way_and_is_lit_from_the_same_side(self):
+        pointing_left = [(-30, 0), (20, -20), (20, 20)]
+        pointing_right = [(30, 0), (-20, -20), (-20, 20)]
+        group = Group(y=50, flipped=True)
+        group.add(Polygon(pointing_left))
+        self.assertEqual(print_things(group), print_things(Polygon(pointing_right, y=50)))
+
+    def test_new_points_change_the_picture(self):
+        scene = make_scene()
+        flag = Polygon([(-10, -10), (10, 0), (-10, 10)], y=50)
+        scene.add(flag)
+        text_before = scene.to_text()
+        flag.points = [(-30, -30), (30, 0), (-30, 30)]
+        self.assertNotEqual(scene.to_text(), text_before)
+
+    def test_polygon_can_be_scaled_and_rough(self):
+        group = Group(y=50, scale=2)
+        group.add(Polygon([(-10, 10), (0, -10), (10, 10)], grain=0.5))
+        self.assertGreater(len(print_things(group).strip()), 100)

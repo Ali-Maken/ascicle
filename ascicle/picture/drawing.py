@@ -4,10 +4,10 @@ import random
 from typing import NamedTuple
 
 from ascicle.picture.colours import find_colours
-from ascicle.picture.light import fade_towards_edge
+from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop
+from ascicle.things.shapes import Backdrop, Shape
 
 
 class Point(NamedTuple):
@@ -16,14 +16,23 @@ class Point(NamedTuple):
     character: str | None = None
 
 
-def draw_thing(thing, place, view):
+def draw_solid_part(thing, place, view):
     if isinstance(thing, Backdrop):
         return draw_backdrop(thing, view)
-    if isinstance(thing, Particles):
-        return draw_particles(thing, view)
     if isinstance(thing, Text):
         return draw_text(thing, place, view)
-    return draw_shape(thing, place, view)
+    if isinstance(thing, Shape):
+        return draw_shape(thing, place, view)
+    return {}
+
+
+def draw_soft_part(thing, place, view):
+    if isinstance(thing, Particles):
+        return draw_particles(thing, view)
+    is_glowing = isinstance(thing, Shape) and thing.glow > 0
+    if is_glowing:
+        return draw_glow(thing, place, view)
+    return {}
 
 
 def draw_backdrop(backdrop, view):
@@ -99,22 +108,48 @@ def draw_line(line, row, first_column, colours):
 
 
 def draw_shape(shape, place, view):
-    width = shape.width * place.scale
-    height = shape.height * place.scale
+    own_width, own_height = shape.size()
+    width = own_width * place.scale
+    height = own_height * place.scale
     is_gone = width <= 0 or height <= 0
     if is_gone:
         return {}
 
     visible_width = max(width, view.smallest_size)
     visible_height = max(height, view.smallest_size)
-    faces_left = place.flipped and shape.has_two_sides
-    direction = -1 if faces_left else 1
+    shape = shape.mirrored() if place.flipped else shape
     colours = find_colours(shape.colour)
     points = {}
     for spot, x, y in view.points_around(place, visible_width, visible_height):
-        own_x = x * direction * shape.width / visible_width
-        own_y = y * shape.height / visible_height
+        own_x = x * own_width / visible_width
+        own_y = y * own_height / visible_height
         light = shape.light_at(own_x, own_y)
         if light > 0:
-            points[spot] = Point(light * shape.brightness, colours)
+            points[spot] = Point(finish_light(light, shape, own_x, own_y), colours)
+    return points
+
+
+def finish_light(light, shape, x, y):
+    is_glowing = shape.glow > 0
+    if is_glowing:
+        light = 0.7 + 0.3 * light
+    if shape.grain:
+        light *= 1 + shape.grain * roughness(x, y)
+    return light * shape.brightness
+
+
+def draw_glow(shape, place, view):
+    own_width, own_height = shape.size()
+    is_gone = own_width <= 0 or own_height <= 0 or place.scale <= 0
+    if is_gone:
+        return {}
+
+    width = (own_width + 2 * shape.glow) * place.scale
+    height = (own_height + 2 * shape.glow) * place.scale
+    colours = find_colours(shape.colour)
+    points = {}
+    for spot, x, y in view.points_around(place, width, height):
+        distance = shape.distance_from(x / place.scale, y / place.scale) / shape.glow
+        nearness = max(0, 1 - distance)
+        points[spot] = Point(0.6 * shape.brightness * nearness**2, colours)
     return points

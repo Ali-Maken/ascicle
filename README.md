@@ -35,9 +35,15 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `Backdrop` | `top`, `bottom`: two colours |
 | `Ball`, `Box` | `width`, `height` |
 | `Ring` | `width`, `height`, `thickness` |
+| `Polygon` | corner points around its own centre: `Polygon([(-20, 10), (0, -15), (20, 10)], y=50)` |
 | `Text` | the words, such as `Text("OPEN", y=20)` |
 
-All but `Text` take `brightness` from 0 to 1. All but `Backdrop` take `x`, `y`, `colour` and `layer`.
+All but `Backdrop` take `x`, `y`, `colour` and `layer`. All but `Text` take `brightness` from 0 to 1.
+
+`Ball`, `Box`, `Ring`, `Polygon` and `Drawn` also take:
+
+- `glow`: how far light spreads around it, for suns, lamps and headlights. Try 10 to 30.
+- `grain`: how rough it looks, from 0 to 1, for rock, trees and planets.
 
 Colours: black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink.
 For an exact colour, give its terminal number in a list: `colour=[226]`. Several numbers go from dark to bright.

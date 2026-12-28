@@ -5,7 +5,6 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 ## Next
 
 - Clicking, glow, rough surfaces and polygons, then the solar system and city.
-- Glow must light the area around a shape while the shape stays solid.
 - Wrong settings, such as `lifetime=[3, 5]`, still give confusing errors (Task 14).
 - A faint line shows above some bright edges against the sky.
 
@@ -16,6 +15,12 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Tasks 10 and 11: Glow, grain and polygons
+
+- Found: glow must be soft while its shape stays solid. Improved: everything has a solid and a soft part.
+- Found: rough surfaces looked too dark. Improved: grain brightens as much as it darkens.
+- Found: a flipped polygon would be lit from the wrong side. Improved: its outline is mirrored, not its light.
 
 ## Task 9: Clicking and hovering
 

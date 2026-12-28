@@ -1,13 +1,13 @@
 from typing import NamedTuple
 
-from ascicle.picture.drawing import Point, draw_thing
-from ascicle.things.particles import Particles
+from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part
 from ascicle.things.thing import Place, find_visible_things
 
 
 class Drawing(NamedTuple):
     settings: dict
-    points: dict
+    solid: dict
+    soft: dict
 
 
 def draw_changed_things(things, view, old_drawings):
@@ -15,7 +15,11 @@ def draw_changed_things(things, view, old_drawings):
     for thing, place in find_visible_things(things, Place()):
         drawing = old_drawings.get((thing, place))
         if has_changed(thing, drawing):
-            drawing = Drawing(settings=vars(thing).copy(), points=draw_thing(thing, place, view))
+            drawing = Drawing(
+                settings=vars(thing).copy(),
+                solid=draw_solid_part(thing, place, view),
+                soft=draw_soft_part(thing, place, view),
+            )
         drawings[thing, place] = drawing
     return drawings
 
@@ -28,20 +32,17 @@ def has_changed(thing, old_drawing):
 def find_front_thing(drawings, view, x, y):
     row, column = view.row_of(y), view.column_of(x)
     for (thing, _), drawing in reversed(drawings.items()):
-        is_solid = not isinstance(thing, Particles)
-        is_here = any((row, column, part) in drawing.points for part in ("top", "middle", "bottom"))
-        if is_solid and is_here:
+        is_here = any((row, column, part) in drawing.solid for part in ("top", "middle", "bottom"))
+        if is_here:
             return thing
     return None
 
 
 def stack_drawings(drawings):
     picture = {}
-    for (thing, _), drawing in drawings.items():
-        if isinstance(thing, Particles):
-            picture |= keep_brighter_points(drawing.points, picture)
-        else:
-            picture |= drawing.points
+    for drawing in drawings.values():
+        picture |= keep_brighter_points(drawing.soft, picture)
+        picture |= drawing.solid
     return picture
 
 
