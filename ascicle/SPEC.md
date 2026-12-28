@@ -8,7 +8,7 @@ Build a Python framework for making rich, moving ASCII scenes in the terminal: a
 
 **The user** is someone writing a scene. They describe what is in it and how it moves. They never deal with terminal codes, shading, frame timing, layers or mouse signals. If they do look underneath, the code there is just as easy to read.
 
-**Success** means a new scene takes one short file, and its picture is so full and well shaded that from a distance it reads as an image, like the coffee cup does today.
+**Success** means a new scene takes one short file, or a small folder, and its picture is so full and well shaded that from a distance it reads as an image, like the coffee cup does today.
 
 ## How it feels to use
 
@@ -201,7 +201,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 Ascicle stays general however many scenes are made with it.
 
 1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder.
-2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. If the tools already there are enough, add nothing and show how in the guide.
+2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
 
 For example, fish that flee and birds that scatter both need to know which way is "away". A tool that tells them belongs here. The fleeing and the scattering stay in their scenes.
