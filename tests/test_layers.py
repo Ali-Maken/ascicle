@@ -52,12 +52,12 @@ class LayerTest(unittest.TestCase):
 
     def test_sky_beside_a_bright_edge_keeps_its_own_dark_colour(self):
         dark_to_bright_blue = [17, 18, 19, 20, 21]
-        scene = make_scene()
-        scene.add(Backdrop(top=dark_to_bright_blue, bottom=dark_to_bright_blue, brightness=0.2))
-        scene.add(Box(y=50, width=60, height=59, colour=RED))
-        text = scene.to_text(coloured=True)
-        self.assertNotIn("38;5;19m", text)
-        self.assertNotIn("38;5;20m", text)
+        for height in range(50, 60):
+            with self.subTest(height=height):
+                scene = make_scene()
+                scene.add(Backdrop(top=dark_to_bright_blue, bottom=dark_to_bright_blue, brightness=0.15))
+                scene.add(Box(y=50, width=60, height=height, colour=RED))
+                self.assertNotIn("38;5;18m", scene.to_text(coloured=True))
 
 
 class MovementTest(unittest.TestCase):
