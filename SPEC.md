@@ -1,0 +1,229 @@
+# Spec: Ascicle, a framework for ASCII scenes — V1
+
+Status: approved
+
+## Objective
+
+Build a Python framework for making rich, moving ASCII scenes in the terminal: a coffee cup, a solar system, a city with cars, an aquarium, a train in the mountains.
+
+**The user** is someone writing a scene. They describe what is in it and how it moves. They never deal with terminal codes, shading, frame timing, layers or mouse signals. If they do look underneath, the code there is just as easy to read.
+
+**Success** means a new scene takes one short file, and its picture is so full and well shaded that from a distance it reads as an image, like the coffee cup does today.
+
+## How it feels to use
+
+A complete scene:
+
+```python
+from ascicle import Backdrop, Ball, Box, Group, Particles, Scene
+
+
+def main():
+    scene = Scene()
+    scene.add(Backdrop(top="navy", bottom="purple"))
+    add_cars(scene)
+    scene.play()
+
+
+def add_cars(scene):
+    for x in range(-90, 90, 45):
+        scene.add(make_car(x))
+
+
+def make_car(x):
+    car = Group(x=x, y=88, layer=2)
+    car.add(Box(width=22, height=7, colour="red"))
+    car.add(Box(y=-6, width=12, height=6, colour="blue"))
+    car.add(Ball(x=-7, y=4, width=6, height=6, colour="grey"))
+    car.add(Ball(x=7, y=4, width=6, height=6, colour="grey"))
+    car.add(Particles(x=-12, y=2, per_second=8, lifetime=(0.5, 1), speed_x=(-8, -4), size=2, colour="grey"))
+    car.every_frame(drive)
+    return car
+
+
+def drive(car, scene):
+    if scene.mouse.is_near(car, distance=20):
+        return
+
+    car.x += 30 * scene.seconds
+    has_left_screen = car.x > scene.right + 15
+    if has_left_screen:
+        car.x = scene.left - 15
+
+
+main()
+```
+
+### Why this style
+
+| Library | What we take | What we leave |
+|---|---|---|
+| Ursina | Everything is a thing with a position. You attach behaviour to the thing itself. | 3D, cameras, colliders |
+| Manim | Small shapes grouped into a bigger one that moves as a whole. Functions attached to a thing run every frame. | Every scene being a class |
+| KAPLAY | Particles described with plain ranges, such as `lifetime=(3, 5)`. | Building things from lists of components |
+| Pygame Zero | Almost no setup. Moving things and drawing them are separate jobs. | Magic function names that run on their own |
+| ReportLab | Add things in a normal `for` loop, then make one final call. | — |
+| asciimatics | Proof that particles work well in a terminal. | Separate effect, emitter and particle classes. We use one: `Particles`. |
+
+## What the framework offers
+
+### Six ideas to learn
+
+1. **Scene**: holds everything. `add(thing)`, `remove(thing)`, `play()`.
+2. **Shapes**: things you can see.
+3. **Group**: several things that move as one. Groups can hold groups.
+4. **Particles**: steam, smoke, snow, bubbles, sparks, stars.
+5. **`every_frame(function)`**: how a thing moves or changes.
+6. **Mouse**: how a scene reacts to the user.
+
+### Space
+
+- The scene is always 100 units high: `y=0` is the top and `y=100` is the bottom.
+- `x=0` is the middle. `scene.left` and `scene.right` are the edges, so wider terminals show more.
+- Shapes keep their proportions at any terminal size: a ball is always round.
+- A thing inside a group is placed relative to that group.
+
+### Shapes
+
+| Shape | Good for |
+|---|---|
+| `Backdrop` | Sky, space, water: a full-screen blend from one colour to another |
+| `Ball` | Planets, wheels, bubbles, cups seen from above; width and height may differ |
+| `Box` | Buildings, windows, train carriages |
+| `Ring` | Orbits, handles, planet rings |
+| `Polygon` | Mountains, roofs, fish, trees |
+| `Drawn` | Anything else: the user gives a function that returns the light at a point |
+
+Every shape and group has `x`, `y` and `layer`. Groups also have `scale`, and `flipped` to face the other way. Shapes also have:
+
+- `colour`: a name such as `"red"`, or a list of terminal colours from dark to bright.
+- `brightness`: from 0 to 1.
+- `glow`: how far light spreads around the shape, for suns, lamps and headlights.
+- `grain`: how rough the surface looks, for rock, concrete and planets.
+
+Shapes are lit from the upper left, like the coffee cup. Edges are smoothed.
+
+Higher layers are in front. On the same layer, the thing added last is in front.
+
+### Particles
+
+| Setting | Meaning |
+|---|---|
+| `x`, `y`, `width`, `height` | The area where particles are born |
+| `per_second` | How many are born each second |
+| `lifetime` | How long each one lives |
+| `speed_x`, `speed_y` | Starting speed |
+| `gravity` | Pull downwards; negative floats up |
+| `sway` | Side-to-side drift |
+| `size`, `growth` | Starting size, and how fast it grows |
+| `thickness` | How solid each particle looks |
+| `colour` | Same as for shapes |
+| `pushed_by_mouse` | Whether the mouse stirs them |
+
+`lifetime`, `speed_x`, `speed_y` and `size` accept one number, or a range such as `(3, 5)` from which each particle picks its own value.
+
+Particles are born where their group is, then stay behind when it moves, so smoke trails after a train.
+
+### Movement and mouse
+
+- `thing.every_frame(function)` calls `function(thing, scene)` on every frame.
+- `thing.on_click(function)` calls `function(thing, scene)` when the thing is clicked.
+- `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
+- `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
+- `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.
+
+### Playing
+
+- `scene.play()` runs until Ctrl+C, then leaves the terminal exactly as it was, even after an error or a kill signal.
+- Any scene run with `--frame 30` prints its 30th frame as plain text and exits.
+
+### Mistakes
+
+A wrong value stops the scene before the screen opens, with one plain sentence. Example: `There is no colour called "rde". Did you mean "red"?`
+
+## Tech Stack
+
+- Python 3.14, already set in `mise.toml`.
+- Standard library only. The coffee scene takes about 10 ms per frame at 200x60 today, out of the 67 ms available at 15 frames per second.
+- macOS and Linux terminals with 256 colours.
+
+## Commands
+
+Run from this folder:
+
+```
+Play an example:    mise exec -- python -m examples.city
+Print one frame:    mise exec -- python -m examples.city --frame 30
+Run all tests:      mise exec -- python -m unittest discover tests
+Measure speed:      mise exec -- python -m tests.measure_speed
+```
+
+## Project Structure
+
+```
+ascicle/            The framework
+  __init__.py       The names a user can import
+  scene.py          Scene: adding things, timing, playing
+  things.py         What every thing shares, and Group
+  shapes.py         Backdrop, Ball, Box, Ring, Polygon, Drawn
+  light.py          Shading, glow and grain
+  particles.py      Particles
+  picture.py        Combines layers into one picture, then into text
+  colours.py        Named colours
+  mouse.py          Mouse position and clicks
+  terminal.py       Opening, showing and restoring the terminal
+examples/           coffee, solar_system, city, aquarium, mountain_train
+tests/              Tests and the speed measurement
+README.md           Short guide: one small example per idea
+../coffee/          The original program, outside this folder, left untouched
+```
+
+## Code Style
+
+One code style applies to the framework and the examples. The example above shows the target style.
+
+One rule bends: "no mutated arguments". Things in a scene move, so a function given to `every_frame` changes the thing it receives. Only things, the scene and the mouse hold changing data. Shading, colour and picture code takes data in and returns results.
+
+## Testing Strategy
+
+Tests use `unittest`, which comes with Python.
+
+- **Calculations**: shading, layers, group positions, particle birth and death, mouse reading.
+- **Whole scenes**: every example runs with `--frame` at 80x24, 120x40 and 200x60.
+- **Coffee comparison**: the new cup without steam is compared with the original.
+- **By eye**: you watch each example and try the mouse. Tests cannot judge whether it looks good.
+
+## Boundaries
+
+- **Always**: follow the code style file, run all tests after each task, restore the terminal on exit.
+- **Ask first**: adding any package, changing how scenes are written, adding a shape or setting not listed here.
+- **Never**: change the `../coffee/` folder, put terminal codes in an example, add a framework feature that only one example needs.
+
+## Success Criteria
+
+1. All five examples play, move and react to the mouse:
+   - **coffee**: steam is pushed by the mouse.
+   - **solar_system**: glowing sun, shaded planets passing in front of and behind it, stars; clicking a planet does something visible.
+   - **city**: lit windows, cars with headlights; cars stop near the mouse.
+   - **aquarium**: fish, plants and bubbles; fish swim away from the mouse.
+   - **mountain_train**: layered mountains and a train with trailing smoke; the mouse pushes the smoke.
+2. The framework is finished using coffee, solar_system and city. Aquarium and mountain_train are then written **without changing the framework**. This proves it works for scenes it was not designed around. If a change is needed, it is reported, not hidden.
+3. Each example is one file under 100 lines, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
+4. The new cup without steam matches the original character for character at 120x40.
+5. In city, aquarium and mountain_train, at least 80% of the screen is filled with visible characters.
+6. Every example averages under 67 ms per frame at 200x60 on this Mac.
+7. After Ctrl+C, a kill signal or an error in the user's code, the cursor, colours and typing work normally.
+8. Every file in `ascicle/` is under 200 lines.
+
+## Out of Scope (Deferred)
+
+- Real 3D and a movable camera: a much bigger framework, and layers cover the V1 scenes.
+- Adapting when the terminal is resized during play: V1 uses the size at the start.
+- Keyboard controls: V1 is about the mouse.
+- Collisions and physics between things: not needed by any V1 scene.
+- Text and signs inside scenes: not needed by any V1 scene.
+- Turning photos into ASCII: a separate feature.
+- Saving as a GIF or video: a separate feature.
+- Sound: a separate feature.
+- Windows: needs different terminal and mouse code.
+- Publishing to PyPI: this is for personal use for now.
