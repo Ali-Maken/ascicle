@@ -1,29 +1,47 @@
+import random
+
 from ascicle.colours import find_colours
+from ascicle.shapes import Backdrop
 
 
-def draw_picture(shapes, view):
+def draw_picture(things, view):
+    back_to_front = sorted(things, key=lambda thing: thing.layer)
     picture = {}
-    for shape in shapes:
-        picture |= draw_shape(shape, view)
+    for thing in back_to_front:
+        picture |= draw_thing(thing, view)
     return picture
 
 
-def draw_shape(shape, view):
-    left = shape.x - shape.width / 2
-    top = shape.y - shape.height / 2
-    colours = find_colours(shape.colour)
+def draw_thing(thing, view):
+    if isinstance(thing, Backdrop):
+        return draw_backdrop(thing, view)
+    return draw_shape(thing, view)
+
+
+def draw_backdrop(backdrop, view):
+    top_colours = find_colours(backdrop.top)
+    bottom_colours = find_colours(backdrop.bottom)
+    same_every_time = random.Random(1)
     drawing = {}
-    for row in view.rows_between(top, top + shape.height):
-        for part, y in enumerate(heights_inside_row(row, view)):
-            for column in view.columns_between(left, left + shape.width):
-                light = shape.light_at(view.x_of(column) - shape.x, y - shape.y)
-                if light:
-                    drawing[row, column, part] = light, colours
+    for row in range(view.rows):
+        for column in range(view.columns):
+            is_bottom_colour = same_every_time.random() < row / (view.rows - 1)
+            colours = bottom_colours if is_bottom_colour else top_colours
+            light = backdrop.brightness * same_every_time.uniform(0.7, 1)
+            drawing |= {(row, column, part): (light, colours) for part in range(3)}
     return drawing
 
 
-def heights_inside_row(row, view):
-    return view.y_of(row - 0.33), view.y_of(row), view.y_of(row + 0.33)
+def draw_shape(shape, view):
+    colours = find_colours(shape.colour)
+    left, right = shape.x - shape.width / 2, shape.x + shape.width / 2
+    top, bottom = shape.y - shape.height / 2, shape.y + shape.height / 2
+    drawing = {}
+    for point, x, y in view.points_inside(left, right, top, bottom):
+        light = shape.light_at(x - shape.x, y - shape.y) * shape.brightness
+        if light:
+            drawing[point] = light, colours
+    return drawing
 
 
 def picture_to_text(picture, view, coloured):
@@ -47,12 +65,11 @@ def cells_to_text(cells, coloured):
     text = ""
     last_colour = None
     for light, colours in cells:
-        if coloured and colours:
-            colour = pick_by_light(colours, light)
-            is_new_colour = colour != last_colour
-            if is_new_colour:
-                text += f"\033[38;5;{colour}m"
-                last_colour = colour
+        colour = pick_by_light(colours, light) if coloured and colours else last_colour
+        is_new_colour = colour != last_colour
+        if is_new_colour:
+            text += f"\033[38;5;{colour}m"
+        last_colour = colour
         text += pick_by_light(" .:-=+*#%@", light)
     return text
 

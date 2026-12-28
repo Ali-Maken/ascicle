@@ -10,12 +10,17 @@ class View:
     def y_of(self, row):
         return (row + 0.5 - self.rows / 2) / self.rows_per_unit + 50
 
-    def columns_between(self, left, right):
-        first = self.columns / 2 + left * self.rows_per_unit * 2
-        last = self.columns / 2 + right * self.rows_per_unit * 2
-        return range(max(0, int(first) - 1), min(self.columns, int(last) + 2))
+    def column_of(self, x):
+        return int(self.columns / 2 + x * self.rows_per_unit * 2)
 
-    def rows_between(self, top, bottom):
-        first = self.rows / 2 + (top - 50) * self.rows_per_unit
-        last = self.rows / 2 + (bottom - 50) * self.rows_per_unit
-        return range(max(0, int(first) - 1), min(self.rows, int(last) + 2))
+    def row_of(self, y):
+        return int(self.rows / 2 + (y - 50) * self.rows_per_unit)
+
+    def points_inside(self, left, right, top, bottom):
+        columns = range(max(0, self.column_of(left) - 1), min(self.columns, self.column_of(right) + 2))
+        rows = range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
+        for row in rows:
+            for part in range(3):
+                y = self.y_of(row + (part - 1) * 0.33)
+                for column in columns:
+                    yield (row, column, part), self.x_of(column), y

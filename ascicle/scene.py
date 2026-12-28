@@ -13,25 +13,46 @@ class Scene:
     def __init__(self):
         columns, rows = shutil.get_terminal_size()
         self.view = View(columns, rows)
+        self.left = self.view.x_of(-0.5)
+        self.right = self.view.x_of(columns - 0.5)
         self.things = []
+        self.seconds = 0
+        self.time = 0
 
     def add(self, thing):
         self.things.append(thing)
 
+    def remove(self, thing):
+        self.things.remove(thing)
+
     def play(self):
         frame_number = read_frame_number()
         if frame_number is not None:
-            print(self.to_text())
+            self.print_frame(frame_number)
             return
 
         with full_screen():
             self.animate()
 
+    def print_frame(self, frame_number):
+        for _ in range(frame_number):
+            self.move(FRAME_TIME)
+        print(self.to_text())
+
     def animate(self):
+        last_time = time.monotonic()
         while True:
-            start = time.monotonic()
+            seconds = min(time.monotonic() - last_time, 0.1)
+            last_time = time.monotonic()
+            self.move(seconds)
             show_on_screen(self.to_text(coloured=True))
-            time.sleep(max(0, start + FRAME_TIME - time.monotonic()))
+            time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
+
+    def move(self, seconds):
+        self.seconds = seconds
+        self.time += seconds
+        for thing in list(self.things):
+            thing.move(self)
 
     def to_text(self, coloured=False):
         picture = draw_picture(self.things, self.view)

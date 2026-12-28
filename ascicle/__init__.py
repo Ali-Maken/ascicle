@@ -1,4 +1,4 @@
 from ascicle.scene import Scene
-from ascicle.shapes import Ball
+from ascicle.shapes import Backdrop, Ball, Box
 
-__all__ = ["Ball", "Scene"]
+__all__ = ["Backdrop", "Ball", "Box", "Scene"]
