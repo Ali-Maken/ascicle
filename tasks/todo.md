@@ -94,13 +94,13 @@ Adds `Particles` with every setting in the spec except `pushed_by_mouse`.
 - **Needs:** Task 6
 - **Files:** `ascicle/particles.py`, `ascicle/picture.py`, `ascicle/scene.py`, `examples/coffee/`, `tests/test_particles.py`
 
-### [ ] Task 8: Push steam with the mouse
+### [x] Task 8: Push steam with the mouse
 
 Adds the mouse position and `pushed_by_mouse`.
 
 - **Done when:**
-  - [ ] Mouse signals become the correct scene position.
-  - [ ] Only particles near the mouse path are pushed.
+  - [x] Mouse signals become the correct scene position.
+  - [x] Only particles near the mouse path are pushed.
 - **Check:** sweep the mouse through the steam.
 - **Needs:** Task 7
 - **Files:** `ascicle/mouse.py`, `ascicle/particles.py`, `ascicle/scene.py`, `examples/coffee/`, `tests/test_mouse.py`

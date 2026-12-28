@@ -2,9 +2,10 @@ import argparse
 import shutil
 import time
 
+from ascicle.mouse import Mouse, find_mouse_spots
 from ascicle.particles import Particles
 from ascicle.picture import draw_changed_things, picture_to_text, stack_drawings
-from ascicle.terminal import full_screen, show_on_screen
+from ascicle.terminal import full_screen, read_input, show_on_screen
 from ascicle.things import Place, find_visible_things
 from ascicle.view import View
 
@@ -17,6 +18,7 @@ class Scene:
         self.view = View(columns, rows)
         self.left = self.view.x_of(-0.5)
         self.right = self.view.x_of(columns - 0.5)
+        self.mouse = Mouse()
         self.things = []
         self.drawings = {}
         self.seconds = 0
@@ -47,6 +49,7 @@ class Scene:
         while True:
             seconds = min(time.monotonic() - last_time, 0.1)
             last_time = time.monotonic()
+            self.mouse.follow(find_mouse_spots(read_input(), self.view))
             self.move(seconds)
             show_on_screen(self.to_text(coloured=True))
             time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
@@ -61,7 +64,7 @@ class Scene:
     def move_particles(self):
         for thing, place in find_visible_things(self.things, Place()):
             if isinstance(thing, Particles):
-                thing.flow(place, self.seconds)
+                thing.flow(place, self.seconds, self.mouse.path)
 
     def to_text(self, coloured=False):
         self.drawings = draw_changed_things(self.things, self.view, self.drawings)

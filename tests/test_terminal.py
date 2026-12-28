@@ -16,6 +16,14 @@ scene.add(Ball(y=50, width=60, height=60))
 scene.play()
 """
 
+SHOW_MOUSE_AFTERWARDS = """
+from ascicle import Scene
+
+scene = Scene()
+scene.play()
+print("mouse was right of the middle:", scene.mouse.x > 0)
+"""
+
 BREAK_WHILE_PLAYING = """
 from ascicle import Ball, Scene
 
@@ -29,11 +37,13 @@ scene.play()
 """
 
 
-def play_in_terminal(code, stop_signal=None):
+def play_in_terminal(code, stop_signal=None, mouse_signals=b""):
     controller, terminal = pty.openpty()
     settings_before = termios.tcgetattr(terminal)
     process = subprocess.Popen([sys.executable, "-c", code], stdin=terminal, stdout=terminal, stderr=terminal)
-    output = read_for(controller, seconds=1)
+    output = read_for(controller, seconds=0.7)
+    os.write(controller, mouse_signals)
+    output += read_for(controller, seconds=0.3)
     if stop_signal:
         process.send_signal(stop_signal)
     output += read_for(controller, seconds=0.5)
@@ -61,6 +71,7 @@ class TerminalTest(unittest.TestCase):
         self.assertIn("\033[0m", end)
         self.assertIn("\033[?25h", end)
         self.assertIn("\033[?1049l", end)
+        self.assertIn("\033[?1003l", end)
         self.assertTrue(are_settings_restored)
 
     def test_ctrl_c_restores_the_terminal(self):
@@ -80,3 +91,7 @@ class TerminalTest(unittest.TestCase):
     def test_picture_is_redrawn_many_times(self):
         output, _ = play_in_terminal(PLAY_BALL, signal.SIGINT)
         self.assertGreater(output.count("\033[H"), 8)
+
+    def test_mouse_signals_reach_the_scene(self):
+        output, _ = play_in_terminal(SHOW_MOUSE_AFTERWARDS, signal.SIGINT, mouse_signals=b"\033[<35;70;5M")
+        self.assertIn("mouse was right of the middle: True", output)

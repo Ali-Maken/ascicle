@@ -27,6 +27,7 @@ def make_steam():
         growth=2,
         thickness=0.17,
         colour="grey",
+        pushed_by_mouse=True,
     )
 
 

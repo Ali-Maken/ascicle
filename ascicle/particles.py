@@ -1,7 +1,9 @@
+import itertools
 import math
 import random
 from dataclasses import dataclass, replace
 
+from ascicle.light import fade_towards_edge
 from ascicle.things import Thing
 
 
@@ -33,6 +35,7 @@ class Particles(Thing):
         growth=0,
         thickness=0.2,
         colour="grey",
+        pushed_by_mouse=False,
         layer=0,
     ):
         super().__init__(x, y, layer)
@@ -48,21 +51,24 @@ class Particles(Thing):
         self.growth = growth
         self.thickness = thickness
         self.colour = colour
+        self.pushed_by_mouse = pushed_by_mouse
         self.alive = []
         self.births_due = 0
         self.is_flowing = False
 
-    def flow(self, place, seconds):
+    def flow(self, place, seconds, mouse_path):
         if not self.is_flowing:
             self.fill_with_earlier_particles(place)
         self.give_birth(place, seconds)
+        if self.pushed_by_mouse:
+            self.alive = push_particles(self.alive, mouse_path, place.scale)
         self.alive = move_particles(self.alive, self, place.scale, seconds)
 
     def fill_with_earlier_particles(self, place):
         self.is_flowing = True
         longest_lifetime = max(self.lifetime) if isinstance(self.lifetime, tuple) else self.lifetime
         for _ in range(60):
-            self.flow(place, longest_lifetime / 60)
+            self.flow(place, longest_lifetime / 60, mouse_path=[])
 
     def give_birth(self, place, seconds):
         self.births_due += self.per_second * seconds
@@ -110,3 +116,39 @@ def move_particle(particle, source, scale, seconds):
         size=particle.size + source.growth * scale * seconds,
         age=particle.age + seconds,
     )
+
+
+def push_particles(particles, mouse_path, scale):
+    for start, end in itertools.pairwise(mouse_path):
+        particles = [push_particle(particle, start, end, scale) for particle in particles]
+    return particles
+
+
+def push_particle(particle, start, end, scale):
+    start_x, start_y = start
+    end_x, end_y = end
+    distance = math.hypot(particle.x - end_x, particle.y - end_y) / (18 * scale)
+    is_out_of_reach = distance >= 1
+    if is_out_of_reach:
+        return particle
+
+    push = 3 * fade_towards_edge(distance)
+    return replace(
+        particle,
+        speed_x=particle.speed_x + push * limit(end_x - start_x, 10 * scale),
+        speed_y=push_without_turning_back(particle.speed_y, push * limit(end_y - start_y, 10 * scale)),
+    )
+
+
+def limit(movement, largest):
+    return max(-largest, min(movement, largest))
+
+
+def push_without_turning_back(speed, push):
+    is_rising = speed < 0
+    is_falling = speed > 0
+    if is_rising:
+        return min(speed + push, 0)
+    if is_falling:
+        return max(speed + push, 0)
+    return push
