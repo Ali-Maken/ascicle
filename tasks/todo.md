@@ -10,14 +10,9 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 - [x] 6 to 8: the coffee cup, steam, pushing steam with the mouse
 - [x] 8b: fixes from the first judge, `Text`, `Canvas`, the guide
 - [x] 8c: installing, and tidy folders
+- [x] 9: hovering and clicking
 
 ## Phase 3: Finish the parts
-
-### [ ] Task 9: React to hovering and clicking
-
-- [ ] A click reaches only the front thing. Clicking any part of a group clicks the group.
-- [ ] `is_over` and `is_near` are false until the mouse moves.
-- [ ] A mouse signal that arrives in two halves is not lost.
 
 ### [ ] Task 10: Add glow and rough surfaces
 

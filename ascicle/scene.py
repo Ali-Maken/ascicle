@@ -2,12 +2,12 @@ import argparse
 import shutil
 import time
 
-from ascicle.picture.picture import draw_changed_things, picture_to_text, stack_drawings
+from ascicle.picture.picture import draw_changed_things, find_front_thing, picture_to_text, stack_drawings
 from ascicle.picture.view import View
-from ascicle.terminal.mouse import Mouse, find_mouse_spots
+from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import full_screen, read_input, show_on_screen
 from ascicle.things.particles import Particles
-from ascicle.things.thing import Place, find_visible_things
+from ascicle.things.thing import Place, find_visible_things, find_with_groups
 
 FRAME_TIME = 1 / 15
 
@@ -52,7 +52,7 @@ class Scene:
         while True:
             seconds = min(time.monotonic() - last_time, 0.1)
             last_time = time.monotonic()
-            self.mouse.follow(find_mouse_spots(read_input(), self.view))
+            self.mouse.read(read_input(), self.view)
             self.move(seconds)
             show_on_screen(self.to_text(coloured=True))
             time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
@@ -60,9 +60,22 @@ class Scene:
     def move(self, seconds):
         self.seconds = seconds
         self.time += seconds
+        self.mouse.things_under = self.find_things_at(self.mouse.x, self.mouse.y)
+        self.click_things()
         for thing in list(self.things):
             thing.move(self)
         self.move_particles()
+
+    def find_things_at(self, x, y):
+        front_thing = find_front_thing(self.drawings, self.view, x, y)
+        return find_with_groups(front_thing)
+
+    def click_things(self):
+        clicks = self.mouse.clicks
+        self.mouse.clicks = []
+        for x, y in clicks:
+            for thing in self.find_things_at(x, y):
+                thing.click(self)
 
     def move_particles(self):
         for thing, place in find_visible_things(self.things, Place()):

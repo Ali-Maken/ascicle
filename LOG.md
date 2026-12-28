@@ -6,7 +6,6 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 - Clicking, glow, rough surfaces and polygons, then the solar system and city.
 - Glow must light the area around a shape while the shape stays solid.
-- A click on a wheel must know it belongs to a car.
 - Wrong settings, such as `lifetime=[3, 5]`, still give confusing errors (Task 14).
 - A faint line shows above some bright edges against the sky.
 
@@ -17,6 +16,11 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Task 9: Clicking and hovering
+
+- Found: a clicked wheel did not know its car. Improved: every thing knows its group.
+- Found: a mouse signal could arrive in two halves and be lost. Improved: the first half waits for the second.
 
 ## Tidying up
 

@@ -25,6 +25,16 @@ def has_changed(thing, old_drawing):
     return is_new_here or not thing.still or vars(thing) != old_drawing.settings
 
 
+def find_front_thing(drawings, view, x, y):
+    row, column = view.row_of(y), view.column_of(x)
+    for (thing, _), drawing in reversed(drawings.items()):
+        is_solid = not isinstance(thing, Particles)
+        is_here = any((row, column, part) in drawing.points for part in ("top", "middle", "bottom"))
+        if is_solid and is_here:
+            return thing
+    return None
+
+
 def stack_drawings(drawings):
     picture = {}
     for (thing, _), drawing in drawings.items():

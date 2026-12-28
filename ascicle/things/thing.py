@@ -10,13 +10,22 @@ class Thing:
         self.layer = layer
         self.scale = scale
         self.flipped = flipped
+        self.group = None
         self.movements = []
+        self.click_functions = []
 
     def every_frame(self, function):
         self.movements.append(function)
 
+    def on_click(self, function):
+        self.click_functions.append(function)
+
     def move(self, scene):
         for function in self.movements:
+            function(self, scene)
+
+    def click(self, scene):
+        for function in self.click_functions:
             function(self, scene)
 
 
@@ -26,6 +35,7 @@ class Group(Thing):
         self.things = []
 
     def add(self, thing):
+        thing.group = self
         self.things.append(thing)
 
     def remove(self, thing):
@@ -55,6 +65,19 @@ def find_visible_things(things, outer_place):
         else:
             visible_things.append((thing, place))
     return visible_things
+
+
+def find_place(thing):
+    outer_place = find_place(thing.group) if thing.group else Place()
+    return place_inside(thing, outer_place)
+
+
+def find_with_groups(thing):
+    found = []
+    while thing:
+        found.append(thing)
+        thing = thing.group
+    return found
 
 
 def place_inside(thing, outer_place):

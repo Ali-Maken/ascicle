@@ -104,7 +104,33 @@ scene.play()
 
 ## Mouse
 
-`scene.mouse.x` and `scene.mouse.y` say where it is.
+```python
+from ascicle import Ball, Scene
+
+
+def turn_red(ball, scene):
+    ball.colour = "red"
+
+
+def grow_under_the_mouse(ball, scene):
+    ball.width = 50 if scene.mouse.is_over(ball) else 40
+
+
+scene = Scene()
+ball = Ball(y=50, width=40, height=40)
+ball.on_click(turn_red)
+ball.every_frame(grow_under_the_mouse)
+scene.add(ball)
+scene.play()
+```
+
+| Ask | Meaning |
+|---|---|
+| `thing.on_click(function)` | Runs `function(thing, scene)` when the thing, or any part of a group, is clicked |
+| `scene.mouse.is_over(thing)` | The thing is under the mouse, with nothing in front |
+| `scene.mouse.is_near(thing, distance=20)` | The mouse is within 20 units of its centre |
+| `scene.mouse.x`, `scene.mouse.y` | Where the mouse is |
+| `scene.mouse.is_down` | A button is held |
 
 ## Go deeper
 

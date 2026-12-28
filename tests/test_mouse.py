@@ -1,27 +1,139 @@
 import unittest
 
-from ascicle import Particles
-from ascicle.terminal.mouse import find_mouse_spots
+from ascicle import Ball, Box, Group, Particles, Text
 from tests.helpers import make_scene
 
+MIDDLE = "41;13"
 
-class MouseSpotTest(unittest.TestCase):
+
+class SignalTest(unittest.TestCase):
     def test_screen_corners_become_scene_edges(self):
         scene = make_scene()
-        first, last = find_mouse_spots("\033[<35;1;1M\033[<35;80;24M", scene.view)
-        self.assertAlmostEqual(first[0], scene.left, delta=2)
-        self.assertAlmostEqual(first[1], 0, delta=3)
-        self.assertAlmostEqual(last[0], scene.right, delta=2)
-        self.assertAlmostEqual(last[1], 100, delta=3)
+        scene.mouse.read("\033[<35;1;1M", scene.view)
+        self.assertAlmostEqual(scene.mouse.x, scene.left, delta=2)
+        self.assertAlmostEqual(scene.mouse.y, 0, delta=3)
+        scene.mouse.read("\033[<35;80;24M", scene.view)
+        self.assertAlmostEqual(scene.mouse.x, scene.right, delta=2)
+        self.assertAlmostEqual(scene.mouse.y, 100, delta=3)
 
     def test_ordinary_typing_is_ignored(self):
-        self.assertEqual(find_mouse_spots("hello 12;5M", make_scene().view), [])
+        scene = make_scene()
+        scene.mouse.read("hello 12;5M", scene.view)
+        self.assertFalse(scene.mouse.has_moved)
 
     def test_mouse_stays_where_it_was_last_seen(self):
         scene = make_scene()
-        scene.mouse.follow([(5, 40), (10, 60)])
-        scene.mouse.follow([])
-        self.assertEqual((scene.mouse.x, scene.mouse.y), (10, 60))
+        scene.mouse.read("\033[<35;80;24M", scene.view)
+        last_x = scene.mouse.x
+        scene.mouse.read("", scene.view)
+        self.assertEqual(scene.mouse.x, last_x)
+
+    def test_signal_arriving_in_two_halves_is_not_lost(self):
+        scene = make_scene()
+        scene.mouse.read("\033[<0;40;12M", scene.view)
+        scene.mouse.read("\033[<0;4", scene.view)
+        self.assertTrue(scene.mouse.is_down)
+        scene.mouse.read("0;12m", scene.view)
+        self.assertFalse(scene.mouse.is_down)
+
+    def test_scroll_wheel_is_not_a_press(self):
+        scene = make_scene()
+        scene.mouse.read("\033[<64;40;12M", scene.view)
+        self.assertFalse(scene.mouse.is_down)
+
+
+class HoverTest(unittest.TestCase):
+    def hover_middle(self, *things):
+        scene = make_scene()
+        for thing in things:
+            scene.add(thing)
+        scene.to_text()
+        scene.mouse.read(f"\033[<35;{MIDDLE}M", scene.view)
+        scene.move(1 / 15)
+        return scene.mouse
+
+    def test_nothing_is_near_or_under_the_mouse_until_it_moves(self):
+        ball = Ball(y=50, width=60, height=60)
+        scene = make_scene()
+        scene.add(ball)
+        scene.to_text()
+        scene.move(1 / 15)
+        self.assertFalse(scene.mouse.is_over(ball))
+        self.assertFalse(scene.mouse.is_near(ball, distance=1000))
+
+    def test_mouse_is_over_a_shape_and_its_groups(self):
+        wheel = Ball(x=10, width=20, height=20)
+        car = Group(x=-10, y=50)
+        car.add(wheel)
+        far_away = Ball(x=70, y=50)
+        mouse = self.hover_middle(car, far_away)
+        self.assertTrue(mouse.is_over(wheel))
+        self.assertTrue(mouse.is_over(car))
+        self.assertFalse(mouse.is_over(far_away))
+
+    def test_covered_things_are_not_under_the_mouse(self):
+        behind = Box(y=50, width=40, height=40)
+        in_front = Box(y=50, width=40, height=40)
+        mouse = self.hover_middle(behind, in_front)
+        self.assertTrue(mouse.is_over(in_front))
+        self.assertFalse(mouse.is_over(behind))
+
+    def test_steam_does_not_get_in_the_way(self):
+        cup = Box(y=50, width=40, height=40)
+        steam = Particles(y=50, size=40, thickness=3, per_second=60)
+        self.assertTrue(self.hover_middle(cup, steam).is_over(cup))
+
+    def test_near_is_measured_from_the_middle_even_inside_groups(self):
+        wheel = Ball(x=10)
+        car = Group(y=50, scale=3, flipped=True)
+        car.add(wheel)
+        mouse = self.hover_middle(car)
+        self.assertTrue(mouse.is_near(wheel, distance=35))
+        self.assertFalse(mouse.is_near(wheel, distance=25))
+
+
+class ClickTest(unittest.TestCase):
+    def click_middle(self, *things):
+        self.clicked = []
+        scene = make_scene()
+        for thing in things:
+            scene.add(thing)
+        scene.to_text()
+        scene.mouse.read(f"\033[<0;{MIDDLE}M\033[<0;{MIDDLE}m", scene.view)
+        scene.move(1 / 15)
+        scene.move(1 / 15)
+        return self.clicked
+
+    def remember(self, thing, scene):
+        self.clicked.append(thing)
+
+    def test_quick_click_reaches_the_thing_once(self):
+        ball = Ball(y=50, width=40, height=40)
+        ball.on_click(self.remember)
+        self.assertEqual(self.click_middle(ball), [ball])
+
+    def test_clicking_a_part_clicks_its_group(self):
+        car = Group(y=50)
+        car.add(Ball(width=40, height=40))
+        car.on_click(self.remember)
+        self.assertEqual(self.click_middle(car), [car])
+
+    def test_only_the_front_thing_is_clicked(self):
+        behind = Ball(y=50, width=40, height=40)
+        behind.on_click(self.remember)
+        in_front = Ball(y=50, width=40, height=40, layer=1)
+        in_front.on_click(self.remember)
+        self.assertEqual(self.click_middle(in_front, behind), [in_front])
+
+    def test_text_can_be_a_button(self):
+        button = Text("START", y=50)
+        button.on_click(self.remember)
+        self.assertEqual(self.click_middle(button), [button])
+
+    def test_clicking_empty_space_does_nothing(self):
+        ball = Ball(x=70, y=50)
+        ball.on_click(self.remember)
+        self.assertEqual(self.click_middle(ball), [])
 
 
 class PushTest(unittest.TestCase):
