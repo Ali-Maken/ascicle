@@ -78,7 +78,7 @@ main()
 
 ### Space
 
-- The scene is always 100 units high: `y=0` is the top and `y=100` is the bottom.
+- The space from `y=0` to `y=100` always fits in the window. A tall, narrow window shows more above and below: `scene.top` and `scene.bottom` are the real edges.
 - `x=0` is the middle. `scene.left` and `scene.right` are the edges, so wider terminals show more.
 - Shapes keep their proportions at any terminal size: a ball is always round.
 - A thing inside a group is placed relative to that group.
@@ -92,6 +92,7 @@ main()
 | `Box` | Buildings, windows, train carriages |
 | `Ring` | Orbits, handles, planet rings |
 | `Polygon` | Mountains, roofs, fish, trees |
+| `Text` | Signs, labels, small ASCII drawings |
 | `Drawn` | Anything else: the user gives a function that returns the light at a point |
 
 Every shape and group has `x`, `y` and `layer`. Groups also have `scale`, and `flipped` to face the other way. Shapes also have:
@@ -104,6 +105,14 @@ Every shape and group has `x`, `y` and `layer`. Groups also have `scale`, and `f
 Shapes are lit from the upper left, like the coffee cup. Edges are smoothed.
 
 Higher layers are in front. On the same layer, the thing added last is in front.
+
+### Full control
+
+Ease comes first, but nothing is locked away. Like ReportLab's canvas beneath its flowables:
+
+- `Canvas` writes exact characters in exact colours at any place, and can be redrawn by hand every frame.
+- `Drawn` turns any function into a shape.
+- `particles.alive` lets the user steer every particle.
 
 ### Particles
 
@@ -166,8 +175,10 @@ ascicle/            The framework
   scene.py          Scene: adding things, timing, playing
   things.py         What every thing shares, and Group
   shapes.py         Backdrop, Ball, Box, Ring, Polygon, Drawn
+  canvas.py         Text and Canvas
   light.py          Shading, glow and grain
   particles.py      Particles
+  drawing.py        Draws each kind of thing
   picture.py        Combines layers into one picture, then into text
   view.py           Turns scene positions into rows and columns
   colours.py        Named colours
@@ -176,6 +187,7 @@ ascicle/            The framework
 examples/           One folder each: coffee, solar_system, city, aquarium, mountain_train
 tests/              Tests and the speed measurement
 README.md           Short guide: one small example per idea
+LOG.md              What each task taught us and improved
 ../coffee/          The original program, outside this folder, left untouched
 ```
 
@@ -196,8 +208,8 @@ Tests use `unittest`, which comes with Python.
 
 ## Boundaries
 
-- **Always**: follow the code style file, run all tests after each task, restore the terminal on exit.
-- **Ask first**: adding any package, changing how scenes are written, adding a shape or setting not listed here.
+- **Always**: log what each task taught us in `LOG.md`, follow the code style file, run all tests after each task, restore the terminal on exit.
+- **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
 - **Never**: change the `../coffee/` folder, put terminal codes in an example, add a framework feature that only one example needs.
 
 ## Success Criteria
@@ -208,7 +220,7 @@ Tests use `unittest`, which comes with Python.
    - **city**: lit windows, cars with headlights; cars stop near the mouse.
    - **aquarium**: fish, plants and bubbles; fish swim away from the mouse.
    - **mountain_train**: layered mountains and a train with trailing smoke; the mouse pushes the smoke.
-2. The framework is finished using coffee, solar_system and city. Aquarium and mountain_train are then written **without changing the framework**. This proves it works for scenes it was not designed around. If a change is needed, it is reported, not hidden.
+2. Every new scene improves the framework, and `LOG.md` records what was found and changed. Aquarium and mountain_train should need few or no changes. This shows the framework works for scenes it was not designed around.
 3. Each example has its own folder, is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
 5. In city, aquarium and mountain_train, at least 80% of the screen is filled with visible characters.
@@ -218,11 +230,10 @@ Tests use `unittest`, which comes with Python.
 
 ## Out of Scope (Deferred)
 
-- Real 3D and a movable camera: a much bigger framework, and layers cover the V1 scenes.
+- Real 3D and a movable camera: the next big step, with its own spec. `LOG.md` says when it can start.
 - Adapting when the terminal is resized during play: V1 uses the size at the start.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.
-- Text and signs inside scenes: not needed by any V1 scene.
 - Turning photos into ASCII: a separate feature.
 - Saving as a GIF or video: a separate feature.
 - Sound: a separate feature.

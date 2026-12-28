@@ -5,7 +5,7 @@ Full tasks with checks: `tasks/todo.md`
 
 ## Overview
 
-Build the framework in small steps, each ending with something you can see on screen. The coffee cup comes first because we already know exactly how it should look. The solar system and city then add what they need. After that the framework is frozen, and the aquarium and mountain train prove it works for scenes it was not designed around.
+Build the framework in small steps, each ending with something you can see on screen. The coffee cup comes first because we already know exactly how it should look. The solar system and city then add what they need. The aquarium and mountain train then show whether it works for scenes it was not designed around. Every task improves the framework, and `LOG.md` records how.
 
 ## How the pieces depend on each other
 
@@ -20,7 +20,7 @@ light, colours
                             │
    mouse ───────────────────┘
                             │
-     coffee → solar_system → city → FREEZE → aquarium, mountain_train
+     coffee → solar_system → city → aquarium, mountain_train
 ```
 
 ## Design Decisions
@@ -30,7 +30,7 @@ light, colours
 3. **Steam and glow show only where they are brighter than what is behind them.** This is the coffee program's rule, applied to every scene.
 4. **Things that have not changed are not drawn again.** A city is mostly still buildings. Task 5 measures whether this is enough.
 5. **Particles start already flowing.** A scene opens with full steam or snow, as the coffee program does now.
-6. **Particles always slow down a little, as if in air.** Otherwise one mouse push would move them forever.
+6. **Particles keep the speed they are given.** Only the push from the mouse fades, like wind.
 7. **`--frame` runs without a mouse** and moves time by exactly 1/15 of a second per frame.
 8. **`light_from_upper_left` can be imported too.** The cup needs it inside `Drawn` to be shaded like every other shape.
 
@@ -60,7 +60,7 @@ light, colours
 - [ ] Task 13: Build the city
 - [ ] Task 14: Explain mistakes in plain words
 
-### Checkpoint C: the framework is frozen
+### Checkpoint C: a second judge checks the framework
 
 ### Phase 4: Prove it is general
 - [ ] Task 15: Build the aquarium
@@ -75,7 +75,7 @@ light, colours
 |---|---|---|
 | A full city is too slow in plain Python | High | Measure a stand-in city in Task 5, before anything depends on the design. If it fails, stop and discuss it. |
 | The new cup does not match the original | Medium | Task 6 compares them character by character. |
-| The aquarium or train needs something missing | Medium | Report it and ask you. Never add it silently. |
+| The aquarium or train needs something missing | Medium | Add it and log it. Many changes mean the framework is not general yet. |
 | Scenes work but do not look good | Medium | You look at every checkpoint. Tests cannot judge this. |
 | Making it fast makes it hard to read | Medium | Keep fast code inside one clearly named function, and only if measurements show it is needed. |
 

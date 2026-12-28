@@ -4,8 +4,11 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- Fix what the judge finds.
-- Give full control, like ReportLab's canvas.
+- Solar system: clicking, glow, rough surfaces.
+- Glow must light the area around a shape while the shape stays solid.
+- A click on a wheel must know it belongs to a car.
+- Wrong settings, such as `lifetime=[3, 5]`, still give confusing errors (Task 14).
+- A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
 
@@ -14,6 +17,21 @@ Starts as its own spec, once 2D passes all of these:
 - All five scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Task 8b: First judge
+
+- Found: particles were invisible over a backdrop. Improved: they show without extra settings.
+- Found: tiny things blinked as they moved. Improved: nothing is drawn smaller than one character.
+- Found: no way to place an exact character. Improved: `Text` and `Canvas`.
+- Found: particles slowed down for no visible reason. Improved: they keep their speed.
+- Found: moving water froze. Improved: `Drawn` is redrawn every frame unless `still=True`.
+- Found: a flipped `Drawn` did not turn around. Improved: it does.
+- Found: a size of 0 crashed. Improved: nothing is drawn.
+- Found: dark shapes became see-through. Improved: they stay solid.
+- Found: tall windows show more than 0 to 100. Improved: `scene.top` and `scene.bottom`.
+- Found: Ctrl+\ broke the terminal. Improved: it closes cleanly.
+- Found: `picture.py` was hard to read. Improved: split in two, with named parts.
+- Found: beginners had to read the source. Improved: a guide whose examples are tested.
 
 ## Task 8: Mouse
 

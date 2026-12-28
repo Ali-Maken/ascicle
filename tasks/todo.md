@@ -2,7 +2,7 @@
 
 Plan: `tasks/plan.md` · Spec: `SPEC.md`
 
-Every task also requires: all tests pass with `mise exec -- python -m unittest discover tests`, and the code follows the code style file.
+Every task also requires: `LOG.md` and `README.md` are up to date, all tests pass with `mise exec -- python -m unittest discover tests`, and the code follows the code style file.
 
 ---
 
@@ -112,6 +112,15 @@ Adds the mouse position and `pushed_by_mouse`.
 
 ---
 
+### [x] Task 8b: Fix what the first judge found
+
+- **Done when:**
+  - [x] Every confirmed bug has a test that failed before the fix.
+  - [x] Exact characters, text and hand drawing are possible with public names.
+  - [x] `README.md` lets a beginner start without opening the framework.
+
+---
+
 ## Phase 3: Solar system and city
 
 ### [ ] Task 9: React to hovering and clicking
@@ -121,6 +130,7 @@ Adds `is_over`, `is_near`, `is_down` and `on_click`.
 - **Done when:**
   - [ ] A click reaches only the front thing under the mouse. Clicking any part of a group counts as clicking the group.
   - [ ] `is_over` and `is_near` are false until the mouse moves.
+  - [ ] A mouse signal that arrives in two halves is not lost.
 - **Check:** play a ball that changes colour when clicked.
 - **Needs:** Task 8
 - **Files:** `ascicle/mouse.py`, `ascicle/things.py`, `ascicle/scene.py`, `tests/test_mouse.py`
@@ -130,7 +140,7 @@ Adds `is_over`, `is_near`, `is_down` and `on_click`.
 Adds `glow` and `grain` to every shape.
 
 - **Done when:**
-  - [ ] Glow fades with distance and never darkens what is behind it.
+  - [ ] Glow fades with distance and never darkens what is behind it, while the shape itself stays solid.
   - [ ] Grain stays fixed to the surface and does not flicker as the thing moves.
 - **Check:** play a glowing ball beside a rough one.
 - **Needs:** Task 5
@@ -174,11 +184,11 @@ Adds `glow` and `grain` to every shape.
 - **Needs:** Task 12
 - **Files:** `ascicle/colours.py`, `ascicle/things.py`, `ascicle/shapes.py`, `ascicle/particles.py`, `tests/test_mistakes.py`
 
-### Checkpoint C: the framework is frozen
+### Checkpoint C: a second judge checks the framework
 
 - [ ] You are happy with how all three examples look and react.
 - [ ] Every file in `ascicle/` is under 200 lines.
-- [ ] A copy of `ascicle/` is kept (a git tag, if we use git) to prove that nothing changes after this.
+- [ ] A fresh judge finds no serious problems.
 
 ---
 
@@ -189,7 +199,7 @@ Adds `glow` and `grain` to every shape.
 - **Done when:**
   - [ ] Fish, plants and bubbles move, and fish swim away from the mouse.
   - [ ] It meets the same length, fill and speed limits as the city.
-  - [ ] `ascicle/` is unchanged. If something is missing, stop and report it.
+  - [ ] Every change it needed in `ascicle/` is in `LOG.md`.
 - **Check:** play it and chase the fish.
 - **Needs:** Checkpoint C
 - **Files:** `examples/aquarium/`, `tests/test_examples.py`, `tests/measure_speed.py`
@@ -199,12 +209,12 @@ Adds `glow` and `grain` to every shape.
 - **Done when:**
   - [ ] A train crosses layered mountains with smoke trailing behind it, and the mouse pushes the smoke.
   - [ ] It meets the same length, fill and speed limits as the city.
-  - [ ] `ascicle/` is unchanged. If something is missing, stop and report it.
+  - [ ] Every change it needed in `ascicle/` is in `LOG.md`.
 - **Check:** play it and sweep the smoke.
 - **Needs:** Checkpoint C
 - **Files:** `examples/mountain_train/`, `tests/test_examples.py`, `tests/measure_speed.py`
 
-### [ ] Task 17: Write the guide and check every success criterion
+### [ ] Task 17: Finish the guide and check every success criterion
 
 - **Done when:**
   - [ ] `README.md` has one small working example for each of the six ideas.

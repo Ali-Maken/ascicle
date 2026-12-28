@@ -3,6 +3,7 @@ import math
 import random
 from typing import NamedTuple
 
+from ascicle.canvas import Text
 from ascicle.colours import find_colours
 from ascicle.light import fade_towards_edge
 from ascicle.particles import Particles
@@ -12,6 +13,7 @@ from ascicle.shapes import Backdrop
 class Point(NamedTuple):
     light: float
     colours: list
+    character: str | None = None
 
 
 def draw_thing(thing, place, view):
@@ -19,6 +21,8 @@ def draw_thing(thing, place, view):
         return draw_backdrop(thing, view)
     if isinstance(thing, Particles):
         return draw_particles(thing, view)
+    if isinstance(thing, Text):
+        return draw_text(thing, place, view)
     return draw_shape(thing, place, view)
 
 
@@ -71,6 +75,27 @@ def puff_thickness(particle, view):
             right = (view.x_of(column) - particle.x) / radius
             puff[row, column] = strength * fade_towards_edge(math.hypot(right, down))
     return puff
+
+
+def draw_text(text, place, view):
+    lines = text.text.split("\n")
+    longest_line = max(len(line) for line in lines)
+    first_row = view.row_of(place.y) - (len(lines) - 1) // 2
+    first_column = view.column_of(place.x) - longest_line // 2
+    colours = find_colours(text.colour)
+    points = {}
+    for row, line in enumerate(lines, start=first_row):
+        points |= draw_line(line, row, first_column, colours)
+    return points
+
+
+def draw_line(line, row, first_column, colours):
+    points = {}
+    for column, character in enumerate(line, start=first_column):
+        is_visible = character != " "
+        if is_visible:
+            points |= fill_cell(row, column, Point(1, colours, character))
+    return points
 
 
 def draw_shape(shape, place, view):

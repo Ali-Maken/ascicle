@@ -59,7 +59,8 @@ def find_character_and_colour(picture, row, column):
     middle = picture.get((row, column, "middle"), nothing)
     bottom = picture.get((row, column, "bottom"), nothing)
     average_light = (top.light + middle.light + bottom.light) / 3
-    return pick_by_light(" .:-=+*#%@", average_light), find_colour(top, middle, bottom)
+    character = middle.character or pick_by_light(" .:-=+*#%@", average_light)
+    return character, find_colour(top, middle, bottom)
 
 
 def find_colour(top, middle, bottom):
