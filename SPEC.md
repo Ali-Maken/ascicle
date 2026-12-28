@@ -173,7 +173,7 @@ ascicle/            The framework
   colours.py        Named colours
   mouse.py          Mouse position and clicks
   terminal.py       Opening, showing and restoring the terminal
-examples/           coffee, solar_system, city, aquarium, mountain_train
+examples/           One folder each: coffee, solar_system, city, aquarium, mountain_train
 tests/              Tests and the speed measurement
 README.md           Short guide: one small example per idea
 ../coffee/          The original program, outside this folder, left untouched
@@ -209,7 +209,7 @@ Tests use `unittest`, which comes with Python.
    - **aquarium**: fish, plants and bubbles; fish swim away from the mouse.
    - **mountain_train**: layered mountains and a train with trailing smoke; the mouse pushes the smoke.
 2. The framework is finished using coffee, solar_system and city. Aquarium and mountain_train are then written **without changing the framework**. This proves it works for scenes it was not designed around. If a change is needed, it is reported, not hidden.
-3. Each example is one file under 100 lines, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
+3. Each example has its own folder, is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
 5. In city, aquarium and mountain_train, at least 80% of the screen is filled with visible characters.
 6. Every example averages under 67 ms per frame at 200x60 on this Mac.

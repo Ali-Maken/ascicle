@@ -39,3 +39,27 @@ class Box(Shape):
         if is_outside:
             return 0
         return light_from_upper_left(tilt_x**5, tilt_y**5)
+
+
+class Ring(Shape):
+    def __init__(self, x=0, y=0, width=10, height=10, thickness=2, colour="grey", brightness=1, layer=0):
+        super().__init__(x, y, width, height, colour, brightness, layer)
+        self.thickness = thickness
+
+    def light_at(self, x, y):
+        right = x / (self.width / 2)
+        down = y / (self.height / 2)
+        distance = math.hypot(right, down)
+        half_thickness = self.thickness / self.width
+        is_in_hole_or_outside = distance <= 1 - 2 * half_thickness or distance >= 1
+        if is_in_hole_or_outside:
+            return 0
+
+        bulge = (distance - 1 + half_thickness) / half_thickness
+        return light_from_upper_left(bulge * right / distance, bulge * down / distance)
+
+
+class Drawn(Shape):
+    def __init__(self, light_at, x=0, y=0, width=10, height=10, colour="grey", brightness=1, layer=0):
+        super().__init__(x, y, width, height, colour, brightness, layer)
+        self.light_at = light_at

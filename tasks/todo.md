@@ -72,16 +72,16 @@ Measures a stand-in city: a backdrop, 40 buildings with 20 windows each, and 10 
 
 ## Phase 2: Coffee
 
-### [ ] Task 6: Draw the coffee cup
+### [x] Task 6: Draw the coffee cup
 
 Adds `Ring` and `Drawn`, then rebuilds the cup with them.
 
 - **Done when:**
-  - [ ] The cup without steam matches the original character for character at 120x40.
-  - [ ] `../coffee/` is unchanged.
+  - [x] The cup without steam matches the original character for character at 120x40.
+  - [x] `../coffee/` is unchanged.
 - **Check:** the comparison test passes.
 - **Needs:** Task 5
-- **Files:** `ascicle/shapes.py`, `ascicle/__init__.py`, `examples/coffee.py`, `tests/test_coffee.py`
+- **Files:** `ascicle/shapes.py`, `ascicle/__init__.py`, `examples/coffee/`, `tests/test_coffee.py`
 
 ### [ ] Task 7: Add steam
 
@@ -92,7 +92,7 @@ Adds `Particles` with every setting in the spec except `pushed_by_mouse`.
   - [ ] Particles born in a moving group stay behind when it moves.
 - **Check:** play the coffee next to the original.
 - **Needs:** Task 6
-- **Files:** `ascicle/particles.py`, `ascicle/picture.py`, `ascicle/scene.py`, `examples/coffee.py`, `tests/test_particles.py`
+- **Files:** `ascicle/particles.py`, `ascicle/picture.py`, `ascicle/scene.py`, `examples/coffee/`, `tests/test_particles.py`
 
 ### [ ] Task 8: Push steam with the mouse
 
@@ -103,12 +103,12 @@ Adds the mouse position and `pushed_by_mouse`.
   - [ ] Only particles near the mouse path are pushed.
 - **Check:** sweep the mouse through the steam.
 - **Needs:** Task 7
-- **Files:** `ascicle/mouse.py`, `ascicle/particles.py`, `ascicle/scene.py`, `examples/coffee.py`, `tests/test_mouse.py`
+- **Files:** `ascicle/mouse.py`, `ascicle/particles.py`, `ascicle/scene.py`, `examples/coffee/`, `tests/test_mouse.py`
 
 ### Checkpoint B: the new coffee looks like the old one
 
 - [ ] You have compared both side by side, including the mouse.
-- [ ] You have read `examples/coffee.py` and find it easy to follow.
+- [ ] You have read `examples/coffee/` and find it easy to follow.
 
 ---
 
@@ -144,7 +144,7 @@ Adds `glow` and `grain` to every shape.
   - [ ] It is under 100 lines and under 67 ms per frame at 200x60.
 - **Check:** play it and click the planets.
 - **Needs:** Tasks 9 and 10
-- **Files:** `examples/solar_system.py`, `tests/test_examples.py`, `tests/measure_speed.py`
+- **Files:** `examples/solar_system/`, `tests/test_examples.py`, `tests/measure_speed.py`
 
 ### [ ] Task 12: Add polygons
 
@@ -163,7 +163,7 @@ Adds `glow` and `grain` to every shape.
   - [ ] It is under 100 lines and under 67 ms per frame at 200x60.
 - **Check:** play it and hold the mouse near a car.
 - **Needs:** Tasks 9 and 12
-- **Files:** `examples/city.py`, `tests/test_examples.py`, `tests/measure_speed.py`
+- **Files:** `examples/city/`, `tests/test_examples.py`, `tests/measure_speed.py`
 
 ### [ ] Task 14: Explain mistakes in plain words
 
@@ -192,7 +192,7 @@ Adds `glow` and `grain` to every shape.
   - [ ] `ascicle/` is unchanged. If something is missing, stop and report it.
 - **Check:** play it and chase the fish.
 - **Needs:** Checkpoint C
-- **Files:** `examples/aquarium.py`, `tests/test_examples.py`, `tests/measure_speed.py`
+- **Files:** `examples/aquarium/`, `tests/test_examples.py`, `tests/measure_speed.py`
 
 ### [ ] Task 16: Build the mountain train
 
@@ -202,7 +202,7 @@ Adds `glow` and `grain` to every shape.
   - [ ] `ascicle/` is unchanged. If something is missing, stop and report it.
 - **Check:** play it and sweep the smoke.
 - **Needs:** Checkpoint C
-- **Files:** `examples/mountain_train.py`, `tests/test_examples.py`, `tests/measure_speed.py`
+- **Files:** `examples/mountain_train/`, `tests/test_examples.py`, `tests/measure_speed.py`
 
 ### [ ] Task 17: Write the guide and check every success criterion
 
