@@ -166,8 +166,8 @@ Run from this folder:
 
 ```
 Install once:       python -m pip install -e .
-Play an example:    python examples/city.py
-Print one frame:    python examples/city.py --frame 30
+Play a scene:       python ../city/main.py
+Print one frame:    python ../city/main.py --frame 30
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
 ```
@@ -180,18 +180,19 @@ ascicle/            The framework
   things/           What you add: shapes, groups, particles, text, canvas
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
-examples/           One file per scene. A scene gets a folder only when it needs several files, like coffee/
 tests/              One file per area, and the speed measurement
 tasks/              Plan and task list
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 ```
 
+Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`. Every scene starts from its `main.py`, which tells the story. Parts move into their own files, such as `city/buildings.py`, only when that makes the scene easier to read.
+
 Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 
 ## Code Style
 
-One code style applies to the framework and the examples. The example above shows the target style.
+One code style applies to the framework and the scenes. The example above shows the target style.
 
 One rule bends: "no mutated arguments". Things in a scene move, so a function given to `every_frame` changes the thing it receives. Only things, the scene and the mouse hold changing data. Shading, colour and picture code takes data in and returns results.
 
@@ -200,31 +201,31 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 Tests use `unittest`, which comes with Python.
 
 - **Calculations**: shading, layers, group positions, particle birth and death, mouse reading.
-- **Whole scenes**: every example runs with `--frame` at 80x24, 120x40 and 200x60.
+- **Whole scenes**: every scene runs with `--frame` at 80x24, 120x40 and 200x60.
 - **Coffee comparison**: the new cup without steam is compared with the original.
-- **By eye**: you watch each example and try the mouse. Tests cannot judge whether it looks good.
+- **By eye**: you watch each scene and try the mouse. Tests cannot judge whether it looks good.
 
 ## Boundaries
 
 - **Always**: log what each task taught us in `LOG.md`, follow the code style file, run all tests after each task, restore the terminal on exit.
 - **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
-- **Never**: change the `../coffee/` folder, put terminal codes in an example, add a framework feature that only one example needs.
+- **Never**: change the `../coffee/` folder, put terminal codes in a scene, add a framework feature that only one scene needs.
 
 ## Success Criteria
 
-1. All seven examples play, move and react to the mouse:
-   - **coffee**: steam is pushed by the mouse.
+1. All seven scenes play, move and react to the mouse:
+   - **coffee_cup**: steam is pushed by the mouse.
    - **solar_system**: glowing sun, shaded planets passing in front of and behind it, stars; clicking a planet does something visible.
-   - **city**: lit windows, cars with headlights; cars stop near the mouse.
+   - **city**: rows of lit buildings sliding at different speeds, a small cruiser on a highway; holding the mouse speeds it up.
    - **aquarium**: fish, plants and bubbles; fish swim away from the mouse.
    - **mountains**: layers fading into the distance, clouds and a lake.
    - **train**: crosses the countryside with trailing smoke; the mouse pushes the smoke.
    - **autumn**: a tree, leaves falling gently in the wind, and a path towards the mountains.
 2. Every new scene improves the framework, and `LOG.md` records what was found and changed. The last scenes should need few or no changes. This shows the framework works for scenes it was not designed around.
-3. Each example is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
+3. Each scene is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
-5. In every scene except coffee and solar_system, at least 80% of the screen is filled with visible characters.
-6. Every example averages under 67 ms per frame at 200x60 on this Mac.
+5. In every scene except coffee_cup and solar_system, at least 80% of the screen is filled with visible characters.
+6. Every scene averages under 67 ms per frame at 200x60 on this Mac.
 7. After Ctrl+C, a kill signal or an error in the user's code, the cursor, colours and typing work normally.
 8. Every file in `ascicle/` is under 200 lines.
 

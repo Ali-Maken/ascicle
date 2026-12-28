@@ -1,5 +1,6 @@
 import os
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -9,19 +10,20 @@ from unittest import mock
 
 from ascicle import Scene
 from ascicle.picture.colours import NAMED_COLOURS
-from examples.coffee.cup import make_cup
 from tests.helpers import print_things
 
 PROJECT = Path(__file__).parent.parent
+SCENES = sorted(PROJECT.parent.glob("*/main.py"))
 GUIDE = (PROJECT / "README.md").read_text()
 
 
-class ExamplesTest(unittest.TestCase):
-    def test_every_example_runs_as_a_file_from_any_folder(self):
+class ScenesTest(unittest.TestCase):
+    def test_every_scene_runs_from_any_folder(self):
         environment = os.environ | {"PYTHONPATH": str(PROJECT)}
-        for name in ("city.py", "solar_system.py", "coffee/coffee.py"):
-            with self.subTest(example=name), tempfile.TemporaryDirectory() as elsewhere:
-                command = [sys.executable, str(PROJECT / "examples" / name), "--frame", "3"]
+        self.assertGreaterEqual(len(SCENES), 3)
+        for main in SCENES:
+            with self.subTest(scene=main.parent.name), tempfile.TemporaryDirectory() as elsewhere:
+                command = [sys.executable, str(main), "--frame", "3"]
                 result = subprocess.run(command, cwd=elsewhere, env=environment, capture_output=True, text=True)
                 self.assertEqual(result.stderr, "")
                 self.assertNotEqual(result.stdout.strip(), "")
@@ -29,6 +31,7 @@ class ExamplesTest(unittest.TestCase):
 
 class CoffeeTest(unittest.TestCase):
     def test_cup_matches_the_original_character_for_character(self):
+        make_cup = runpy.run_path(PROJECT.parent / "coffee_cup" / "cup.py")["make_cup"]
         cup = print_things(make_cup(), columns=120, rows=40)
         original = Path(__file__).with_name("original_cup.txt").read_text()
         self.assertEqual(cup + "\n", original)

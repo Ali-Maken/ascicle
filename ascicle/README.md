@@ -248,7 +248,7 @@ add_row(scene, speed=-14, height=20, colour="midnight blue")
 scene.play()
 ```
 
-Far rows move slowly and near rows quickly, which makes a flat picture look deep. See `examples/city.py` for a whole city.
+Far rows move slowly and near rows quickly, which makes a flat picture look deep. See the `city` folder beside this one for a whole city.
 
 **A planet lit by its sun**
 
@@ -265,7 +265,7 @@ scene.add(Stars(), sun, earth, moon)
 scene.play()
 ```
 
-A ring such as Saturn's is many small balls, each with its own `start`. See `examples/solar_system.py`.
+A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/planets.py` beside this folder.
 
 **Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` with `flat=True` is the cheapest.
 

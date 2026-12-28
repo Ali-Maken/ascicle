@@ -16,6 +16,10 @@ Starts as its own spec, once 2D passes all of these:
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
 
+## Scenes move out
+
+- Found: scenes inside the framework's folder mixed two things. Improved: each scene has its own folder beside it, starting from `main.py`.
+
 ## City, seen in the user's own window
 
 - Found: scenes were striped, because only the characters had colour. Improved: the space behind them is painted too.
