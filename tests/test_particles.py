@@ -1,7 +1,7 @@
 import unittest
 
 from ascicle import Backdrop, Box, Group, Particles
-from tests.helpers import make_scene
+from tests.helpers import is_reddish, make_scene, read_colours_behind, read_letter_colours
 
 
 def flow(particles, frames=1):
@@ -76,19 +76,22 @@ class GroupedParticlesTest(unittest.TestCase):
 class DrawingTest(unittest.TestCase):
     def test_particles_never_darken_what_is_behind_them(self):
         scene = make_scene()
-        scene.add(Box(y=50, width=60, height=60, brightness=1, colour=[21]))
+        scene.add(Box(y=50, width=60, height=60, flat=True, colour=[21]))
         text_before = scene.to_text(coloured=True)
         scene.add(Particles(y=50, per_second=5, lifetime=1, size=20, thickness=0.05, colour=[196]))
         scene.move(1 / 15)
-        self.assertNotIn("38;5;196m", scene.to_text(coloured=True).split("\n")[12])
-        self.assertIn("38;5;21m", text_before)
+        middle_before = text_before.split("\n")[12]
+        middle_after = scene.to_text(coloured=True).split("\n")[12]
+        wall_blue = max(blue for _, _, blue in read_colours_behind(middle_before))
+        blues_after = [blue for _, _, blue in read_colours_behind(middle_after) if blue > 0]
+        self.assertGreaterEqual(min(blues_after), wall_blue)
 
     def test_thick_particles_cover_a_dark_backdrop(self):
         scene = make_scene()
         scene.add(Backdrop())
         scene.add(Particles(y=50, per_second=50, lifetime=1, size=20, thickness=0.5, colour=[196]))
         scene.move(1 / 15)
-        self.assertIn("38;5;196m", scene.to_text(coloured=True))
+        self.assertTrue(any(is_reddish(colour) for colour in read_letter_colours(scene.to_text(coloured=True))))
 
 
 class SpeedTest(unittest.TestCase):
@@ -108,7 +111,7 @@ class ParticleVisibilityTest(unittest.TestCase):
         scene.add(Backdrop())
         scene.add(Particles(y=50, width=100, height=60, colour=[196]))
         scene.move(1 / 15)
-        self.assertRegex(scene.to_text(coloured=True), "38;5;(88|124|160|196)m")
+        self.assertTrue(any(is_reddish(colour) for colour in read_letter_colours(scene.to_text(coloured=True))))
 
     def test_tiny_particle_never_blinks_as_it_moves(self):
         particles = Particles(per_second=0.02, lifetime=100, size=1)

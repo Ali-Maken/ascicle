@@ -1,15 +1,18 @@
-import re
 import unittest
 
 from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene, Stars
-from ascicle.picture.colours import blend_colours, red_green_blue
-from tests.helpers import make_scene, print_things
+from ascicle.picture.colours import blend_colours
+from tests.helpers import is_reddish, make_scene, print_things, read_colours_behind, read_letter_colours
 
 
 def count_yellow_parts(scene):
-    colours = [int(colour) for colour in re.findall(r"38;5;(\d+)m", scene.to_text(coloured=True))]
-    parts = [red_green_blue(colour) for colour in colours]
-    return sum(red > 2 * blue and green > 2 * blue for red, green, blue in parts)
+    colours = read_letter_colours(scene.to_text(coloured=True))
+    return sum(red > 1.2 * blue and green > 1.2 * blue for red, green, blue in colours)
+
+
+def find_average_colour(line):
+    colours = read_letter_colours(line)
+    return [sum(strengths) / len(colours) for strengths in zip(*colours)]
 
 
 def print_ball(columns, rows):
@@ -148,14 +151,32 @@ class ColourTest(unittest.TestCase):
     def test_named_colour_is_used(self):
         scene = Scene()
         scene.add(Ball(y=50, width=60, height=60, colour="cream"))
-        self.assertIn("\033[38;5;230m", scene.to_text(coloured=True))
+        red, green, blue = max(read_letter_colours(scene.to_text(coloured=True)))
+        self.assertGreater(red, 0.95)
+        self.assertGreater(green, blue)
 
     def test_list_of_terminal_colours_is_used(self):
         scene = Scene()
+        scene.add(Box(y=50, width=60, height=60, colour=[17, 45], flat=True))
+        self.assertIn("\033[38;5;45m", scene.to_text(coloured=True))
+
+    def test_colours_change_smoothly_with_the_light(self):
+        scene = make_scene()
         scene.add(Ball(y=50, width=60, height=60, colour=[17, 45]))
-        text = scene.to_text(coloured=True)
-        self.assertIn("\033[38;5;17m", text)
-        self.assertIn("\033[38;5;45m", text)
+        self.assertGreater(len(set(read_letter_colours(scene.to_text(coloured=True)))), 5)
+
+    def test_colour_also_fills_the_space_behind_the_characters(self):
+        scene = make_scene()
+        scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True))
+        self.assertTrue(any(is_reddish(colour) for colour in read_colours_behind(scene.to_text(coloured=True))))
+
+    def test_brighter_things_are_brighter_behind_the_characters(self):
+        def find_red_behind(brightness):
+            scene = make_scene()
+            scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True, brightness=brightness))
+            return max(read_colours_behind(scene.to_text(coloured=True)))
+
+        self.assertGreater(find_red_behind(1), find_red_behind(0.5))
 
     def test_plain_text_has_no_colour_codes(self):
         scene = Scene()
@@ -187,7 +208,14 @@ class GlowTest(unittest.TestCase):
         scene = make_scene()
         scene.add(lamp)
         scene.add(dark_wall)
-        self.assertNotIn("38;5;196m", scene.to_text(coloured=True))
+        self.assertFalse(any(is_reddish(colour) for colour in read_letter_colours(scene.to_text(coloured=True))))
+
+    def test_glow_leaves_no_square_around_itself(self):
+        scene = make_scene()
+        scene.add(Box(y=50, width=200, height=100, colour=[21], flat=True, brightness=0.5))
+        corner = scene.to_text(coloured=True)[:50]
+        scene.add(Ball(y=50, width=10, height=10, colour=[196], glow=44))
+        self.assertEqual(scene.to_text(coloured=True)[:50], corner)
 
     def test_every_shape_can_glow(self):
         square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
@@ -296,26 +324,24 @@ class LightTest(unittest.TestCase):
 
 class BlendTest(unittest.TestCase):
     def test_blend_goes_from_one_colour_to_the_other(self):
-        red, violet, blue = 196, 90, 21
-        self.assertEqual(blend_colours(red, blue, 0), red)
-        self.assertEqual(blend_colours(red, blue, 0.5), violet)
-        self.assertEqual(blend_colours(red, blue, 1), blue)
+        red, blue = 196, 21
+        self.assertEqual(blend_colours(red, blue, 0), (1, 0, 0))
+        self.assertEqual(blend_colours(red, blue, 0.5), (0.5, 0, 0.5))
+        self.assertEqual(blend_colours(red, blue, 1), (0, 0, 1))
 
     def test_sky_goes_through_its_middle_colour(self):
         scene = make_scene()
         scene.add(Backdrop(top=[21], middle=[196], bottom=[46]))
         lines = scene.to_text(coloured=True).split("\n")
-        self.assertIn("38;5;21m", lines[0])
-        self.assertIn("38;5;196m", lines[12])
-        self.assertIn("38;5;46m", lines[23])
-        self.assertNotIn("38;5;46m", lines[12])
+        strongest = [find_average_colour(lines[row]) for row in (0, 12, 23)]
+        red, green, blue = 0, 1, 2
+        self.assertEqual([colour.index(max(colour)) for colour in strongest], [blue, red, green])
 
     def test_glow_melts_into_the_sky(self):
         scene = make_scene()
         scene.add(Backdrop(top=[21], bottom=[21]))
         scene.add(Ball(y=50, width=10, height=10, colour=[231], glow=40))
-        colours = set(re.findall(r"38;5;(\d+)m", scene.to_text(coloured=True)))
-        self.assertGreater(len(colours - {"21", "231"}), 2)
+        self.assertGreater(len(set(read_letter_colours(scene.to_text(coloured=True)))), 5)
 
 
 class StarsTest(unittest.TestCase):

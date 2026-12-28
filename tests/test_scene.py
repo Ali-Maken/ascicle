@@ -1,7 +1,7 @@
 import unittest
 
 from ascicle import Backdrop, Ball, Box, Group, Scene
-from tests.helpers import make_scene, print_things
+from tests.helpers import make_scene, print_things, read_letter_colours
 
 RED = [196]
 BLUE = [21]
@@ -46,12 +46,16 @@ class LayerTest(unittest.TestCase):
 
     def test_sky_beside_a_bright_edge_keeps_its_own_dark_colour(self):
         dark_to_bright_blue = [17, 18, 19, 20, 21]
+        sky = make_scene()
+        sky.add(Backdrop(top=dark_to_bright_blue, bottom=dark_to_bright_blue, brightness=0.15))
+        brightest_blue = max(blue for _, _, blue in read_letter_colours(sky.to_text(coloured=True)))
         for height in range(50, 60):
             with self.subTest(height=height):
                 scene = make_scene()
                 scene.add(Backdrop(top=dark_to_bright_blue, bottom=dark_to_bright_blue, brightness=0.15))
                 scene.add(Box(y=50, width=60, height=height, colour=RED))
-                self.assertNotIn("38;5;18m", scene.to_text(coloured=True))
+                blues = [blue for _, _, blue in read_letter_colours(scene.to_text(coloured=True))]
+                self.assertLessEqual(max(blues), brightest_blue)
 
 
 class MovementTest(unittest.TestCase):
@@ -250,8 +254,10 @@ class SpaceTest(unittest.TestCase):
         scene.add(Backdrop(top=RED, bottom=BLUE))
         lines = scene.to_text(coloured=True).split("\n")
         self.assertNotIn(" ", scene.to_text())
-        self.assertIn("38;5;196m", lines[0])
-        self.assertIn("38;5;21m", lines[-1])
+        first_red, _, first_blue = read_letter_colours(lines[0])[0]
+        last_red, _, last_blue = read_letter_colours(lines[-1])[0]
+        self.assertGreater(first_red, first_blue)
+        self.assertGreater(last_blue, last_red)
 
     def test_backdrop_does_not_flicker(self):
         scene = make_scene()

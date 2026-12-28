@@ -65,7 +65,9 @@ See every colour with `python -m ascicle`:
 - moonlight, for a moon with `glow=40` that shines softly into a dark sky
 - fire, ocean and earth, which change colour from dark to bright. Earth has seas and land when you add `grain=0.5`
 
-Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and the shade of the colour.
+Light decides three things at once: the character, from `.` through `:-=+*#%` to `@`, the shade of its colour, and a darker shade that fills the space behind it. That is why a scene looks like a photo from afar.
+
+A named colour or a list changes smoothly from dark to bright. Your terminal must show millions of colours, as Ghostty, iTerm2, Kitty and VS Code do.
 
 For exact colours, give a list of terminal numbers from dark to bright: `colour=[52, 124, 203]`.
 
@@ -174,21 +176,20 @@ scene.play()
 ```python
 import random
 
-from ascicle import Backdrop, Box, Group, Scene
+from ascicle import Backdrop, Box, Group, Scene, Text
 
 
 def make_building(x, height):
     building = Group(x=x, y=100 - height / 2)
-    building.add(Box(width=24, height=height, colour="dark grey", flat=True, brightness=0.6))
-    for window_x in (-8, 0, 8):
-        for window_y in range(5, height, 8):
+    building.add(Box(width=24, height=height, colour="midnight blue", flat=True))
+    for window_x in range(-9, 10, 3):
+        for window_y in range(5, height, 6):
             building.add(make_window(window_x, window_y - height / 2))
     return building
 
 
 def make_window(x, y):
-    colour = random.choice(["yellow", "cream", "dark blue"])
-    return Box(x=x, y=y, width=4, height=4, colour=colour, flat=True, brightness=0.8)
+    return Text("▪", x=x, y=y, colour=random.choice(["yellow", "cream", "midnight blue"]))
 
 
 scene = Scene()

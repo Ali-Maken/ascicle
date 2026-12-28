@@ -158,7 +158,7 @@ A wrong value stops the scene before the screen opens, with one plain sentence. 
 
 - Python 3.14, already set in `mise.toml`.
 - Standard library only. The coffee scene takes about 10 ms per frame at 200x60 today, out of the 67 ms available at 15 frames per second.
-- macOS and Linux terminals with 256 colours.
+- macOS and Linux terminals that show millions of colours, such as Ghostty, iTerm2, Kitty and VS Code.
 
 ## Commands
 

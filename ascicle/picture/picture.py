@@ -1,6 +1,7 @@
+from functools import lru_cache
 from typing import NamedTuple
 
-from ascicle.picture.colours import blend_colours, pick_by_light, seen_brightness
+from ascicle.picture.colours import add_light, pick_by_light, pick_colour, red_green_blue
 from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part, fill_cell
 from ascicle.things.thing import Place, find_visible_things
 
@@ -44,63 +45,117 @@ def stack_drawings(drawings):
     picture = {}
     for drawing in drawings.values():
         picture |= lay_soft_part_over(drawing.soft, picture)
-        picture |= drawing.solid
+        picture |= keep_what_is_behind_letters(drawing.solid, picture)
     return picture
+
+
+def keep_what_is_behind_letters(points, picture):
+    has_letters = any(point.character for point in points.values())
+    if not has_letters:
+        return points
+    return {spot: point._replace(behind=picture.get(spot)) for spot, point in points.items()}
 
 
 def lay_soft_part_over(soft_cells, picture):
     points = {}
     for (row, column), point in soft_cells.items():
-        behind = picture.get((row, column, "middle"))
-        points |= fill_cell(row, column, shine_over(point, behind) if behind else point)
+        for spot in fill_cell(row, column, point):
+            points[spot] = shine_over(point, picture.get(spot))
     return points
 
 
 def shine_over(point, behind):
-    own_light, light_behind = seen_light(point), seen_light(behind)
-    own_share = own_light / max(0.001, own_light + light_behind)
-    colour = pick_by_light(point.colours, point.light)
-    colour_behind = pick_by_light(behind.colours, behind.light)
-    mixed_colour = blend_colours(colour_behind, colour, round(own_share, 1))
-    return Point(max(point.light, behind.light), [mixed_colour], behind.character)
+    if behind is None:
+        return point
 
-
-def seen_light(point):
-    return point.light * seen_brightness(pick_by_light(point.colours, point.light))
+    light = max(point.light, behind.light, 0.01)
+    mixed_colour = add_light(
+        pick_colour(behind.colours, behind.light), round(behind.light / light, 2),
+        pick_colour(point.colours, point.light), round(point.light / light, 2),
+    )
+    is_letter = behind.character is not None
+    behind_letter = shine_over(point, behind.behind) if is_letter else None
+    return Point(light, [mixed_colour], behind.character, behind_letter)
 
 
 def picture_to_text(picture, view, coloured):
     lines = []
     for row in range(view.rows):
-        cells = [find_character_and_colour(picture, row, column) for column in range(view.columns)]
+        cells = [find_cell(picture, row, column) for column in range(view.columns)]
         lines.append(cells_to_text(cells, coloured))
     return "\n".join(lines)
 
 
-def find_character_and_colour(picture, row, column):
+def find_cell(picture, row, column):
     nothing = Point(light=0, colours=None)
     top = picture.get((row, column, "top"), nothing)
     middle = picture.get((row, column, "middle"), nothing)
     bottom = picture.get((row, column, "bottom"), nothing)
     average_light = (top.light + middle.light + bottom.light) / 3
     character = middle.character or pick_by_light(" .:-=+*#%@", average_light)
-    return character, find_colour(top, middle, bottom)
+    return character, find_colour(top, middle, bottom), find_colour_behind(top, middle, bottom)
 
 
 def find_colour(top, middle, bottom):
     for point in (middle, top, bottom):
         if point.colours:
-            return pick_by_light(point.colours, point.light)
+            return pick_colour(point.colours, point.light)
     return None
 
 
+def find_colour_behind(top, middle, bottom):
+    is_same_all_over = top is middle is bottom
+    if is_same_all_over:
+        return find_shade(middle)
+
+    shades = [find_shade(point) for point in (top, middle, bottom)]
+    return tuple(sum(strengths) / 3 for strengths in zip(*shades))
+
+
+def find_shade(point):
+    is_empty = point is None or not point.colours
+    if is_empty:
+        return 0, 0, 0
+    if point.character:
+        return find_shade(point.behind)
+    return darken(pick_colour(point.colours, point.light), round(point.light, 2))
+
+
+@lru_cache(maxsize=50_000)
+def darken(colour, light):
+    return tuple(strength * 0.5 * min(1, light) for strength in red_green_blue(colour))
+
+
 def cells_to_text(cells, coloured):
+    if not coloured:
+        return "".join(character for character, _, _ in cells)
+
     text = ""
-    last_colour = None
-    for character, colour in cells:
-        is_new_colour = coloured and colour and colour != last_colour
+    last_colour = last_colour_behind = None
+    for character, colour, colour_behind in cells:
+        if colour_behind != last_colour_behind:
+            text += paint_behind(colour_behind)
+            last_colour_behind = colour_behind
+        is_new_colour = colour and colour != last_colour
         if is_new_colour:
-            text += f"\033[38;5;{colour}m"
+            text += paint_letters(colour)
             last_colour = colour
         text += character
     return text
+
+
+@lru_cache(maxsize=50_000)
+def paint_letters(colour):
+    is_blended = isinstance(colour, tuple)
+    if is_blended:
+        return "\033[38;2;{};{};{}m".format(*to_screen_numbers(colour))
+    return f"\033[38;5;{colour}m"
+
+
+@lru_cache(maxsize=50_000)
+def paint_behind(colour):
+    return "\033[48;2;{};{};{}m".format(*to_screen_numbers(colour))
+
+
+def to_screen_numbers(colour):
+    return [round(strength * 255) for strength in red_green_blue(colour)]

@@ -3,7 +3,7 @@ import math
 import random
 from typing import NamedTuple
 
-from ascicle.picture.colours import blend_colours, find_colours, pick_by_light
+from ascicle.picture.colours import blend_colours, find_colours, pick_colour
 from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
@@ -15,6 +15,7 @@ class Point(NamedTuple):
     light: float
     colours: list
     character: str | None = None
+    behind: tuple | None = None
 
 
 def draw_solid_part(thing, place, view):
@@ -50,12 +51,12 @@ def draw_backdrop(backdrop, view):
 
 
 def find_sky_colour(backdrop, way_down):
-    top = pick_by_light(find_colours(backdrop.top), backdrop.brightness)
-    bottom = pick_by_light(find_colours(backdrop.bottom), backdrop.brightness)
+    top = pick_colour(find_colours(backdrop.top), backdrop.brightness)
+    bottom = pick_colour(find_colours(backdrop.bottom), backdrop.brightness)
     if backdrop.middle is None:
         return blend_colours(top, bottom, round(way_down, 2))
 
-    middle = pick_by_light(find_colours(backdrop.middle), backdrop.brightness)
+    middle = pick_colour(find_colours(backdrop.middle), backdrop.brightness)
     is_upper_half = way_down < 0.5
     if is_upper_half:
         return blend_colours(top, middle, round(way_down * 2, 2))
@@ -178,6 +179,7 @@ def draw_glow(shape, place, view):
     cells = {}
     for cell, x, y in view.cells_around(place, width, height):
         distance = shape.distance_from(x / place.scale, y / place.scale) / shape.glow
-        nearness = max(0, 1 - distance)
-        cells[cell] = Point(0.6 * shape.brightness * nearness**2, colours)
+        nearness = 1 - distance
+        if nearness > 0:
+            cells[cell] = Point(0.6 * shape.brightness * nearness**2, colours)
     return cells

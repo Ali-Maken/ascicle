@@ -5,7 +5,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 ## Next
 
 - The aquarium and mountains, then the train and autumn.
-- Ideas: one number to view a whole scene from farther away, ready-made objects, a ring that passes behind its planet, stripes and spots, smoother large areas.
+- Ideas: one number to view a whole scene from farther away, ready-made objects, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
@@ -15,6 +15,15 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## City, seen in the user's own window
+
+- Found: scenes were striped, because only the characters had colour. Improved: the space behind them is painted too.
+- Found: colours changed in visible steps. Improved: millions of colours, blended smoothly.
+- Found: glow was too bright over water and left a square around itself. Improved: light adds up as it does in real life.
+- Found: test pictures looked better than the real terminal. Improved: they copy its font, spacing and size.
+- Found: windows and the bike were unreadable blocks. Kept: `Text` is best for tiny things.
+- Tests that looked for exact colour codes now check the colours themselves.
 
 ## Tasks 13 and 14, first round: Solar system and city
 

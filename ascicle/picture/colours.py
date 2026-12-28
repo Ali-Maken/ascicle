@@ -1,5 +1,4 @@
 import difflib
-import math
 from functools import lru_cache
 
 
@@ -19,23 +18,34 @@ def pick_by_light(dark_to_bright, light):
     return dark_to_bright[min(position, last_position)]
 
 
-@lru_cache(maxsize=None)
-def seen_brightness(colour):
-    red, green, blue = red_green_blue(colour)
-    return 0.3 * red + 0.6 * green + 0.1 * blue
+def pick_colour(dark_to_bright, light):
+    position = min(1, max(0, light)) * (len(dark_to_bright) - 1)
+    darker = int(position)
+    way_to_brighter = round(position - darker, 1)
+    is_exact_colour = way_to_brighter == 0
+    if is_exact_colour:
+        return dark_to_bright[darker]
+    return blend_colours(dark_to_bright[darker], dark_to_bright[darker + 1], way_to_brighter)
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=50_000)
 def blend_colours(first, second, amount):
-    mixed = [
-        start + (end - start) * amount
-        for start, end in zip(red_green_blue(first), red_green_blue(second))
-    ]
-    return min(range(16, 256), key=lambda colour: math.dist(red_green_blue(colour), mixed))
+    pairs = zip(red_green_blue(first), red_green_blue(second))
+    return tuple(start + (end - start) * amount for start, end in pairs)
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=50_000)
+def add_light(first, first_light, second, second_light):
+    pairs = zip(red_green_blue(first), red_green_blue(second))
+    return tuple(min(1, one * first_light + other * second_light) for one, other in pairs)
+
+
+@lru_cache(maxsize=50_000)
 def red_green_blue(colour):
+    is_blended = isinstance(colour, tuple)
+    if is_blended:
+        return colour
+
     is_grey = colour >= 232
     if is_grey:
         grey = (colour - 231) / 25
