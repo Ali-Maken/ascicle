@@ -1,4 +1,5 @@
 import difflib
+from functools import lru_cache
 
 
 def find_colours(colour):
@@ -6,6 +7,19 @@ def find_colours(colour):
     if isinstance(colour, str):
         return NAMED_COLOURS[colour]
     return colour
+
+
+@lru_cache
+def seen_brightness(colour):
+    is_grey = colour >= 232
+    if is_grey:
+        return (colour - 231) / 25
+
+    strengths = 0, 0.37, 0.53, 0.69, 0.84, 1
+    red = strengths[(colour - 16) // 36]
+    green = strengths[(colour - 16) // 6 % 6]
+    blue = strengths[(colour - 16) % 6]
+    return 0.3 * red + 0.6 * green + 0.1 * blue
 
 
 def check_colour(colour):
@@ -35,4 +49,12 @@ NAMED_COLOURS = {
     "navy": [17, 17, 18, 24, 25],
     "purple": [53, 54, 91, 98, 141],
     "pink": [89, 132, 168, 205, 218],
+    "dark grey": [233, 235, 237, 239, 241],
+    "dark brown": [52, 58, 58, 94, 94],
+    "dark red": [52, 52, 88, 88, 124],
+    "dark green": [22, 22, 22, 28, 28],
+    "dark teal": [23, 23, 23, 30, 66],
+    "dark blue": [17, 17, 18, 24, 60],
+    "fire": [52, 88, 130, 172, 214, 220, 228, 231],
+    "ocean": [17, 18, 24, 25, 32, 39, 81],
 }

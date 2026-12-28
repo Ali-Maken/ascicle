@@ -3,6 +3,7 @@ from ascicle.scene import Scene
 from ascicle.things.canvas import Canvas, Text
 from ascicle.things.particles import Particles
 from ascicle.things.shapes import Backdrop, Ball, Box, Drawn, Polygon, Ring
+from ascicle.things.stars import Stars
 from ascicle.things.thing import Group
 
 __all__ = [
@@ -16,6 +17,7 @@ __all__ = [
     "Polygon",
     "Ring",
     "Scene",
+    "Stars",
     "Text",
     "light_from_upper_left",
 ]

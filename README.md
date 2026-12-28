@@ -24,29 +24,47 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 ## Where things go
 
 - `x=0` is the middle. `y=0` is the top, `y=50` the middle and `y=100` the bottom.
-- `scene.left`, `scene.right`, `scene.top` and `scene.bottom` are the real edges of your window.
+- `scene.left`, `scene.right`, `scene.top` and `scene.bottom` are the real edges of your window. A wide window shows about -85 to 85.
 - `x` and `y` are always the centre of a thing.
-- A higher `layer` is in front.
+- A higher `layer` is in front. On the same layer, the thing added last is in front.
+- Whatever you leave empty stays black.
 
 ## Shapes
 
 | Shape | Made with |
 |---|---|
 | `Backdrop` | `top`, `bottom`: two colours |
+| `Stars` | `count`; they twinkle by themselves |
 | `Ball`, `Box` | `width`, `height` |
-| `Ring` | `width`, `height`, `thickness` |
+| `Ring` | `width`, `height`, `thickness` (at least 2 looks best) |
 | `Polygon` | corner points around its own centre: `Polygon([(-20, 10), (0, -15), (20, 10)], y=50)` |
-| `Text` | the words, such as `Text("OPEN", y=20)` |
+| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big |
 
-All but `Backdrop` take `x`, `y`, `colour` and `layer`. All but `Text` take `brightness` from 0 to 1.
+`Ball`, `Box`, `Ring`, `Polygon` and `Drawn` share these settings:
 
-`Ball`, `Box`, `Ring`, `Polygon` and `Drawn` also take:
+| Setting | Meaning |
+|---|---|
+| `x`, `y`, `layer`, `scale` | Where it is and how big |
+| `colour` | A name or a list of numbers, see below |
+| `brightness` | 0 to 1. At 0 it is solid black, not invisible |
+| `flat` | `True` gives even light, for walls, windows and signs. Otherwise it looks round |
+| `glow` | How far light spreads around it, for suns, lamps and headlights. Try 10 to 30 |
+| `grain` | How rough it looks, 0 to 1, for rock, trees and planets |
+| `lit_by` | The thing that lights it: `lit_by=sun`. Otherwise light comes from the upper left |
 
-- `glow`: how far light spreads around it, for suns, lamps and headlights. Try 10 to 30.
-- `grain`: how rough it looks, from 0 to 1, for rock, trees and planets.
+`Backdrop` also takes `brightness` and `layer`. `Stars` and `Text` also take `colour` and `layer`.
 
-Colours: black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink.
-For an exact colour, give its terminal number in a list: `colour=[226]`. Several numbers go from dark to bright.
+## Colour and brightness
+
+See every colour with `python -m ascicle`:
+
+- black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
+- dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
+- fire and ocean, which change colour from dark to bright
+
+Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and the shade of the colour.
+
+For exact colours, give a list of terminal numbers from dark to bright: `colour=[18, 26, 33, 71, 255]`. With `grain`, such a list makes a planet with seas, land and ice.
 
 ## Move things
 
@@ -65,7 +83,11 @@ scene.add(ball)
 scene.play()
 ```
 
-`scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
+- `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
+- `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
+- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0.5` begins half way round.
+- `scene.remove(ball)` takes it away.
+- A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
 
 ## Group things
 
@@ -82,7 +104,7 @@ scene.add(car)
 scene.play()
 ```
 
-Inside a group, `x` and `y` count from the group's centre. `flipped=True` turns it to face the other way.
+Inside a group, `x` and `y` count from the group's centre. `flipped=True` turns it to face the other way. `car.remove(part)` takes a part away.
 
 ## Particles
 
@@ -95,16 +117,16 @@ scene.add(Particles(width=200, speed_y=(12, 18), lifetime=(5, 8), sway=3, size=2
 scene.play()
 ```
 
-| Setting | Meaning |
-|---|---|
-| `width`, `height` | Area where they are born |
-| `per_second` | How many are born |
-| `lifetime` | Seconds each one lives; they fade as they age |
-| `speed_x`, `speed_y` | Units per second. Negative `speed_y` rises |
-| `gravity`, `sway` | Pull downwards, drift from side to side |
-| `size`, `growth` | Starting size, and change per second |
-| `thickness` | 0.2 is thin like steam, 1 is normal, 3 is solid |
-| `pushed_by_mouse` | `True` lets the mouse blow them around |
+| Setting | Normally | Meaning |
+|---|---|---|
+| `width`, `height` | 0 | Area where they are born |
+| `per_second` | 20 | How many are born |
+| `lifetime` | 2 | Seconds each one lives; they fade as they age |
+| `speed_x`, `speed_y` | 0 | Units per second. Negative `speed_y` rises |
+| `gravity`, `sway` | 0 | Pull downwards, drift from side to side |
+| `size`, `growth` | 4, 0 | Starting size, and change per second |
+| `thickness` | 1 | 0.2 is thin like steam, 3 is solid |
+| `pushed_by_mouse` | `False` | `True` lets the mouse blow them around |
 
 `(5, 8)` means each particle picks its own value between 5 and 8.
 
@@ -132,11 +154,88 @@ scene.play()
 
 | Ask | Meaning |
 |---|---|
-| `thing.on_click(function)` | Runs `function(thing, scene)` when the thing, or any part of a group, is clicked |
+| `thing.on_click(function)` | Runs `function(thing, scene)` when the thing is clicked. Clicking a part also clicks its group |
 | `scene.mouse.is_over(thing)` | The thing is under the mouse, with nothing in front |
 | `scene.mouse.is_near(thing, distance=20)` | The mouse is within 20 units of its centre |
 | `scene.mouse.x`, `scene.mouse.y` | Where the mouse is |
 | `scene.mouse.is_down` | A button is held |
+
+## Recipes
+
+**A building with lit windows**
+
+```python
+import random
+
+from ascicle import Backdrop, Box, Group, Scene
+
+
+def make_building(x, height):
+    building = Group(x=x, y=100 - height / 2)
+    building.add(Box(width=24, height=height, colour="dark grey", flat=True, brightness=0.6))
+    for window_x in (-8, 0, 8):
+        for window_y in range(5, height, 8):
+            building.add(make_window(window_x, window_y - height / 2))
+    return building
+
+
+def make_window(x, y):
+    colour = random.choice(["yellow", "cream", "dark blue"])
+    return Box(x=x, y=y, width=4, height=4, colour=colour, flat=True, brightness=0.8)
+
+
+scene = Scene()
+scene.add(Backdrop(top="navy", bottom="purple"))
+for x in range(-80, 81, 27):
+    scene.add(make_building(x, height=random.randint(30, 80)))
+scene.play()
+```
+
+**Traffic**
+
+```python
+from ascicle import Ball, Box, Group, Scene
+
+
+def make_car(x, y, speed, colour):
+    car = Group(x=x, y=y, layer=y, flipped=speed < 0)
+    car.speed = speed
+    car.add(Box(width=24, height=7, colour=colour))
+    car.add(Ball(x=12, width=2, height=2, colour="cream", glow=8))
+    car.every_frame(drive)
+    return car
+
+
+def drive(car, scene):
+    car.x += car.speed * scene.seconds
+    scene.wrap_around(car, margin=15)
+
+
+scene = Scene()
+scene.add(make_car(x=0, y=70, speed=-20, colour="red"))
+scene.add(make_car(x=30, y=85, speed=30, colour="blue"))
+scene.play()
+```
+
+`layer=y` puts nearer cars in front.
+
+**A planet lit by its sun**
+
+```python
+from ascicle import Ball, Scene, Stars
+
+scene = Scene()
+sun = Ball(y=50, width=30, height=30, colour="fire", glow=20)
+earth = Ball(width=14, height=14, colour="ocean", grain=0.5, lit_by=sun)
+earth.orbit(around=sun, width=110, height=40, seconds=20)
+moon = Ball(width=4, height=4, lit_by=sun)
+moon.orbit(around=earth, width=24, height=10, seconds=5)
+for thing in (Stars(), sun, earth, moon):
+    scene.add(thing)
+scene.play()
+```
+
+**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`.
 
 ## Go deeper
 

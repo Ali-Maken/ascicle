@@ -92,17 +92,20 @@ main()
 | `Box` | Buildings, windows, train carriages |
 | `Ring` | Orbits, handles, planet rings |
 | `Polygon` | Mountains, roofs, fish, trees |
+| `Stars` | Night skies |
 | `Text` | Signs, labels, small ASCII drawings |
 | `Drawn` | Anything else: the user gives a function that returns the light at a point |
 
-Every shape and group has `x`, `y` and `layer`. Groups also have `scale`, and `flipped` to face the other way. Shapes also have:
+Every shape and group has `x`, `y`, `layer` and `scale`. Groups also have `flipped` to face the other way. Shapes also have:
 
 - `colour`: a name such as `"red"`, or a list of terminal colours from dark to bright.
 - `brightness`: from 0 to 1.
+- `flat`: even light, for walls and signs.
+- `lit_by`: the thing that lights it. Otherwise light comes from the upper left.
 - `glow`: how far light spreads around the shape, for suns, lamps and headlights.
 - `grain`: how rough the surface looks, for rock, concrete and planets.
 
-Shapes are lit from the upper left, like the coffee cup. Edges are smoothed.
+Edges are smoothed.
 
 Higher layers are in front. On the same layer, the thing added last is in front.
 
@@ -137,6 +140,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `thing.every_frame(function)` calls `function(thing, scene)` on every frame.
 - `thing.on_click(function)` calls `function(thing, scene)` when the thing is clicked.
+- `thing.orbit(around=other, ...)` circles another thing. `scene.wrap_around(thing)` brings it back on the other side.
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
 - `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.

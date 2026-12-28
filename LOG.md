@@ -4,7 +4,8 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- Clicking, glow, rough surfaces and polygons, then the solar system and city.
+- Simpler code for the solar system and city, then the aquarium and mountains.
+- Ideas: ready-made objects, stripes and spots, smoother large areas.
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
@@ -14,6 +15,19 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Tasks 13 and 14, first round: Solar system and city
+
+Two builders used only the guide. Both scenes looked great, but both needed their own maths.
+
+- Found: planets could not be lit by their sun. Improved: `lit_by=sun`.
+- Found: circling needed sine and cosine. Improved: `earth.orbit(around=sun, ...)`.
+- Found: walls looked like pillows. Improved: `flat=True`.
+- Found: glow and smoke vanished over dense dark areas. Improved: we compare how bright things look, colour included.
+- Found: a glowing ring filled its own hole, and flat rings broke up. Improved: both fixed.
+- Found: no dark colours, and numbers were guesswork. Improved: dark names, `fire`, `ocean`, and a chart with `python -m ascicle`.
+- Found: everyone wrote stars and "come back on the other side" by hand. Improved: `Stars` and `scene.wrap_around`.
+- Found: 15 things the guide did not say. Improved: they are in, with three recipes.
 
 ## Task 12: Mistakes
 

@@ -1,6 +1,7 @@
 from typing import NamedTuple
 
-from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part
+from ascicle.picture.colours import seen_brightness
+from ascicle.picture.drawing import Point, draw_soft_part, draw_solid_part, fill_cell
 from ascicle.things.thing import Place, find_visible_things
 
 
@@ -13,6 +14,7 @@ class Drawing(NamedTuple):
 def draw_changed_things(things, view, old_drawings):
     drawings = {}
     for thing, place in find_visible_things(things, Place()):
+        thing.face_the_light()
         drawing = old_drawings.get((thing, place))
         if has_changed(thing, drawing):
             drawing = Drawing(
@@ -41,19 +43,23 @@ def find_front_thing(drawings, view, x, y):
 def stack_drawings(drawings):
     picture = {}
     for drawing in drawings.values():
-        picture |= keep_brighter_points(drawing.soft, picture)
+        picture |= find_visible_soft_points(drawing.soft, picture)
         picture |= drawing.solid
     return picture
 
 
-def keep_brighter_points(points, picture):
-    nothing = Point(light=0, colours=None)
-    brighter_points = {}
-    for spot, point in points.items():
-        is_brighter = point.light > picture.get(spot, nothing).light
-        if is_brighter:
-            brighter_points[spot] = point
-    return brighter_points
+def find_visible_soft_points(soft_cells, picture):
+    visible_points = {}
+    for (row, column), point in soft_cells.items():
+        behind = picture.get((row, column, "middle"))
+        is_visible = behind is None or seen_light(point) > seen_light(behind)
+        if is_visible:
+            visible_points |= fill_cell(row, column, point)
+    return visible_points
+
+
+def seen_light(point):
+    return point.light * seen_brightness(pick_by_light(point.colours, point.light))
 
 
 def picture_to_text(picture, view, coloured):

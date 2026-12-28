@@ -3,9 +3,18 @@ import random
 from functools import lru_cache
 
 
-def light_from_upper_left(tilt_x, tilt_y):
+UPPER_LEFT = (-0.4, -0.3)
+FROM_THE_FRONT = (0, 0)
+
+
+def light_from(direction, tilt_x, tilt_y):
+    light_x, light_y = direction
     tilt_forward = math.sqrt(max(0, 1 - tilt_x**2 - tilt_y**2))
-    return max(0.12, 0.3 - 0.4 * tilt_x - 0.3 * tilt_y + 0.45 * tilt_forward)
+    return max(0.12, 0.3 + light_x * tilt_x + light_y * tilt_y + 0.45 * tilt_forward)
+
+
+def light_from_upper_left(tilt_x, tilt_y):
+    return light_from(UPPER_LEFT, tilt_x, tilt_y)
 
 
 def fade_towards_edge(distance):

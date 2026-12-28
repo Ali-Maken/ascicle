@@ -81,6 +81,62 @@ class MovementTest(unittest.TestCase):
         self.assertEqual(scene.things, [])
 
 
+class OrbitTest(unittest.TestCase):
+    def test_orbit_circles_and_comes_back(self):
+        sun, earth = Ball(x=5, y=50), Ball()
+        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        scene = make_scene()
+        scene.add(sun)
+        scene.add(earth)
+        scene.move(4)
+        self.assertAlmostEqual(earth.x, 35)
+        self.assertAlmostEqual(earth.y, 50)
+        scene.move(2)
+        self.assertAlmostEqual(earth.x, -25)
+
+    def test_near_side_is_in_front_and_larger(self):
+        sun, earth = Ball(y=50), Ball(scale=2)
+        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        scene = make_scene()
+        scene.add(sun)
+        scene.add(earth)
+        scene.move(1)
+        near_scale = earth.scale
+        self.assertAlmostEqual(earth.y, 60)
+        self.assertGreater(earth.layer, sun.layer)
+        scene.move(2)
+        self.assertLess(earth.layer, sun.layer)
+        self.assertGreater(near_scale, 2)
+        self.assertLess(earth.scale, 2)
+
+    def test_moon_follows_a_moving_planet(self):
+        sun, earth, moon = Ball(y=50), Ball(), Ball()
+        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        moon.orbit(around=earth, width=10, height=4, seconds=1, start=0.5)
+        scene = make_scene()
+        for thing in (sun, earth, moon):
+            scene.add(thing)
+        scene.move(4)
+        self.assertAlmostEqual(moon.x, earth.x - 5)
+
+
+class WrapAroundTest(unittest.TestCase):
+    def test_leaving_one_side_comes_back_on_the_other(self):
+        scene = make_scene()
+        car = Ball(x=scene.right + 11)
+        scene.wrap_around(car, margin=10)
+        self.assertEqual(car.x, scene.left - 10)
+        car.x = scene.left - 11
+        scene.wrap_around(car, margin=10)
+        self.assertEqual(car.x, scene.right + 10)
+
+    def test_things_on_screen_stay_where_they_are(self):
+        scene = make_scene()
+        car = Ball(x=scene.right + 5)
+        scene.wrap_around(car, margin=10)
+        self.assertEqual(car.x, scene.right + 5)
+
+
 class SpaceTest(unittest.TestCase):
     def test_box_from_left_to_right_fills_the_screen(self):
         scene = make_scene()

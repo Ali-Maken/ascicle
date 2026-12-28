@@ -27,6 +27,13 @@ class View:
     def rows_between(self, top, bottom):
         return range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
 
+    def cells_around(self, center, width, height):
+        columns = self.columns_between(center.x - width / 2, center.x + width / 2)
+        for row in self.rows_between(center.y - height / 2, center.y + height / 2):
+            y = self.y_of(row) - center.y
+            for column in columns:
+                yield (row, column), self.x_of(column) - center.x, y
+
     def points_around(self, center, width, height):
         columns = self.columns_between(center.x - width / 2, center.x + width / 2)
         rows = self.rows_between(center.y - height / 2, center.y + height / 2)

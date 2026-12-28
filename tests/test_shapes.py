@@ -1,6 +1,6 @@
 import unittest
 
-from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene
+from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene, Stars
 from tests.helpers import make_scene, print_things
 
 
@@ -228,3 +228,68 @@ class PolygonTest(unittest.TestCase):
         group = Group(y=50, scale=2)
         group.add(Polygon([(-10, 10), (0, -10), (10, 10)], grain=0.5))
         self.assertGreater(len(print_things(group).strip()), 100)
+
+
+class LightTest(unittest.TestCase):
+    def test_planet_is_brightest_on_the_side_facing_its_sun(self):
+        sun = Ball(x=60, y=50, glow=5)
+        planet = Ball(x=-20, y=50, width=40, height=40, lit_by=sun)
+        middle_line = print_things(sun, planet).split("\n")[12]
+        dark_to_bright = " .:-=+*#%@"
+        left_side, right_side = dark_to_bright.index(middle_line[24]), dark_to_bright.index(middle_line[38])
+        self.assertGreater(right_side, left_side)
+
+    def test_still_planet_is_redrawn_when_its_sun_moves(self):
+        sun = Ball(x=60, y=50)
+        planet = Ball(y=50, width=40, height=40, lit_by=sun)
+        scene = make_scene()
+        scene.add(planet)
+        scene.add(sun)
+        planet_before = scene.to_text().split("\n")[12][30:50]
+        sun.x = -60
+        self.assertNotEqual(scene.to_text().split("\n")[12][30:50], planet_before)
+
+    def test_glowing_shape_is_not_darker_on_one_side(self):
+        middle_line = print_things(Ball(y=50, width=60, height=60, glow=10)).split("\n")[12]
+        self.assertEqual(middle_line[30], middle_line[49])
+
+    def test_flat_shape_has_the_same_light_everywhere(self):
+        middle_line = print_things(Box(y=50, width=60, height=60, flat=True, brightness=0.55)).split("\n")[12]
+        self.assertEqual(middle_line.strip(), "+" * len(middle_line.strip()))
+
+    def test_glow_shows_over_dense_but_dark_characters(self):
+        dark_wall = Box(y=50, width=160, height=100, flat=True, brightness=0.7, colour=[17])
+        lamp = Ball(y=50, width=10, height=10, glow=30, colour=[226], layer=1)
+        scene = make_scene()
+        scene.add(dark_wall)
+        text_before = scene.to_text(coloured=True).count("38;5;226m")
+        scene.add(lamp)
+        halo_line = scene.to_text(coloured=True).split("\n")[8]
+        self.assertEqual(text_before, 0)
+        self.assertIn("38;5;226m", halo_line)
+
+    def test_glowing_ring_keeps_its_hole(self):
+        middle_line = print_things(Ring(y=50, width=80, height=80, thickness=4, glow=8)).split("\n")[12]
+        self.assertEqual(middle_line[38:42], "    ")
+
+    def test_flattened_ring_is_not_broken(self):
+        ring_lines = print_things(Ring(y=50, width=140, height=50, thickness=3), columns=200, rows=60).split("\n")
+        columns_with_ink = {column for line in ring_lines for column, character in enumerate(line) if character != " "}
+        self.assertEqual(len(columns_with_ink), max(columns_with_ink) - min(columns_with_ink) + 1)
+
+    def test_every_shape_has_a_scale(self):
+        self.assertEqual(print_things(Ball(y=50, scale=2)), print_things(Ball(y=50, width=20, height=20)))
+
+
+class StarsTest(unittest.TestCase):
+    def test_stars_fill_the_sky_and_twinkle_without_moving(self):
+        scene = make_scene()
+        scene.add(Stars(count=100))
+        places_before = [index for index, character in enumerate(scene.to_text()) if character not in " \n"]
+        colours_before = scene.to_text(coloured=True)
+        for _ in range(10):
+            scene.move(1 / 15)
+        places_after = [index for index, character in enumerate(scene.to_text()) if character not in " \n"]
+        self.assertGreater(len(places_before), 80)
+        self.assertEqual(places_before, places_after)
+        self.assertNotEqual(scene.to_text(coloured=True), colours_before)

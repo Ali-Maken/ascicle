@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 from ascicle.things.mistakes import check_function, check_is_inside, check_thing
@@ -24,6 +25,19 @@ class Thing:
         check_function(function)
         self.click_functions.append(function)
 
+    def orbit(self, around, width, height, seconds, start=0):
+        usual_scale = self.scale
+
+        def circle(thing, scene):
+            angle = (start + scene.time / seconds) * 2 * math.pi
+            nearness = math.sin(angle)
+            thing.x = around.x + width / 2 * math.cos(angle)
+            thing.y = around.y + height / 2 * nearness
+            thing.layer = around.layer + (thing.y - around.y) / 100
+            thing.scale = usual_scale * (1 + 0.3 * nearness)
+
+        self.every_frame(circle)
+
     def move(self, scene):
         for function in self.movements:
             function(self, scene)
@@ -31,6 +45,9 @@ class Thing:
     def click(self, scene):
         for function in self.click_functions:
             function(self, scene)
+
+    def face_the_light(self):
+        pass
 
 
 class Group(Thing):

@@ -35,6 +35,14 @@ class Scene:
         check_is_inside(thing, self.things)
         self.things.remove(thing)
 
+    def wrap_around(self, thing, margin=10):
+        has_left_on_the_right = thing.x > self.right + margin
+        has_left_on_the_left = thing.x < self.left - margin
+        if has_left_on_the_right:
+            thing.x = self.left - margin
+        if has_left_on_the_left:
+            thing.x = self.right + margin
+
     def play(self):
         frame_number = read_frame_number()
         is_one_frame_wanted = frame_number is not None
