@@ -7,6 +7,14 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Fix what the judge finds.
 - Give full control, like ReportLab's canvas.
 
+## Later: 3D
+
+Starts as its own spec, once 2D passes all of these:
+
+- All five scenes work, and the last ones needed few or no framework changes.
+- A fresh judge finds no serious bugs.
+- A beginner makes their own scene using only the guide.
+
 ## Task 8: Mouse
 
 - Found: still particles could not be pushed up. Improved: they can now go either way.
