@@ -18,7 +18,7 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 
 Each scene has its own folder beside `ascicle`. It is built by an agent that has only read the guide, like a beginner. It reports where it got stuck. Then the framework is improved, and the scene is redone if needed.
 
-Every scene: under 100 lines, only `ascicle` and the standard library, under 67 ms per frame at 200x60, reacts to the mouse. All but the solar system fill at least 80% of the screen.
+Every scene: `main.py` tells the story, every file is under 100 lines, only `ascicle` and the standard library, under 67 ms per frame at 200x60, reacts to the mouse. All but the solar system fill at least 80% of the screen.
 
 - [x] 13 Solar system: a glowing sun, shaded planets passing in front and behind, stars, clicking a planet does something visible
 - [x] 14 City: a bit far away, rows sliding at different speeds, many lights, a small cruiser on a highway, holding the mouse speeds it up

@@ -234,7 +234,7 @@ Tests use `unittest`, which comes with Python.
    - **train**: crosses the countryside with trailing smoke; the mouse pushes the smoke.
    - **autumn**: a tree, leaves falling gently in the wind, and a path towards the mountains.
 2. Every new scene improves the framework, and `LOG.md` records what was found and changed. The last scenes should need few or no changes. This shows the framework works for scenes it was not designed around.
-3. Each scene is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
+3. Each scene's `main.py` tells its story, and every file is short and easy to read, under 100 lines. A lot of code for something general is a sign that the framework is missing a tool. Scenes use only names imported from `ascicle` and the standard library, and contain no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
 5. In every scene except coffee_cup and solar_system, at least 80% of the screen is filled with visible characters.
 6. Every scene averages under 67 ms per frame at 200x60 on this Mac.
