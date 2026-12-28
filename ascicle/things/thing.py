@@ -27,9 +27,11 @@ class Thing:
 
     def orbit(self, around, width, height, seconds, start=0):
         usual_scale = self.scale
+        self.way_round = start
 
         def circle(thing, scene):
-            angle = (start + scene.time / seconds) * 2 * math.pi
+            thing.way_round += scene.pace * scene.seconds / seconds
+            angle = thing.way_round * 2 * math.pi
             nearness = math.sin(angle)
             thing.x = around.x + width / 2 * math.cos(angle)
             thing.y = around.y + height / 2 * nearness
@@ -37,6 +39,14 @@ class Thing:
             thing.scale = usual_scale * (1 + 0.3 * nearness)
 
         self.every_frame(circle)
+
+    def bob(self, height=2, seconds=2):
+        usual_y = self.y
+
+        def rise_and_fall(thing, scene):
+            thing.y = usual_y + height / 2 * math.sin(scene.time / seconds * 2 * math.pi)
+
+        self.every_frame(rise_and_fall)
 
     def slide(self, speed, loop=300):
         self.speed = speed

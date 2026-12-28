@@ -120,6 +120,41 @@ class OrbitTest(unittest.TestCase):
         self.assertAlmostEqual(moon.x, earth.x - 5)
 
 
+    def test_negative_seconds_circles_the_other_way(self):
+        sun, earth = Ball(y=50), Ball()
+        earth.orbit(around=sun, width=60, height=20, seconds=-4)
+        scene = make_scene()
+        scene.add(sun, earth)
+        scene.move(1)
+        self.assertAlmostEqual(earth.y, 40)
+
+    def test_pace_slows_and_stops_an_orbit(self):
+        sun, earth = Ball(y=50), Ball()
+        earth.orbit(around=sun, width=60, height=20, seconds=4)
+        scene = make_scene()
+        scene.add(sun, earth)
+        scene.pace = 0.5
+        scene.move(2)
+        self.assertAlmostEqual(earth.y, 60)
+        scene.pace = 0
+        scene.move(1)
+        self.assertAlmostEqual(earth.y, 60)
+
+
+class BobTest(unittest.TestCase):
+    def test_bobs_up_and_down_around_its_own_place(self):
+        boat = Ball(y=50)
+        boat.bob(height=4, seconds=4)
+        scene = make_scene()
+        scene.add(boat)
+        scene.move(1)
+        self.assertAlmostEqual(boat.y, 52)
+        scene.move(2)
+        self.assertAlmostEqual(boat.y, 48)
+        scene.move(1)
+        self.assertAlmostEqual(boat.y, 50)
+
+
 class AddSeveralTest(unittest.TestCase):
     def test_scene_and_group_take_several_things_at_once(self):
         first, second = Ball(x=-30, y=50), Ball(x=30, y=50)

@@ -88,10 +88,11 @@ scene.play()
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `house.slide(speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. Change `house.speed` whenever you like.
-- `scene.pace = 0.5` halves the speed of everything that slides, and 0 stops it.
+- `scene.pace = 0.5` halves the speed of everything that slides or orbits, and 0 stops it.
+- `boat.bob(height=2, seconds=2)` moves gently up and down.
 - `light.blink(seconds=2)` makes a shape blink.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
-- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind.
+- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
 - A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
 

@@ -21,7 +21,7 @@ Each scene is built by an agent that has only read the guide, like a beginner. I
 Every scene: under 100 lines, only `ascicle` and the standard library, under 67 ms per frame at 200x60, reacts to the mouse. All but the solar system fill at least 80% of the screen.
 
 - [x] 13 Solar system: a glowing sun, shaded planets passing in front and behind, stars, clicking a planet does something visible
-- [x] 14 City: a bit far away, rows sliding at different speeds, many lights, stops when the mouse is near the road
+- [x] 14 City: a bit far away, rows sliding at different speeds, many lights, a small cruiser on a highway, holding the mouse speeds it up
 - [ ] **You look at both**
 - [ ] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
 - [ ] 16 Mountains: layers fading into the distance, clouds, a lake
