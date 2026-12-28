@@ -77,7 +77,7 @@ def shine_over(point, behind):
     )
     is_letter = behind.character is not None
     behind_letter = shine_over(point, behind.behind) if is_letter else None
-    return Point(light, [mixed_colour], behind.character, behind_letter)
+    return Point(round(light, 4), (mixed_colour,), behind.character, behind_letter)
 
 
 def picture_to_text(picture, view, coloured):
@@ -90,9 +90,15 @@ def picture_to_text(picture, view, coloured):
 
 def find_cell(picture, row, column):
     nothing = Point(light=0, colours=None)
-    top = picture.get((row, column, "top"), nothing)
-    middle = picture.get((row, column, "middle"), nothing)
-    bottom = picture.get((row, column, "bottom"), nothing)
+    return blend_into_cell(
+        picture.get((row, column, "top"), nothing),
+        picture.get((row, column, "middle"), nothing),
+        picture.get((row, column, "bottom"), nothing),
+    )
+
+
+@lru_cache(maxsize=20_000)
+def blend_into_cell(top, middle, bottom):
     average_light = (top.light + middle.light + bottom.light) / 3
     character = middle.character or pick_by_light(" .:-=+*#%@", average_light)
     return character, find_colour(top, middle, bottom), find_colour_behind(top, middle, bottom)
@@ -101,7 +107,7 @@ def find_cell(picture, row, column):
 def find_colour(top, middle, bottom):
     for point in (middle, top, bottom):
         if point.colours:
-            return pick_colour(point.colours, point.light)
+            return pick_colour(point.colours, round(point.light, 2))
     return None
 
 
@@ -120,10 +126,11 @@ def find_shade(point):
         return 0, 0, 0
     if point.character:
         return find_shade(point.behind)
-    return darken(pick_colour(point.colours, point.light), round(point.light, 2))
+    light = round(point.light, 2)
+    return darken(pick_colour(point.colours, light), light)
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def darken(colour, light):
     return tuple(strength * 0.5 * min(1, light) for strength in red_green_blue(colour))
 
@@ -146,7 +153,7 @@ def cells_to_text(cells, coloured):
     return text
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def paint_letters(colour):
     is_blended = isinstance(colour, tuple)
     if is_blended:
@@ -154,7 +161,7 @@ def paint_letters(colour):
     return f"\033[38;5;{colour}m"
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def paint_behind(colour):
     return "\033[48;2;{};{};{}m".format(*to_screen_numbers(colour))
 

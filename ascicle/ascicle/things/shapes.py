@@ -4,6 +4,7 @@ import math
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, light_from
 from ascicle.things.mistakes import check_polygon
+from ascicle.things.outline import find_polygon_size, is_inside
 from ascicle.things.thing import Thing, find_place
 
 
@@ -143,9 +144,7 @@ class Polygon(Shape):
         self.points = tuple(points)
 
     def size(self):
-        widest = max(abs(x) for x, y in self.points)
-        highest = max(abs(y) for x, y in self.points)
-        return widest * 2, highest * 2
+        return find_polygon_size(tuple(self.points))
 
     def mirrored(self):
         mirror_image = copy.copy(self)
@@ -169,18 +168,6 @@ class Drawn(Shape):
         mirror_image = copy.copy(self)
         mirror_image.light_at = lambda x, y: self.light_at(-x, y)
         return mirror_image
-
-
-def is_inside(points, x, y):
-    corners = list(points)
-    next_corners = corners[1:] + corners[:1]
-    edges_to_the_right = 0
-    for (start_x, start_y), (end_x, end_y) in zip(corners, next_corners):
-        is_at_this_height = (start_y > y) != (end_y > y)
-        if is_at_this_height:
-            edge_x = start_x + (end_x - start_x) * (y - start_y) / (end_y - start_y)
-            edges_to_the_right += edge_x > x
-    return edges_to_the_right % 2 == 1
 
 
 def find_direction(place, light_place):

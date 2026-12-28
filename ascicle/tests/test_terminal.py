@@ -90,6 +90,14 @@ class TerminalTest(unittest.TestCase):
         self.assert_terminal_is_restored(output, are_settings_restored)
         self.assertNotIn("Traceback", output)
 
+    def test_ctrl_c_works_even_if_the_starting_program_ignores_it(self):
+        usual_reaction = signal.signal(signal.SIGINT, signal.SIG_IGN)
+        try:
+            output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGINT)
+        finally:
+            signal.signal(signal.SIGINT, usual_reaction)
+        self.assert_terminal_is_restored(output, are_settings_restored)
+
     def test_kill_restores_the_terminal(self):
         output, are_settings_restored = play_in_terminal(PLAY_BALL, signal.SIGTERM)
         self.assert_terminal_is_restored(output, are_settings_restored)

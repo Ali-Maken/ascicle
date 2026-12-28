@@ -38,7 +38,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `Ball`, `Box` | `width`, `height` |
 | `Ring` | `width`, `height`, `thickness` (at least 2 looks best) |
 | `Polygon` | corner points around its own centre: `Polygon([(-20, 10), (0, -15), (20, 10)], y=50)` |
-| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big |
+| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big, and spaces are see-through. Change the words with `sign.text = "CLOSED"`. Text stays readable in a flipped group, so turn a small fish yourself: `fish.text = "<><"` |
 
 `Ball`, `Box`, `Ring`, `Polygon` and `Drawn` share these settings:
 
@@ -52,7 +52,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `grain` | How rough it looks, 0 to 1, for rock, trees and planets |
 | `lit_by` | The thing that lights it: `lit_by=sun`. Otherwise light comes from the upper left |
 
-`Backdrop` also takes `brightness` and `layer`. `Stars` and `Text` also take `colour` and `layer`.
+`Backdrop` also takes `brightness` (0.35 if you leave it out) and `layer`. `Stars` and `Text` also take `colour` and `layer`.
 
 ## Colour and brightness
 
@@ -89,12 +89,12 @@ scene.play()
 ```
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
-- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. Change `house.speed` whenever you like.
+- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. For a few things that should come back sooner, `loop=220` is just wider than most windows. Change `house.speed` whenever you like.
 - `scene.pace = 0.5` halves the speed of particles and of everything that slides or orbits, and 0 stops it.
-- `bob(boat, height=2, seconds=2)` moves gently up and down.
-- `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen.
+- `scene.wave(seconds=4)` goes smoothly from -1 to 1 and back, for ever. Use it for anything that sways, floats or breathes: `boat.y = 50 + 2 * scene.wave(seconds=4)`. `delay=1` lags a second behind, so a plant bends from the bottom up.
+- `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen, sideways or up and down.
 - `orbit(earth, around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
-- `slide`, `orbit` and `bob` are ready-made movements: `from ascicle import bob, orbit, slide`. Make your own the same way, with `every_frame`.
+- `slide` and `orbit` are ready-made movements: `from ascicle import orbit, slide`. Make your own the same way, with `every_frame`.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
 - A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
 
@@ -166,7 +166,7 @@ scene.play()
 | `thing.on_click(function)` | Runs `function(thing, scene)` when the thing is clicked. Clicking a part also clicks its group |
 | `scene.mouse.is_over(thing)` | The thing is under the mouse, with nothing in front |
 | `scene.mouse.is_near(thing, distance=20)` | The mouse is within 20 units of its centre |
-| `scene.mouse.x`, `scene.mouse.y` | Where the mouse is |
+| `scene.mouse.x`, `scene.mouse.y` | Where the mouse is. Until it first moves, that is the middle of the screen |
 | `scene.mouse.is_down` | A button is held |
 
 ## Recipes
@@ -250,6 +250,31 @@ scene.play()
 
 Far rows move slowly and near rows quickly, which makes a flat picture look deep. See the `city` folder beside this one for a whole city.
 
+**Something that shies away from the mouse**
+
+```python
+from ascicle import Backdrop, Scene, Text
+
+
+def swim_away(fish, scene):
+    is_scared = scene.mouse.is_near(fish, distance=20)
+    if is_scared:
+        away = 1 if fish.x > scene.mouse.x else -1
+        fish.x += 30 * away * scene.seconds
+        fish.text = "><>" if away == 1 else "<><"
+
+
+scene = Scene()
+scene.add(Backdrop(top="teal", bottom="midnight blue"))
+for x in range(-60, 61, 20):
+    fish = Text("><>", x=x, y=50, colour="orange")
+    fish.every_frame(swim_away)
+    scene.add(fish)
+scene.play()
+```
+
+See the `aquarium` folder for a whole school, and `mountains` for a lake that ripples.
+
 **A planet lit by its sun**
 
 ```python
@@ -267,7 +292,7 @@ scene.play()
 
 A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/planets.py` beside this folder.
 
-**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` with `flat=True` is the cheapest.
+**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest.
 
 ## Go deeper
 

@@ -1,6 +1,6 @@
 import unittest
 
-from ascicle import Backdrop, Ball, Box, Group, Scene, bob, orbit, slide
+from ascicle import Backdrop, Ball, Box, Group, Scene, orbit, slide
 from tests.helpers import make_scene, print_things, read_letter_colours
 
 RED = [196]
@@ -145,20 +145,6 @@ class OrbitTest(unittest.TestCase):
         self.assertAlmostEqual(earth.y, 60)
 
 
-class BobTest(unittest.TestCase):
-    def test_bobs_up_and_down_around_its_own_place(self):
-        boat = Ball(y=50)
-        bob(boat, height=4, seconds=4)
-        scene = make_scene()
-        scene.add(boat)
-        scene.move(1)
-        self.assertAlmostEqual(boat.y, 52)
-        scene.move(2)
-        self.assertAlmostEqual(boat.y, 48)
-        scene.move(1)
-        self.assertAlmostEqual(boat.y, 50)
-
-
 class AddSeveralTest(unittest.TestCase):
     def test_scene_and_group_take_several_things_at_once(self):
         first, second = Ball(x=-30, y=50), Ball(x=30, y=50)
@@ -227,6 +213,41 @@ class WrapAroundTest(unittest.TestCase):
         car = Ball(x=scene.right + 5)
         scene.wrap_around(car, margin=10)
         self.assertEqual(car.x, scene.right + 5)
+
+
+class WrapUpAndDownTest(unittest.TestCase):
+    def test_bubble_that_leaves_the_top_comes_back_at_the_bottom(self):
+        scene = make_scene()
+        bubble = Ball(y=scene.top - 11)
+        scene.add(bubble)
+        scene.wrap_around(bubble, margin=10)
+        self.assertAlmostEqual(bubble.y, scene.bottom + 9)
+        bubble.y = scene.bottom + 11
+        scene.wrap_around(bubble, margin=10)
+        self.assertAlmostEqual(bubble.y, scene.top - 9)
+
+    def test_thing_on_the_screen_stays_where_it_is(self):
+        scene = make_scene()
+        ball = Ball(x=5, y=50)
+        scene.wrap_around(ball)
+        self.assertEqual((ball.x, ball.y), (5, 50))
+
+
+class WaveTest(unittest.TestCase):
+    def test_wave_goes_smoothly_between_minus_one_and_one(self):
+        scene = make_scene()
+        heights = []
+        for _ in range(4):
+            heights.append(round(scene.wave(seconds=4), 5))
+            scene.move(1)
+        self.assertEqual(heights, [0, 1, 0, -1])
+
+    def test_a_later_start_lags_behind(self):
+        scene = make_scene()
+        scene.move(1)
+        self.assertAlmostEqual(scene.wave(seconds=4, delay=1), 0)
+        scene.move(1)
+        self.assertAlmostEqual(scene.wave(seconds=4, delay=1), 1)
 
 
 class SpaceTest(unittest.TestCase):

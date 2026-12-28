@@ -7,13 +7,13 @@ from ascicle.picture.colours import blend_colours, find_colours, pick_colour
 from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop, Box, Shape
+from ascicle.things.shapes import Backdrop, Box, Polygon, Shape
 from ascicle.things.stars import Stars
 
 
 class Point(NamedTuple):
     light: float
-    colours: list
+    colours: tuple
     character: str | None = None
     behind: tuple | None = None
 
@@ -46,7 +46,7 @@ def draw_backdrop(backdrop, view):
         way_down = (row + same_every_time.uniform(-1, 2)) / view.rows
         colour = find_sky_colour(backdrop, min(1, max(0, way_down)))
         light = backdrop.brightness * same_every_time.uniform(0.7, 1)
-        points |= fill_cell(row, column, Point(light, [colour]))
+        points |= fill_cell(row, column, Point(round(light, 4), (colour,)))
     return points
 
 
@@ -76,7 +76,7 @@ def draw_stars(stars, view):
         column = same_every_time.randrange(view.columns)
         character = same_every_time.choice("....+*")
         light = 0.6 + 0.4 * math.sin(stars.time * 2 + star)
-        points |= fill_cell(row, column, Point(light, colours, character))
+        points |= fill_cell(row, column, Point(round(light, 4), colours, character))
     return points
 
 
@@ -85,7 +85,7 @@ def draw_particles(particles, view):
     cells = {}
     for cell, thickness in cloud_thickness(particles, view).items():
         light = 1 - math.exp(-thickness)
-        cells[cell] = Point(light, colours)
+        cells[cell] = Point(round(light, 4), colours)
     return cells
 
 
@@ -143,10 +143,12 @@ def draw_shape(shape, place, view):
     visible_height = max(height, view.smallest_size)
     shape = shape.mirrored() if place.flipped else shape
     colours = find_colours(shape.colour)
-    is_evenly_lit_box = isinstance(shape, Box) and shape.flat and not shape.grain
-    if is_evenly_lit_box:
-        point = Point(finish_light(1, shape, 0, 0), colours)
-        return dict.fromkeys(view.spots_in_box(place, visible_width, visible_height), point)
+    is_evenly_lit = shape.flat and not shape.grain
+    even_point = Point(round(finish_light(1, shape, 0, 0), 4), colours)
+    if is_evenly_lit and isinstance(shape, Box):
+        return dict.fromkeys(view.spots_in_box(place, visible_width, visible_height), even_point)
+    if is_evenly_lit and isinstance(shape, Polygon):
+        return dict.fromkeys(view.spots_in_polygon(shape, place, visible_width, visible_height), even_point)
 
     points = {}
     for spot, x, y in view.points_around(place, visible_width, visible_height):
@@ -154,7 +156,7 @@ def draw_shape(shape, place, view):
         own_y = y * own_height / visible_height
         light = shape.light_at(own_x, own_y)
         if light > 0:
-            points[spot] = Point(finish_light(light, shape, own_x, own_y), colours)
+            points[spot] = Point(round(finish_light(light, shape, own_x, own_y), 4), colours)
     return points
 
 
@@ -181,5 +183,5 @@ def draw_glow(shape, place, view):
         distance = shape.distance_from(x / place.scale, y / place.scale) / shape.glow
         nearness = 1 - distance
         if nearness > 0:
-            cells[cell] = Point(0.6 * shape.brightness * nearness**2, colours)
+            cells[cell] = Point(round(0.6 * shape.brightness * nearness**2, 4), colours)
     return cells

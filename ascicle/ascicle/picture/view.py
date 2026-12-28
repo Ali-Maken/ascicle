@@ -1,6 +1,8 @@
 import itertools
 import math
 
+from ascicle.things.outline import find_edges
+
 
 class View:
     def __init__(self, columns, rows):
@@ -23,6 +25,9 @@ class View:
 
     def columns_between(self, left, right):
         return range(max(0, self.column_of(left) - 1), min(self.columns, self.column_of(right) + 2))
+
+    def columns_inside(self, left, right):
+        return [column for column in self.columns_between(left, right) if left <= self.x_of(column) <= right]
 
     def rows_between(self, top, bottom):
         return range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
@@ -48,9 +53,20 @@ class View:
     def spots_in_box(self, center, width, height):
         left, right = center.x - width / 2, center.x + width / 2
         top, bottom = center.y - height / 2, center.y + height / 2
-        columns = [column for column in self.columns_between(left, right) if left <= self.x_of(column) <= right]
+        columns = self.columns_inside(left, right)
         spots = []
         for row, part, y in self.lines_between(top, bottom):
             if top <= y <= bottom:
                 spots += [(row, column, part) for column in columns]
+        return spots
+
+    def spots_in_polygon(self, polygon, center, width, height):
+        own_width, own_height = polygon.size()
+        spots = []
+        for row, part, y in self.lines_between(center.y - height / 2, center.y + height / 2):
+            edges = find_edges(tuple(polygon.points), (y - center.y) * own_height / height)
+            for left_edge, right_edge in zip(edges[::2], edges[1::2]):
+                left = center.x + left_edge * width / own_width
+                right = center.x + right_edge * width / own_width
+                spots += [(row, column, part) for column in self.columns_inside(left, right)]
         return spots

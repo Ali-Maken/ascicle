@@ -32,6 +32,7 @@ def ignore_ctrl_z():
 
 
 def stop_cleanly_when_killed():
+    signal.signal(signal.SIGINT, signal.default_int_handler)
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     signal.signal(signal.SIGQUIT, signal.default_int_handler)
 

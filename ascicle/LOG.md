@@ -4,8 +4,8 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- The aquarium and mountains, then the train and autumn.
-- Ideas: one number to view a whole scene from farther away, ready-made objects, a ring that passes behind its planet, stripes and spots.
+- The train and autumn.
+- Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
 
 ## Later: 3D
@@ -15,6 +15,23 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Tasks 15 and 16: Aquarium and mountains
+
+- Missing: a smooth back-and-forth without sine, for swaying plants. Added: `scene.wave()`. It replaces `bob`.
+- Found: things that left the top or bottom never came back. Improved: `wrap_around` works in every direction.
+- Found: both scenes were slow. Improved: colours already worked out are remembered. All scenes are faster.
+- Found: every few frames Python paused to clean its memory. Improved: it does so far less often, so nothing stutters.
+- Found: moving polygons were very slow. Improved: flat ones are filled a line at a time.
+- Found: Ctrl+C did nothing when another program started the scene. Improved: it always closes cleanly.
+- Found: eight things the guide did not say. Improved: they are in, with a recipe for shying away from the mouse.
+- Stayed in the scenes: fleeing fish, sunbeams, ridges, reflections and ripples. The tools were enough.
+
+## A small `Thing`
+
+- Found: movements were piling up in `Thing`. Improved: `slide` and `orbit` have their own file, and `blink` is gone.
+- Found: the `earth` colour belonged to one scene. Improved: it lives in the solar system.
+- Found: `scene.pace` did not slow particles. Improved: it does.
 
 ## Scenes move out
 

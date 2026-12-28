@@ -25,12 +25,3 @@ def orbit(thing, around, width, height, seconds, start=0):
         thing.scale = usual_scale * (1 + 0.3 * nearness)
 
     thing.every_frame(circle)
-
-
-def bob(thing, height=2, seconds=2):
-    usual_y = thing.y
-
-    def rise_and_fall(thing, scene):
-        thing.y = usual_y + height / 2 * math.sin(scene.time / seconds * 2 * math.pi)
-
-    thing.every_frame(rise_and_fall)

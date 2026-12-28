@@ -140,7 +140,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `thing.every_frame(function)` calls `function(thing, scene)` on every frame.
 - `thing.on_click(function)` calls `function(thing, scene)` when the thing is clicked.
-- Ready-made movements are functions: `orbit(thing, around=other, ...)` circles another thing, `slide(thing, speed)` slides for ever and `bob(thing)` moves gently up and down. `scene.pace` slows or speeds up sliding, orbiting and particles.
+- Ready-made movements are functions: `orbit(thing, around=other, ...)` circles another thing and `slide(thing, speed)` slides for ever. `scene.wave(seconds)` goes smoothly from -1 to 1 and back, for anything that sways or floats. `scene.pace` slows or speeds up sliding, orbiting and particles.
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
 - `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.
@@ -186,7 +186,7 @@ README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 ```
 
-Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`. Every scene starts from its `main.py`, which tells the story. Parts move into their own files, such as `city/buildings.py`, only when that makes the scene easier to read.
+Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`. Every scene starts from its `main.py`, which tells the story. Parts move into their own files, such as `city/buildings.py`, only when that makes the scene easier to read.
 
 Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 

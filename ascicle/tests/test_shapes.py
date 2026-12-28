@@ -239,6 +239,19 @@ class GrainTest(unittest.TestCase):
 
 
 class PolygonTest(unittest.TestCase):
+    def test_flat_polygon_has_the_same_outline_as_a_round_one(self):
+        letter_v = [(-30, -30), (0, 10), (30, -30), (0, 30)]
+        for scale, flipped in [(1, False), (0.6, True), (0.02, False)]:
+            with self.subTest(scale=scale, flipped=flipped):
+                outlines = []
+                for flat in (True, False):
+                    group = Group(x=3, y=50, scale=scale, flipped=flipped)
+                    group.add(Polygon(letter_v, flat=flat))
+                    scene = make_scene()
+                    scene.add(group)
+                    scene.to_text()
+                    outlines.append({spot for drawing in scene.drawings.values() for spot in drawing.solid})
+                self.assertEqual(*outlines)
     def test_outline_with_a_dent_stays_open_in_the_dent(self):
         letter_v = Polygon([(-30, -30), (0, 10), (30, -30), (0, 30)], y=50)
         lines = print_things(letter_v).split("\n")

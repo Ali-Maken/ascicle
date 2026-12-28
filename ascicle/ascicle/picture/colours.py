@@ -5,8 +5,8 @@ from functools import lru_cache
 def find_colours(colour):
     check_colour(colour)
     if isinstance(colour, str):
-        return NAMED_COLOURS[colour]
-    return colour
+        return tuple(NAMED_COLOURS[colour])
+    return tuple(colour)
 
 
 STRENGTHS = 0, 0.37, 0.53, 0.69, 0.84, 1
@@ -18,6 +18,7 @@ def pick_by_light(dark_to_bright, light):
     return dark_to_bright[min(position, last_position)]
 
 
+@lru_cache(maxsize=10_000)
 def pick_colour(dark_to_bright, light):
     position = min(1, max(0, light)) * (len(dark_to_bright) - 1)
     darker = int(position)
@@ -28,19 +29,19 @@ def pick_colour(dark_to_bright, light):
     return blend_colours(dark_to_bright[darker], dark_to_bright[darker + 1], way_to_brighter)
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def blend_colours(first, second, amount):
     pairs = zip(red_green_blue(first), red_green_blue(second))
     return tuple(start + (end - start) * amount for start, end in pairs)
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def add_light(first, first_light, second, second_light):
     pairs = zip(red_green_blue(first), red_green_blue(second))
     return tuple(min(1, one * first_light + other * second_light) for one, other in pairs)
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=10_000)
 def red_green_blue(colour):
     is_blended = isinstance(colour, tuple)
     if is_blended:

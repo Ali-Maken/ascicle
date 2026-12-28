@@ -23,9 +23,9 @@ Every scene: under 100 lines, only `ascicle` and the standard library, under 67 
 - [x] 13 Solar system: a glowing sun, shaded planets passing in front and behind, stars, clicking a planet does something visible
 - [x] 14 City: a bit far away, rows sliding at different speeds, many lights, a small cruiser on a highway, holding the mouse speeds it up
 - [x] 14b: smooth colours behind every character, and each scene in its own folder
-- [ ] 14c Movements get their own file, once you approve the before and after
-- [ ] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
-- [ ] 16 Mountains: layers fading into the distance, clouds, a lake
+- [x] 14c Movements get their own file, once you approve the before and after
+- [x] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
+- [x] 16 Mountains: layers fading into the distance, clouds, a lake
 - [ ] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
 - [ ] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
 - [ ] **You look at all four**

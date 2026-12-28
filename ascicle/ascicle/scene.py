@@ -1,4 +1,6 @@
 import argparse
+import gc
+import math
 import shutil
 import time
 
@@ -38,13 +40,11 @@ class Scene:
         self.things.remove(thing)
 
     def wrap_around(self, thing, margin=10):
-        whole_way_round = self.right - self.left + 2 * margin
-        has_left_on_the_right = thing.x > self.right + margin
-        has_left_on_the_left = thing.x < self.left - margin
-        if has_left_on_the_right:
-            thing.x -= whole_way_round
-        if has_left_on_the_left:
-            thing.x += whole_way_round
+        thing.x = come_back_inside(thing.x, self.left - margin, self.right + margin)
+        thing.y = come_back_inside(thing.y, self.top - margin, self.bottom + margin)
+
+    def wave(self, seconds=2, delay=0):
+        return math.sin((self.time - delay) / seconds * 2 * math.pi)
 
     def play(self):
         frame_number = read_frame_number()
@@ -55,6 +55,7 @@ class Scene:
 
         self.rehearse()
         check_terminal()
+        clean_memory_rarely()
         with full_screen():
             self.animate()
 
@@ -107,6 +108,18 @@ class Scene:
         self.drawings = draw_changed_things(self.things, self.view, self.drawings)
         picture = stack_drawings(self.drawings)
         return picture_to_text(picture, self.view, coloured)
+
+
+def clean_memory_rarely():
+    gc.set_threshold(1_000_000)
+
+
+def come_back_inside(position, first, last):
+    if position > last:
+        return position - (last - first)
+    if position < first:
+        return position + (last - first)
+    return position
 
 
 def read_frame_number():
