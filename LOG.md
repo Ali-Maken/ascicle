@@ -34,6 +34,7 @@ Two builders used only the guide. Both scenes looked great, but both needed thei
 - Found: glow covered what was behind it. Improved: it mixes in, so a lamp lights up the wall behind it.
 - Found: sliding, stopping and blinking were written by hand. Improved: `house.slide(speed=-10)`, `scene.pace` and `light.blink()`.
 - Found: dark walls needed colour numbers. Improved: `midnight blue` and friends, and `haze` for far away.
+- Found: the city's sky was too bright for a night. Improved: a dark sky, and a `moonlight` colour that shines only near the moon.
 - Found: 15 things the guide did not say. Improved: they are in, with four recipes.
 
 ## Task 12: Mistakes

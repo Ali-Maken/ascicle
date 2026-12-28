@@ -62,6 +62,7 @@ See every colour with `python -m ascicle`:
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
 - midnight blue, midnight teal, midnight red, midnight purple, midnight grey, which stay dark however bright the light, for walls and roads at night
 - haze, for things far away
+- moonlight, for a moon with `glow=40` that shines softly into a dark sky
 - fire, ocean and earth, which change colour from dark to bright. Earth has seas and land when you add `grain=0.5`
 
 Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and the shade of the colour.

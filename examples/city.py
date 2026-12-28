@@ -16,13 +16,13 @@ def main():
 
 
 def add_night_sky(scene):
-    moon = Ball(x=48, y=18, width=18, height=18, colour="cream", glow=25)
-    scene.add(Backdrop(top="navy", middle="purple", bottom="pink", brightness=0.7), Stars(count=40), moon)
+    moon = Ball(x=48, y=18, width=18, height=18, colour="moonlight", glow=42)
+    scene.add(Backdrop(top="midnight blue", bottom="midnight purple", brightness=0.3), Stars(count=90), moon)
 
 
 def add_far_towers(scene):
     for x in range(-150, 150, 15):
-        tower = make_tower(x, tallest=66, colour="haze")
+        tower = make_tower(x, tallest=66, colour=[236])
         tower.slide(speed=-3)
         scene.add(tower)
 
