@@ -27,7 +27,9 @@ Two builders used only the guide. Both scenes looked great, but both needed thei
 - Found: a glowing ring filled its own hole, and flat rings broke up. Improved: both fixed.
 - Found: no dark colours, and numbers were guesswork. Improved: dark names, `fire`, `ocean`, and a chart with `python -m ascicle`.
 - Found: everyone wrote stars and "come back on the other side" by hand. Improved: `Stars` and `scene.wrap_around`.
-- Found: 15 things the guide did not say. Improved: they are in, with three recipes.
+- Found: a sliding city took 54 ms per frame. Improved: 15 ms, because flat boxes are filled in one go.
+- Found: things coming back on the other side slowly drifted together. Improved: they keep their distance.
+- Found: 15 things the guide did not say. Improved: they are in, with four recipes.
 
 ## Task 12: Mistakes
 

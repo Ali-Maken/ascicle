@@ -219,6 +219,35 @@ scene.play()
 
 `layer=y` puts nearer cars in front.
 
+**A street that slides past, like in old cartoons**
+
+```python
+from ascicle import Backdrop, Box, Scene
+
+
+def add_row(scene, nearness, height, colour):
+    for x in range(-100, 100, 40):
+        house = Box(x=x, y=100 - height / 2, width=30, height=height, colour=colour, flat=True)
+        house.nearness = nearness
+        house.every_frame(slide)
+        scene.add(house)
+
+
+def slide(house, scene):
+    house.x -= 40 * house.nearness * scene.seconds
+    scene.wrap_around(house, margin=20)
+
+
+scene = Scene()
+scene.add(Backdrop(top="navy", bottom="purple"))
+add_row(scene, nearness=0.2, height=70, colour="dark blue")
+add_row(scene, nearness=0.5, height=45, colour="dark teal")
+add_row(scene, nearness=1, height=20, colour="dark brown")
+scene.play()
+```
+
+Far rows move slowly and near rows quickly, which makes a flat picture look deep. Keep `margin` wider than half a house, so houses only jump back while they are out of sight.
+
 **A planet lit by its sun**
 
 ```python
@@ -235,7 +264,7 @@ for thing in (Stars(), sun, earth, moon):
 scene.play()
 ```
 
-**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`.
+**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` with `flat=True` is the cheapest.
 
 ## Go deeper
 

@@ -36,12 +36,13 @@ class Scene:
         self.things.remove(thing)
 
     def wrap_around(self, thing, margin=10):
+        whole_way_round = self.right - self.left + 2 * margin
         has_left_on_the_right = thing.x > self.right + margin
         has_left_on_the_left = thing.x < self.left - margin
         if has_left_on_the_right:
-            thing.x = self.left - margin
+            thing.x -= whole_way_round
         if has_left_on_the_left:
-            thing.x = self.right + margin
+            thing.x += whole_way_round
 
     def play(self):
         frame_number = read_frame_number()

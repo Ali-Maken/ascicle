@@ -36,9 +36,21 @@ class View:
 
     def points_around(self, center, width, height):
         columns = self.columns_between(center.x - width / 2, center.x + width / 2)
-        rows = self.rows_between(center.y - height / 2, center.y + height / 2)
-        parts = [("top", -0.33), ("middle", 0), ("bottom", 0.33)]
-        for row, (part, shift) in itertools.product(rows, parts):
-            y = self.y_of(row + shift) - center.y
+        for row, part, y in self.lines_between(center.y - height / 2, center.y + height / 2):
             for column in columns:
-                yield (row, column, part), self.x_of(column) - center.x, y
+                yield (row, column, part), self.x_of(column) - center.x, y - center.y
+
+    def lines_between(self, top, bottom):
+        parts = [("top", -0.33), ("middle", 0), ("bottom", 0.33)]
+        for row, (part, shift) in itertools.product(self.rows_between(top, bottom), parts):
+            yield row, part, self.y_of(row + shift)
+
+    def spots_in_box(self, center, width, height):
+        left, right = center.x - width / 2, center.x + width / 2
+        top, bottom = center.y - height / 2, center.y + height / 2
+        columns = [column for column in self.columns_between(left, right) if left <= self.x_of(column) <= right]
+        spots = []
+        for row, part, y in self.lines_between(top, bottom):
+            if top <= y <= bottom:
+                spots += [(row, column, part) for column in columns]
+        return spots

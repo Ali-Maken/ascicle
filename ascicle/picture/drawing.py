@@ -7,7 +7,7 @@ from ascicle.picture.colours import find_colours
 from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop, Shape
+from ascicle.things.shapes import Backdrop, Box, Shape
 from ascicle.things.stars import Stars
 
 
@@ -131,6 +131,11 @@ def draw_shape(shape, place, view):
     visible_height = max(height, view.smallest_size)
     shape = shape.mirrored() if place.flipped else shape
     colours = find_colours(shape.colour)
+    is_evenly_lit_box = isinstance(shape, Box) and shape.flat and not shape.grain
+    if is_evenly_lit_box:
+        point = Point(finish_light(1, shape, 0, 0), colours)
+        return dict.fromkeys(view.spots_in_box(place, visible_width, visible_height), point)
+
     points = {}
     for spot, x, y in view.points_around(place, visible_width, visible_height):
         own_x = x * own_width / visible_width

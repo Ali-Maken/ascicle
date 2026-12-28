@@ -257,6 +257,13 @@ class LightTest(unittest.TestCase):
         middle_line = print_things(Box(y=50, width=60, height=60, flat=True, brightness=0.55)).split("\n")[12]
         self.assertEqual(middle_line.strip(), "+" * len(middle_line.strip()))
 
+    def test_flat_box_filled_in_one_go_looks_like_one_drawn_point_by_point(self):
+        for x in (0, 0.3, 7.77, 80):
+            for size in (0.5, 9, 33.3):
+                filled_in_one_go = Box(x=x, y=47, width=size, height=size, flat=True)
+                drawn_point_by_point = Box(x=x, y=47, width=size, height=size, flat=True, grain=0.000001)
+                self.assertEqual(print_things(filled_in_one_go), print_things(drawn_point_by_point))
+
     def test_glow_shows_over_dense_but_dark_characters(self):
         dark_wall = Box(y=50, width=160, height=100, flat=True, brightness=0.7, colour=[17])
         lamp = Ball(y=50, width=10, height=10, glow=30, colour=[226], layer=1)

@@ -125,10 +125,20 @@ class WrapAroundTest(unittest.TestCase):
         scene = make_scene()
         car = Ball(x=scene.right + 11)
         scene.wrap_around(car, margin=10)
-        self.assertEqual(car.x, scene.left - 10)
+        self.assertAlmostEqual(car.x, scene.left - 9)
         car.x = scene.left - 11
         scene.wrap_around(car, margin=10)
-        self.assertEqual(car.x, scene.right + 10)
+        self.assertAlmostEqual(car.x, scene.right + 9)
+
+    def test_a_row_of_buildings_never_drifts_together(self):
+        scene = make_scene()
+        first, second = Ball(x=0), Ball(x=26)
+        for _ in range(5000):
+            for building in (first, second):
+                building.x -= 1.7
+                scene.wrap_around(building, margin=20)
+        loop = scene.right - scene.left + 40
+        self.assertAlmostEqual((second.x - first.x) % loop, 26)
 
     def test_things_on_screen_stay_where_they_are(self):
         scene = make_scene()
