@@ -2,7 +2,7 @@ import argparse
 import shutil
 import time
 
-from ascicle.picture import draw_picture, picture_to_text
+from ascicle.picture import draw_changed_things, picture_to_text, stack_drawings
 from ascicle.terminal import full_screen, show_on_screen
 from ascicle.view import View
 
@@ -16,6 +16,7 @@ class Scene:
         self.left = self.view.x_of(-0.5)
         self.right = self.view.x_of(columns - 0.5)
         self.things = []
+        self.drawings = {}
         self.seconds = 0
         self.time = 0
 
@@ -55,7 +56,8 @@ class Scene:
             thing.move(self)
 
     def to_text(self, coloured=False):
-        picture = draw_picture(self.things, self.view)
+        self.drawings = draw_changed_things(self.things, self.view, self.drawings)
+        picture = stack_drawings(self.drawings)
         return picture_to_text(picture, self.view, coloured)
 
 

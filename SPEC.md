@@ -169,6 +169,7 @@ ascicle/            The framework
   light.py          Shading, glow and grain
   particles.py      Particles
   picture.py        Combines layers into one picture, then into text
+  view.py           Turns scene positions into rows and columns
   colours.py        Named colours
   mouse.py          Mouse position and clicks
   terminal.py       Opening, showing and restoring the terminal

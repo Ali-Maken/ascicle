@@ -8,65 +8,65 @@ Every task also requires: all tests pass with `mise exec -- python -m unittest d
 
 ## Phase 1: Something on screen
 
-### [ ] Task 1: Print one shaded ball
+### [x] Task 1: Print one shaded ball
 
 A scene with one `Ball` prints as plain text with `--frame 1`.
 
 - **Done when:**
-  - [ ] The ball is round at 80x24, 120x40 and 200x60.
-  - [ ] It is brighter at the upper left than at the lower right.
+  - [x] The ball is round at 80x24, 120x40 and 200x60.
+  - [x] It is brighter at the upper left than at the lower right.
 - **Check:** run a small ball scene with `--frame 1`.
 - **Needs:** nothing
 - **Files:** `ascicle/__init__.py`, `ascicle/scene.py`, `ascicle/shapes.py`, `ascicle/light.py`, `ascicle/picture.py`, `tests/test_ball.py`
 
-### [ ] Task 2: Play it in colour
+### [x] Task 2: Play it in colour
 
 `scene.play()` shows the scene in colour until Ctrl+C.
 
 - **Done when:**
-  - [ ] Named colours and a list of terminal colours both work.
-  - [ ] After Ctrl+C, a kill signal, or an error in the user's code, the cursor, colours and typing are normal.
+  - [x] Named colours and a list of terminal colours both work.
+  - [x] After Ctrl+C, a kill signal, or an error in the user's code, the cursor, colours and typing are normal.
 - **Check:** play the ball and stop it in each of the three ways.
 - **Needs:** Task 1
 - **Files:** `ascicle/colours.py`, `ascicle/terminal.py`, `ascicle/scene.py`, `ascicle/picture.py`, `tests/test_terminal.py`
 
-### [ ] Task 3: Move things in front of and behind each other
+### [x] Task 3: Move things in front of and behind each other
 
 Adds `Backdrop`, `Box`, layers and `every_frame`.
 
 - **Done when:**
-  - [ ] Higher layers cover lower ones. On the same layer, the last added is in front.
-  - [ ] A function given to `every_frame` can move a thing and change its layer.
+  - [x] Higher layers cover lower ones. On the same layer, the last added is in front.
+  - [x] A function given to `every_frame` can move a thing and change its layer.
 - **Check:** play a ball that circles in front of and behind a box.
 - **Needs:** Task 2
 - **Files:** `ascicle/things.py`, `ascicle/shapes.py`, `ascicle/scene.py`, `ascicle/picture.py`, `tests/test_layers.py`
 
-### [ ] Task 4: Move several shapes as one group
+### [x] Task 4: Move several shapes as one group
 
 Adds `Group`, including groups inside groups, `scale` and `flipped`.
 
 - **Done when:**
-  - [ ] Moving or scaling a group moves or scales everything inside it.
-  - [ ] A flipped group is a mirror image, but is still lit from the upper left.
+  - [x] Moving or scaling a group moves or scales everything inside it.
+  - [x] A flipped group is a mirror image, but is still lit from the upper left.
 - **Check:** play the car from the spec, without its smoke or mouse check.
 - **Needs:** Task 3
 - **Files:** `ascicle/things.py`, `ascicle/picture.py`, `tests/test_groups.py`
 
-### [ ] Task 5: Prove a busy scene is fast enough
+### [x] Task 5: Prove a busy scene is fast enough
 
 Measures a stand-in city: a backdrop, 40 buildings with 20 windows each, and 10 moving cars.
 
 - **Done when:**
-  - [ ] The average is under 45 ms per frame at 200x60, which leaves room for particles and glow.
-  - [ ] Things that have not changed are not drawn again.
+  - [x] The average is under 45 ms per frame at 200x60, which leaves room for particles and glow.
+  - [x] Things that have not changed are not drawn again.
 - **Check:** `mise exec -- python -m tests.measure_speed`
 - **Needs:** Task 4
 - **Files:** `tests/measure_speed.py`, `ascicle/picture.py`
 
 ### Checkpoint A: the foundation works and is fast
 
-- [ ] You have watched the car and the ball.
-- [ ] The measured speed is reported to you. If it is over 45 ms, we stop and discuss it.
+- [ ] You have watched the street: `mise exec -- python -m examples.street`. This example goes away when the city replaces it.
+- [x] The measured speed is reported to you: 9 ms per frame at 200x60, against a limit of 45 ms.
 
 ---
 

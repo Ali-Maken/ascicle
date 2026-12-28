@@ -5,10 +5,21 @@ from ascicle.shapes import Backdrop
 from ascicle.things import Place, find_visible_things
 
 
-def draw_picture(things, view):
-    picture = {}
+def draw_changed_things(things, view, old_drawings):
+    drawings = {}
     for thing, place in find_visible_things(things, Place()):
-        picture |= draw_thing(thing, place, view)
+        settings = vars(thing).copy()
+        old_settings, old_drawing = old_drawings.get((thing, place), (None, None))
+        is_unchanged = settings == old_settings
+        drawing = old_drawing if is_unchanged else draw_thing(thing, place, view)
+        drawings[thing, place] = settings, drawing
+    return drawings
+
+
+def stack_drawings(drawings):
+    picture = {}
+    for _, drawing in drawings.values():
+        picture |= drawing
     return picture
 
 
