@@ -1,4 +1,4 @@
-from ascicle.things import Group, Thing
+from ascicle.things.thing import Group, Thing
 
 
 class Text(Thing):

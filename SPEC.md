@@ -4,7 +4,7 @@ Status: approved
 
 ## Objective
 
-Build a Python framework for making rich, moving ASCII scenes in the terminal: a coffee cup, a solar system, a city with cars, an aquarium, a train in the mountains.
+Build a Python framework for making rich, moving ASCII scenes in the terminal: a coffee cup, a solar system, a city with cars, an aquarium, mountains, a train, an autumn day.
 
 **The user** is someone writing a scene. They describe what is in it and how it moves. They never deal with terminal codes, shading, frame timing, layers or mouse signals. If they do look underneath, the code there is just as easy to read.
 
@@ -162,8 +162,8 @@ Run from this folder:
 
 ```
 Install once:       python -m pip install -e .
-Play an example:    python examples/city/city.py
-Print one frame:    python examples/city/city.py --frame 30
+Play an example:    python examples/city.py
+Print one frame:    python examples/city.py --frame 30
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
 ```
@@ -172,25 +172,18 @@ Measure speed:      mise exec -- python -m tests.measure_speed
 
 ```
 ascicle/            The framework
-  __init__.py       The names a user can import
   scene.py          Scene: adding things, timing, playing
-  things.py         What every thing shares, and Group
-  shapes.py         Backdrop, Ball, Box, Ring, Polygon, Drawn
-  canvas.py         Text and Canvas
-  light.py          Shading, glow and grain
-  particles.py      Particles
-  drawing.py        Draws each kind of thing
-  picture.py        Combines layers into one picture, then into text
-  view.py           Turns scene positions into rows and columns
-  colours.py        Named colours
-  mouse.py          Mouse position and clicks
-  terminal.py       Opening, showing and restoring the terminal
-examples/           One folder each: coffee, solar_system, city, aquarium, mountain_train
-tests/              Tests and the speed measurement
-README.md           Short guide: one small example per idea
+  things/           What you add: shapes, groups, particles, text, canvas
+  picture/          How it becomes characters: light, colours, drawing
+  terminal/         Screen and mouse
+examples/           One file per scene. A scene gets a folder only when it needs several files, like coffee/
+tests/              One file per area, and the speed measurement
+tasks/              Plan and task list
+README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
-../coffee/          The original program, outside this folder, left untouched
 ```
+
+Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 
 ## Code Style
 
@@ -215,16 +208,18 @@ Tests use `unittest`, which comes with Python.
 
 ## Success Criteria
 
-1. All five examples play, move and react to the mouse:
+1. All seven examples play, move and react to the mouse:
    - **coffee**: steam is pushed by the mouse.
    - **solar_system**: glowing sun, shaded planets passing in front of and behind it, stars; clicking a planet does something visible.
    - **city**: lit windows, cars with headlights; cars stop near the mouse.
    - **aquarium**: fish, plants and bubbles; fish swim away from the mouse.
-   - **mountain_train**: layered mountains and a train with trailing smoke; the mouse pushes the smoke.
-2. Every new scene improves the framework, and `LOG.md` records what was found and changed. Aquarium and mountain_train should need few or no changes. This shows the framework works for scenes it was not designed around.
-3. Each example has its own folder, is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
+   - **mountains**: layers fading into the distance, clouds and a lake.
+   - **train**: crosses the countryside with trailing smoke; the mouse pushes the smoke.
+   - **autumn**: a tree, leaves falling gently in the wind, and a path towards the mountains.
+2. Every new scene improves the framework, and `LOG.md` records what was found and changed. The last scenes should need few or no changes. This shows the framework works for scenes it was not designed around.
+3. Each example is under 100 lines in total, uses only names imported from `ascicle` and the standard library, and contains no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
-5. In city, aquarium and mountain_train, at least 80% of the screen is filled with visible characters.
+5. In every scene except coffee and solar_system, at least 80% of the screen is filled with visible characters.
 6. Every example averages under 67 ms per frame at 200x60 on this Mac.
 7. After Ctrl+C, a kill signal or an error in the user's code, the cursor, colours and typing work normally.
 8. Every file in `ascicle/` is under 200 lines.

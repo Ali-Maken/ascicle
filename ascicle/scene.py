@@ -2,12 +2,12 @@ import argparse
 import shutil
 import time
 
-from ascicle.mouse import Mouse, find_mouse_spots
-from ascicle.particles import Particles
-from ascicle.picture import draw_changed_things, picture_to_text, stack_drawings
-from ascicle.terminal import full_screen, read_input, show_on_screen
-from ascicle.things import Place, find_visible_things
-from ascicle.view import View
+from ascicle.picture.picture import draw_changed_things, picture_to_text, stack_drawings
+from ascicle.picture.view import View
+from ascicle.terminal.mouse import Mouse, find_mouse_spots
+from ascicle.terminal.screen import full_screen, read_input, show_on_screen
+from ascicle.things.particles import Particles
+from ascicle.things.thing import Place, find_visible_things
 
 FRAME_TIME = 1 / 15
 

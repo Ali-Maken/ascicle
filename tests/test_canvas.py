@@ -1,21 +1,16 @@
-import os
 import unittest
 from dataclasses import replace
-from unittest import mock
 
-from ascicle import Backdrop, Ball, Box, Canvas, Group, Particles, Scene, Text
+from ascicle import Backdrop, Ball, Box, Canvas, Group, Particles, Text
+from tests import helpers
 
 
 def make_scene():
-    with mock.patch.dict(os.environ, {"COLUMNS": "81", "LINES": "25"}):
-        return Scene()
+    return helpers.make_scene(columns=81, rows=25)
 
 
 def print_things(*things):
-    scene = make_scene()
-    for thing in things:
-        scene.add(thing)
-    return scene.to_text().split("\n")
+    return helpers.print_things(*things, columns=81, rows=25).split("\n")
 
 
 class TextTest(unittest.TestCase):

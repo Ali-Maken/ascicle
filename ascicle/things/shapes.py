@@ -1,7 +1,7 @@
 import math
 
-from ascicle.light import light_from_upper_left
-from ascicle.things import Thing
+from ascicle.picture.light import light_from_upper_left
+from ascicle.things.thing import Thing
 
 
 class Backdrop(Thing):

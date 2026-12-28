@@ -1,13 +1,7 @@
-import os
 import unittest
-from unittest import mock
 
-from ascicle import Backdrop, Box, Group, Particles, Scene
-
-
-def make_scene():
-    with mock.patch.dict(os.environ, {"COLUMNS": "80", "LINES": "24"}):
-        return Scene()
+from ascicle import Backdrop, Box, Group, Particles
+from tests.helpers import make_scene
 
 
 def flow(particles, frames=1):
@@ -95,3 +89,35 @@ class DrawingTest(unittest.TestCase):
         scene.add(Particles(y=50, per_second=50, lifetime=1, size=20, thickness=0.5, colour=[196]))
         scene.move(1 / 15)
         self.assertIn("38;5;196m", scene.to_text(coloured=True))
+
+
+class SpeedTest(unittest.TestCase):
+    def test_particles_travel_at_the_speed_they_are_given(self):
+        particles = Particles(per_second=30, lifetime=4, speed_x=30, speed_y=10)
+        scene = make_scene()
+        scene.add(particles)
+        scene.move(1 / 15)
+        for particle in particles.alive:
+            self.assertAlmostEqual(particle.x, 30 * particle.age, places=5)
+            self.assertAlmostEqual(particle.y, 10 * particle.age, places=5)
+
+
+class ParticleVisibilityTest(unittest.TestCase):
+    def test_default_particles_show_over_a_backdrop(self):
+        scene = make_scene()
+        scene.add(Backdrop())
+        scene.add(Particles(y=50, width=100, height=60, colour=[196]))
+        scene.move(1 / 15)
+        self.assertIn("38;5;196m", scene.to_text(coloured=True))
+
+    def test_tiny_particle_never_blinks_as_it_moves(self):
+        particles = Particles(per_second=0.02, lifetime=100, size=1)
+        for step in range(40):
+            scene = make_scene()
+            particles.is_flowing = False
+            particles.alive = []
+            particles.x, particles.y = step * 0.37, 40 + step * 0.37
+            scene.add(particles)
+            scene.move(1 / 15)
+            self.assertLessEqual(len(particles.alive), 2)
+            self.assertNotEqual(scene.to_text().strip(), "", f"step {step}")

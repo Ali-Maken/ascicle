@@ -3,8 +3,8 @@ import math
 import random
 from dataclasses import dataclass, replace
 
-from ascicle.light import fade_towards_edge
-from ascicle.things import Thing
+from ascicle.picture.light import fade_towards_edge
+from ascicle.things.thing import Thing
 
 
 @dataclass(frozen=True)

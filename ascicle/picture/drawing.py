@@ -3,11 +3,11 @@ import math
 import random
 from typing import NamedTuple
 
-from ascicle.canvas import Text
-from ascicle.colours import find_colours
-from ascicle.light import fade_towards_edge
-from ascicle.particles import Particles
-from ascicle.shapes import Backdrop
+from ascicle.picture.colours import find_colours
+from ascicle.picture.light import fade_towards_edge
+from ascicle.things.canvas import Text
+from ascicle.things.particles import Particles
+from ascicle.things.shapes import Backdrop
 
 
 class Point(NamedTuple):

@@ -4,7 +4,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- Solar system: clicking, glow, rough surfaces.
+- Clicking, glow, rough surfaces and polygons, then the solar system and city.
 - Glow must light the area around a shape while the shape stays solid.
 - A click on a wheel must know it belongs to a car.
 - Wrong settings, such as `lifetime=[3, 5]`, still give confusing errors (Task 14).
@@ -14,9 +14,13 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 Starts as its own spec, once 2D passes all of these:
 
-- All five scenes work, and the last ones needed few or no framework changes.
+- All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Tidying up
+
+- Found: 12 framework files and 13 test files in two long lists. Improved: three framework folders, and 7 test files.
 
 ## First try by the user
 

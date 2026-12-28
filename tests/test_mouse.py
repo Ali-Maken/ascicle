@@ -1,14 +1,8 @@
-import os
 import unittest
-from unittest import mock
 
-from ascicle import Particles, Scene
-from ascicle.mouse import find_mouse_spots
-
-
-def make_scene():
-    with mock.patch.dict(os.environ, {"COLUMNS": "80", "LINES": "24"}):
-        return Scene()
+from ascicle import Particles
+from ascicle.terminal.mouse import find_mouse_spots
+from tests.helpers import make_scene
 
 
 class MouseSpotTest(unittest.TestCase):

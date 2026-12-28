@@ -1,8 +1,8 @@
 from typing import NamedTuple
 
-from ascicle.drawing import Point, draw_thing
-from ascicle.particles import Particles
-from ascicle.things import Place, find_visible_things
+from ascicle.picture.drawing import Point, draw_thing
+from ascicle.things.particles import Particles
+from ascicle.things.thing import Place, find_visible_things
 
 
 class Drawing(NamedTuple):
