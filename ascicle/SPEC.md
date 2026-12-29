@@ -170,6 +170,7 @@ Play a scene:       python ../city/main.py
 Print one frame:    python ../city/main.py --frame 30
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
+Take a picture:     mise exec -- python -m tests.take_picture ../city/main.py city.png
 ```
 
 ## Project Structure
@@ -180,8 +181,8 @@ ascicle/            The framework
   things/           What you add: shapes, groups, particles, text, canvas
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
-tests/              One file per area, and the speed measurement
-tasks/              Plan and task list
+tests/              One file per area, the speed measurement and the picture tool
+tasks/              Plan, task list and the scene builders' instructions
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 ```

@@ -16,6 +16,8 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 
 ## Phase 4: Scenes
 
+Builders start only when you say so. Their instructions are in `builder_brief.md`.
+
 Each scene has its own folder beside `ascicle`. It is built by an agent that has only read the guide, like a beginner. It reports where it got stuck. Then the framework is improved, and the scene is redone if needed.
 
 Every scene: `main.py` tells the story, every file is under 100 lines, only `ascicle` and the standard library, under 67 ms per frame at 200x60, reacts to the mouse. All but the solar system fill at least 80% of the screen.
@@ -26,6 +28,11 @@ Every scene: `main.py` tells the story, every file is under 100 lines, only `asc
 - [x] 14c Movements get their own file, once you approve the before and after
 - [x] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
 - [x] 16 Mountains: layers fading into the distance, clouds, a lake
+- [ ] **Next:** 16b Calmer mountains. You could not see the lake, and the sky's many colours competed with the mountains
+  - Sky: one calm, dark colour that softens towards the horizon, one or two faint clouds, no pink stripes
+  - Mountains: the main attraction, with a clear snowy peak and fewer, quieter ranges behind it
+  - Lake: a clear shoreline, smooth dark water, a soft simple reflection, no pink specks
+  - Show you the picture before anything else starts
 - [ ] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
 - [ ] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
 - [ ] **You look at all four**
