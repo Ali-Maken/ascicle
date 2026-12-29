@@ -184,10 +184,6 @@ Install once:       python -m pip install -e .
 Play a scene:       python ../city/main.py
 Print one frame:    python ../city/main.py --frame 30
 Play one part:      python models/cruiser.py
-Run all tests:      mise exec -- python -m unittest discover tests
-Measure speed:      mise exec -- python -m tests.measure_speed
-Compare scenes:     mise exec -- python -m tests.compare_scenes
-Take a picture:     mise exec -- python -m tests.take_picture ../city/main.py city.png
 ```
 
 ## Project Structure
@@ -199,10 +195,9 @@ ascicle/            The framework
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
 models/             Parts that any scene can use, such as a cruiser. Not part of the framework
-tests/              One file per area, the speed measurement and the picture tool
-tasks/              Plan, task list and the scene builders' instructions
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
+TODO.md             What comes next
 ```
 
 Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
@@ -242,23 +237,17 @@ Every new idea, improvement or fix takes the same four steps.
 3. **Shape the smallest general tool.** See how other frameworks solve it. The framework does by itself whatever it can, and the author sets only what just they can know. A fix repairs the cause for every scene, not the one where it showed.
 4. **The judge decides.** Is it general? Is it easy for a beginner? Does it avoid clutter? One "no" sends it back to step 3, or out.
 
-**The judge** is a fresh agent that did not propose the idea. It gets only this spec, the guide and the idea. A fix that adds no name or setting and changes no picture skips the judge, but needs a test.
+**The judge** is a fresh agent that did not propose the idea. It gets only this spec, the guide and the idea. A fix that adds no name or setting and changes no picture skips the judge.
 
 `LOG.md` records the verdict and its reason in one line. The user decides how scenes look, and everything under "Ask first" in Boundaries.
 
-## Testing Strategy
+## Checking
 
-Tests use `unittest`, which comes with Python.
-
-- **Calculations**: shading, layers, group positions, particle birth and death, mouse reading.
-- **Whole scenes**: every scene runs with `--frame` at 80x24, 120x40, 200x60 and 363x100.
-- **Parts**: every file with a preview runs on its own.
-- **Coffee comparison**: the new cup without steam is compared with the original.
-- **By eye**: you watch each scene and try the mouse. Tests cannot judge whether it looks good.
+There are no test files. After a change, run every scene and part with `--frame 30`, then watch the scenes and try the mouse.
 
 ## Boundaries
 
-- **Always**: log what each task taught us in `LOG.md`, follow the code style file, run all tests after each task, restore the terminal on exit.
+- **Always**: log what each task taught us in `LOG.md`, follow the code style file, run every scene after each task, restore the terminal on exit.
 - **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
 - **Never**: change the `../coffee/` folder, put terminal codes in a scene, put scene code in the framework, add a finished result where a general tool would do.
 
@@ -283,7 +272,7 @@ Tests use `unittest`, which comes with Python.
 
 ## Out of Scope (Deferred)
 
-- Real 3D and a movable camera: not now. The research is kept in `tasks/drafts/3d`.
+- Real 3D and a movable camera: not now. The research is in git: `git show 5a11e9e`.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.
 - Turning photos into ASCII: a separate feature.

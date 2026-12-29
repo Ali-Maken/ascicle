@@ -7,10 +7,15 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A beginner makes a small scene of their own, using only the guide.
 - Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
+- Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply, standing one thing on another.
 
 ## Later, maybe: 3D
 
-- The user decided on 2026-12-29 not to do 3D now. Nothing was built. The spec, plan and trials are kept in `tasks/drafts/3d`.
+- The user decided on 2026-12-29 not to do 3D now. Nothing was built. The spec, plan and trials are in git: `git show 5a11e9e`.
+
+## Cleaning up
+
+- The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
 
 ## Two small fixes and a comparison tool
 
