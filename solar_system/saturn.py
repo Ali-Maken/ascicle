@@ -1,4 +1,4 @@
-from ascicle import Ball, Group, Scene, orbit
+from ascicle import Ball, Scene
 from planet import make_planet
 from sun import make_sun
 
@@ -10,11 +10,10 @@ def make_saturn(sun):
 
 
 def add_ring_of_pebbles(saturn, sun):
-    middle = Group()
     for number in range(80):
         pebble = Ball(width=3, height=3, colour="cream", lit_by=sun)
-        orbit(pebble, around=middle, width=40, height=10, seconds=30, start=number / 80)
         saturn.add(pebble)
+        pebble.orbit(around=saturn, width=40, height=10, seconds=30, start=number / 80)
 
 
 if __name__ == "__main__":

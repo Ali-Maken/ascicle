@@ -2,6 +2,8 @@
 
 Make moving ASCII scenes in the terminal.
 
+**New here? Read `LEARN.md` first.** It is one page with the rules, the things and the tools. This guide has the details.
+
 Install it once, from this folder. After that it works from anywhere:
 
 ```
@@ -25,9 +27,9 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 
 - `x=0` is the middle. `y=0` is the top, `y=50` the middle and `y=100` the bottom.
 - `scene.left`, `scene.right`, `scene.top` and `scene.bottom` are the real edges of your window. A wide window shows about -85 to 85.
-- `x` and `y` are always the centre of a thing.
+- `x` and `y` are the centre of a thing. For a `Group` and a `Polygon`, they are the point you count the parts or corners from.
 - A higher `layer` is in front. On the same layer, the thing added last is in front. Inside a group, `layer` only sorts the parts of that group.
-- `ball.scale = 0` hides a thing and `ball.scale = 1` brings it back. Something in an `orbit` sets its own `scale`, so use `scene.remove(moon)` there.
+- `ball.scale = 0` hides a thing and `ball.scale = 1` brings it back.
 - Whatever you leave empty stays black.
 - Shapes hide what is behind them. Only `glow` and particles let it shine through. To keep the stars in front of a beam of light, give the beam `layer=-99.5`: `Stars` are on -99 and `Backdrop` on -100.
 
@@ -137,7 +139,27 @@ scene.play()
 - Change the drawing while playing with `bird.versions = [small_wings_down, large_wings_down]`.
 - Heavy letters such as `@ # 8 %` look solid and stay good when they are stretched. Round letters such as `d b Y P ( )` make good edges.
 
-## Move things
+## Place and move things
+
+These tools work on every thing: a ball, a group, the stars, the whole scene.
+
+| Tool | Meaning |
+|---|---|
+| `ball.move_to(x=40, y=60)`, `ball.move_to(sun)` | To a place, or to another thing |
+| `ball.shift(right=10, down=5)` | A bit further |
+| `lamp.next_to(house, side="left", gap=2)` | Beside another thing: right, left, above or below |
+| `house.stand_on(hill)`, `bike.stand_on(road, at="middle")` | With its foot on another thing |
+| `wheel.rotate(45)`, `wheel.scale_to(2)` | Turned or resized around its own place |
+| `house.edges.left` | Where it ends on the screen. Also `right`, `top` and `bottom` |
+
+- They work at once. Add `seconds=3` to go there slowly: `balloon.shift(down=-60, seconds=20)`. Add `forever=True` as well to keep going: `wheel.rotate(360, seconds=10, forever=True)`.
+- A new movement takes the place of an old one that moves the same way.
+- Add both things to their group or scene first, then place one beside the other.
+- To swing something, set its `angle` in your own function: `sign.angle = 10 * scene.wave(seconds=4)`.
+- `stand_on` never lets a foot hang in the air: on a slope, a wide house sinks in a little.
+- `Sprite` and `Text` cannot rotate, and `Text` keeps its size, because terminal letters always stay upright and one letter high.
+
+For your own movement, write a function and give it to `every_frame`:
 
 ```python
 from ascicle import Ball, Scene
@@ -155,14 +177,13 @@ scene.play()
 ```
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
-- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill every normal window. `house.speed = 0` stops it. For a few things that should come back sooner, `loop=220` is just wider than most windows. Change `house.speed` whenever you like.
-- `scene.pace = 0.5` halves the speed of particles and of everything that slides or orbits, and 0 stops it.
+- `house.slide(speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill every normal window. `house.speed = 0` stops it. For a few things that should come back sooner, `loop=220` is just wider than most windows. Change `house.speed` whenever you like. In a group with `scale=2`, it slides twice as fast, because the whole part grows with it.
+- `scene.pace = 0.5` halves the speed of particles and of every tool that moves things, and 0 stops it.
 - `scene.wave(seconds=4)` goes smoothly from -1 to 1 and back, for ever. Use it for anything that sways, floats or breathes: `boat.y = 50 + 2 * scene.wave(seconds=4)`. `delay=1` lags a second behind, so a plant bends from the bottom up.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen, sideways or up and down.
-- `orbit(earth, around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way. It counts with the `x` and `y` of the thing in the middle, so put both straight into the scene, or both into the same group.
-- `slide` and `orbit` are ready-made movements: `from ascicle import orbit, slide`. Make your own the same way, with `every_frame`.
+- `earth.orbit(around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
-- A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
+- A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function. Only `slide` uses `speed` itself.
 
 ## Group things
 
@@ -222,12 +243,12 @@ Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no pr
 `scene.play()` fills the window until you press Ctrl+C. `scene.play_small(...)` plays in a small box where the next line of text would be, and then your program carries on:
 
 ```python
-from ascicle import Ball, Scene, orbit
+from ascicle import Ball, Scene
 
 scene = Scene()
 sun = Ball(y=50, width=40, height=40, colour="yellow")
 earth = Ball(width=14, height=14, colour="blue")
-orbit(earth, around=sun, width=80, height=20, seconds=3)
+earth.orbit(around=sun, width=80, height=20, seconds=3)
 scene.add(sun, earth)
 
 print("Good evening.")
@@ -388,13 +409,13 @@ scene.play()
 **A street that slides past, like in old cartoons**
 
 ```python
-from ascicle import Backdrop, Box, Scene, slide
+from ascicle import Backdrop, Box, Scene
 
 
 def add_row(scene, speed, height, colour):
     for x in range(-150, 150, 30):
         house = Box(x=x, y=100 - height / 2, width=22, height=height, colour=colour, flat=True, brightness=0.8)
-        slide(house, speed)
+        house.slide(speed)
         scene.add(house)
 
 
@@ -467,21 +488,21 @@ The dark line at the shore is what makes the lower half look like water. See `mo
 **A planet lit by its sun**
 
 ```python
-from ascicle import Ball, Scene, Stars, orbit
+from ascicle import Ball, Scene, Stars
 
 scene = Scene()
 sun = Ball(y=50, width=30, height=30, colour="fire", glow=20)
 earth = Ball(width=14, height=14, colour="blue", grain=0.5, lit_by=sun)
-orbit(earth, around=sun, width=110, height=40, seconds=20)
+earth.orbit(around=sun, width=110, height=40, seconds=20)
 moon = Ball(width=4, height=4, lit_by=sun)
-orbit(moon, around=earth, width=24, height=10, seconds=5)
+moon.orbit(around=earth, width=24, height=10, seconds=5)
 scene.add(Stars(), sun, earth, moon)
 scene.play()
 ```
 
 A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/saturn.py` beside this folder.
 
-**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest. `grain` on a big thing that moves is slow: leave it out there, or let the thing stand still.
+**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest. `grain` on a big thing that moves is slow: leave it out there, or let the thing stand still. Moving the whole scene slowly, such as `scene.scale_to(2, seconds=5)`, draws everything again each time: fine in a normal window, jerky in a very large one.
 
 ## Go deeper
 

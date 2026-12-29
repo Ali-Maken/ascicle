@@ -1,4 +1,4 @@
-from ascicle import Ball, Group, Scene, slide
+from ascicle import Ball, Group, Scene
 
 VAPOUR = {"colour": ["sea blue", "soft blue", "pale blue"], "flat": True, "letters": ".:coeO08", "grain": 0.3}
 
@@ -6,7 +6,7 @@ VAPOUR = {"colour": ["sea blue", "soft blue", "pale blue"], "flat": True, "lette
 def add_clouds(scene):
     for x, y, scale in [(-60, 25, 0.75), (50, 17, 0.9), (125, 24, 0.6)]:
         cloud = make_cloud(x, y, scale)
-        slide(cloud, speed=-1, loop=260)
+        cloud.slide(speed=-1, loop=260)
         cloud.every_frame(drift_towards_the_mouse)
         scene.add(cloud)
 

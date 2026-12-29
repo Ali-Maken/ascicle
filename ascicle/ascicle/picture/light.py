@@ -16,6 +16,13 @@ def light_from_upper_left(tilt_x, tilt_y):
     return light_from(UPPER_LEFT, tilt_x, tilt_y)
 
 
+def find_direction(place, light_place):
+    right = light_place.x - place.x
+    down = light_place.y - place.y
+    distance = math.hypot(right, down) or 1
+    return 0.6 * right / distance, 0.6 * down / distance
+
+
 def fade_towards_edge(distance):
     is_outside = distance >= 1
     if is_outside:

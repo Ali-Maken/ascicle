@@ -6,7 +6,6 @@ from ascicle.picture.colours import add_light, pick_colour, red_green_blue
 from ascicle.picture.drawing import draw_thing
 from ascicle.picture.point import NOTHING, PARTS, Point
 from ascicle.things.shapes import Shape
-from ascicle.things.thing import Place, find_visible_things
 
 
 class Drawing(NamedTuple):
@@ -15,10 +14,10 @@ class Drawing(NamedTuple):
     soft: dict
 
 
-def draw_changed_things(things, view, old_drawings):
+def draw_changed_parts(parts, view, old_drawings):
     drawings = {}
-    for thing, place in find_visible_things(things, Place()):
-        lit_thing = thing.facing_the_light() if isinstance(thing, Shape) else thing
+    for thing, place in parts:
+        lit_thing = thing.facing_the_light(place) if isinstance(thing, Shape) else thing
         drawing = old_drawings.get((thing, place))
         if has_changed(lit_thing, drawing):
             solid, soft = draw_thing(lit_thing, place, view)

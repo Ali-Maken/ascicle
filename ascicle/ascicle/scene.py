@@ -2,8 +2,9 @@ import argparse
 import gc
 import math
 import time
+from dataclasses import replace
 
-from ascicle.picture.picture import draw_changed_things, find_front_thing, picture_to_text, stack_drawings
+from ascicle.picture.picture import draw_changed_parts, find_front_thing, picture_to_text, stack_drawings
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import (
@@ -23,18 +24,19 @@ from ascicle.terminal.screen import (
     show_on_small_screen,
     small_screen,
 )
-from ascicle.things.mistakes import check_is_inside, check_is_new, check_not_zero, check_small_box, check_thing
+from ascicle.things.mistakes import check_not_zero, check_small_box
 from ascicle.things.particles import Particles
-from ascicle.things.thing import Place, Thing, find_place, find_visible_things, find_with_groups, move_on_screen
+from ascicle.things.thing import Group
+from ascicle.tools.place import find_own_step, find_place, find_visible_parts, find_with_groups, turn_point
 
 FRAME_TIME = 1 / 15
 
 
-class Scene:
+class Scene(Group):
     def __init__(self):
+        super().__init__(y=50)
         self.fill_window()
         self.mouse = Mouse()
-        self.things = []
         self.seconds = 0
         self.time = 0
         self.pace = 1
@@ -50,21 +52,17 @@ class Scene:
         self.bottom = self.view.y_of(rows - 0.5)
         self.drawings = {}
 
-    def add(self, *things):
-        for thing in things:
-            check_thing(thing, Thing)
-            check_is_new(thing, self.things)
-            self.things.append(thing)
-
-    def remove(self, thing):
-        check_is_inside(thing, self.things)
-        self.things.remove(thing)
+    def find_place_for_parts(self, place):
+        right, down = turn_point(0, -50 * place.scale, place.angle)
+        return replace(place, x=place.x + right, y=place.y + down)
 
     def wrap_around(self, thing, margin=10):
         place = find_place(thing)
         new_x = come_back_inside(place.x, self.left - margin, self.right + margin)
         new_y = come_back_inside(place.y, self.top - margin, self.bottom + margin)
-        move_on_screen(thing, new_x - place.x, new_y - place.y)
+        own_right, own_down = find_own_step(thing, new_x - place.x, new_y - place.y)
+        thing.x += own_right
+        thing.y += own_down
 
     def wave(self, seconds=2, delay=0):
         check_not_zero("seconds", seconds)
@@ -152,14 +150,13 @@ class Scene:
         self.time += seconds
         self.mouse.things_under = self.find_things_at(self.mouse.x, self.mouse.y)
         self.click_things()
-        for thing in list(self.things):
-            thing.move(self)
+        super().move(self)
         self.move_particles()
 
     def find_things_at(self, x, y):
         front_thing = find_front_thing(self.drawings, self.view, x, y)
         things = find_with_groups(front_thing)
-        is_still_in_scene = things and things[-1] in self.things
+        is_still_in_scene = things and things[-1] is self
         return things if is_still_in_scene else []
 
     def click_things(self):
@@ -170,13 +167,13 @@ class Scene:
                 thing.click(self)
 
     def move_particles(self):
-        for thing, place in find_visible_things(self.things, Place()):
+        for thing, place in find_visible_parts(self):
             is_particles = isinstance(thing, Particles)
             if is_particles:
                 thing.flow(place, self.pace * self.seconds, self.mouse.path)
 
     def to_text(self, coloured=False):
-        self.drawings = draw_changed_things(self.things, self.view, self.drawings)
+        self.drawings = draw_changed_parts(find_visible_parts(self), self.view, self.drawings)
         picture = stack_drawings(self.drawings, self.view)
         return picture_to_text(picture, self.view, coloured)
 

@@ -1,4 +1,4 @@
-from ascicle import Group, Scene, Sprite, slide
+from ascicle import Group, Scene, Sprite
 
 SMALL_POLE = "--+--" + "\n  |  " * 10
 LARGE_POLE = "o__o_|_o__o\n     |     \n  o__|__o  " + "\n     |     " * 21
@@ -12,7 +12,7 @@ LARGE_WIRE = r"""
 def add_telegraph_line(scene, y):
     for x in range(-150, 150, 50):
         pole = make_pole(x, y)
-        slide(pole, speed=-20)
+        pole.slide(speed=-20)
         scene.add(pole)
 
 

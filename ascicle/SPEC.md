@@ -67,14 +67,16 @@ main()
 
 ## What the framework offers
 
-### Six ideas to learn
+### One idea, six rules
 
-1. **Scene**: holds everything. `add(thing)`, `remove(thing)`, `play()`.
-2. **Shapes**: things you can see.
-3. **Group**: several things that move as one. Groups can hold groups.
-4. **Particles**: steam, smoke, snow, bubbles, sparks, stars.
-5. **`every_frame(function)`**: how a thing moves or changes.
-6. **Mouse**: how a scene reacts to the user.
+**Everything is a thing with a place and a size.** What you can do to a ball, you can do to a train and to a whole scene. `LEARN.md` teaches the framework from this idea.
+
+1. Every thing has a place and a size.
+2. You say where, and the thing works out the numbers: `bike.stand_on(road)`.
+3. Without `seconds` it happens at once. With `seconds` it goes there slowly. `forever` repeats that step without end.
+4. Things in a group move together.
+5. What you add last is in front. Only an `orbit` passes in front and behind by itself, and the sky is always behind.
+6. If something cannot be done, it tells you.
 
 ### Space
 
@@ -107,7 +109,7 @@ The person watching chooses how many letters fit, with their window and font siz
 | `Sprite` | Drawings made of letters: cruisers, fish, birds |
 | `Drawn` | Anything else: the user gives a function that returns the light at a point |
 
-`Ball`, `Box`, `Ring`, `Polygon`, `Drawn`, `Sprite` and groups have `x`, `y`, `layer` and `scale`. `Text` and particles take no `scale`. `Backdrop` and `Stars` fill the screen, so of these they only take a `layer`. Groups also have `flipped` to face the other way. Shapes also have:
+Every thing has a place, a size and a `layer`, and the tools work on all of them. `Backdrop` and `Stars` fill the screen, so they are made without `x` and `y`. `Text` keeps its size. Groups also have `flipped` to face the other way. Shapes also have:
 
 - `colour`: a name such as `"red"`, or a list of names or terminal colours from dark to bright. In a list, a name stands for its middle tone.
 - `brightness`: from 0 to 1.
@@ -154,7 +156,9 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `thing.every_frame(function)` calls `function(thing, scene)` on every frame.
 - `thing.on_click(function)` calls `function(thing, scene)` when the thing is clicked.
-- Ready-made movements are functions: `orbit(thing, around=other, ...)` circles another thing and `slide(thing, speed)` slides for ever. `scene.wave(seconds)` goes smoothly from -1 to 1 and back, for anything that sways or floats. `scene.pace` slows or speeds up sliding, orbiting and particles.
+- Tools belong to the thing: `move_to`, `shift`, `next_to`, `stand_on`, `rotate`, `scale_to`, `slide`, `orbit` and `edges`. Left, right, up and down mean what you see on the screen, also inside a turned or flipped group.
+- The newest movement wins over an older one that changes the same thing.
+- `scene.wave(seconds)` goes smoothly from -1 to 1 and back, for anything that sways or floats. `scene.pace` slows or speeds up the tools and particles.
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
 - `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.
@@ -194,10 +198,12 @@ Play one part:      python models/cruiser.py
 ascicle/            The framework
   scene.py          Scene: adding things, timing, playing
   things/           What you add: shapes, groups, particles, text, canvas
+  tools/            What you can do to every thing: place, turn, resize and move it
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
   greeting/         What `python -m ascicle` shows: the black hole and the colours
 models/             Parts that any scene can use, such as a cruiser. Not part of the framework
+LEARN.md            The one page to start with: rules, things and tools
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 TODO.md             What comes next
@@ -225,7 +231,7 @@ Ascicle stays general however many scenes are made with it.
 
 1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`. The one exception is the black hole in `greeting/`, because `python -m ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
-3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
+3. **A tool works on every thing, or it says why not.** `Thing` itself stays small: place, size, layer, clicking and `every_frame`. The tools live in `tools/` and know no shapes. Each kind of thing only tells its outline, and every tool works from that.
 
 For example, fish that flee and birds that scatter both need to know which way is "away". A tool that tells them belongs here. The fleeing and the scattering stay in their scenes.
 
@@ -275,6 +281,9 @@ There are no test files. After a change, run every scene and part with `--frame 
 
 ## Out of Scope (Deferred)
 
+- An app window or a web page: ascicle is terminal art.
+- Placing everything automatically: all scenes would look alike.
+- Fading, going to an edge and slow colour changes: later, once the tools have proven themselves.
 - Real 3D and a movable camera: not now. The research is in git: `git show 5a11e9e`.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.

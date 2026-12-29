@@ -7,7 +7,20 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A beginner makes a small scene of their own, using only the guide.
 - Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
-- Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply, standing one thing on another.
+- Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
+
+## Everything is a thing with a place and a size
+
+- Wanted: a framework you can trust and predict, that starts from one idea and can be taught through its rules and tools.
+- Found: the same call did not mean the same everywhere. `Stars` ignored `x`, `Text` ignored `scale`, and a group had no size.
+- Improved: every thing, also a group, smoke, the sky and the whole scene, takes the same tools: `move_to`, `shift`, `next_to`, `stand_on`, `rotate`, `scale_to`, `slide`, `orbit` and `edges`. What cannot be done says so in one sentence.
+- How it works: each kind of thing only tells its outline. The tools in `tools/` do the rest, so a new shape gets them all for free.
+- The critic broke a trial version in eight ways, all from two causes. Improved: directions always mean the screen, and the newest movement wins.
+- The final judge broke the real version in six more ways: an old movement ran once more after it was replaced, resizing a moon stopped its orbit, `shift` jumped during a slow movement, `slide` ignored turned groups, `stand_on` missed narrow posts and second legs, and placing before adding went wrong silently. All fixed.
+- A newcomer with only one page built a night fair without any sine or cosine. The gaps it found in the page are filled.
+- Changed in the scenes: `slide(tree, speed)` is now `tree.slide(speed)`, and `orbit` the same. The old functions are gone, so there is one way to do it.
+- Checked: all seven scenes are the same, letter for letter, in three window sizes, and just as fast.
+- Speed: a turning wheel is quick, but zooming a whole scene slowly draws everything again. That takes 28 to 85 ms in a normal window and up to 455 ms at 363x100.
 
 ## Later, maybe: 3D
 

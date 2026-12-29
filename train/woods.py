@@ -1,12 +1,12 @@
 import random
 
-from ascicle import Polygon, Scene, slide
+from ascicle import Polygon, Scene
 
 
 def add_woods(scene, y):
     for x in range(-150, 150, 7):
         tree = make_tree(x + random.uniform(-3, 3), y, height=random.uniform(7, 15))
-        slide(tree, speed=-6)
+        tree.slide(speed=-6)
         scene.add(tree)
 
 

@@ -26,6 +26,9 @@ class View:
     def row_of(self, y):
         return math.floor(self.rows / 2 + (y - 50) * self.rows_per_unit)
 
+    def find_size_of(self, columns, rows):
+        return columns / self.rows_per_unit / self.letter_shape, rows / self.rows_per_unit
+
     def has_cell(self, row, column):
         return 0 <= row < self.rows and 0 <= column < self.columns
 

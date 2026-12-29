@@ -1,6 +1,11 @@
 from functools import lru_cache
 
 
+def find_box_corners(width, height):
+    right, bottom = width / 2, height / 2
+    return [(-right, -bottom), (right, -bottom), (right, bottom), (-right, bottom)]
+
+
 @lru_cache(maxsize=1000)
 def find_polygon_size(points):
     widest = max(abs(x) for x, y in points)

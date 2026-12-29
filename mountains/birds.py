@@ -1,4 +1,4 @@
-from ascicle import Scene, Sprite, slide
+from ascicle import Scene, Sprite
 
 WINGS_UP = [r"\v/", r"""
 \\   //
@@ -15,7 +15,7 @@ WINGS_DOWN = ["-v-", r"""
 def add_birds(scene):
     for x, y in [(30, 35), (37, 31), (44, 27), (52, 31), (60, 36)]:
         bird = make_bird(x, y, layer=1)
-        slide(bird, speed=2)
+        bird.slide(speed=2)
         scene.add(bird)
 
 

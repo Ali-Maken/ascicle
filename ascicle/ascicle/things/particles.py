@@ -5,8 +5,10 @@ from dataclasses import dataclass, replace
 
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import fade_towards_edge
+from ascicle.things.corners import find_box_corners
 from ascicle.things.mistakes import check_letters, check_range, check_single_numbers
 from ascicle.things.thing import Thing
+from ascicle.tools.place import turn_point
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,9 @@ class Particles(Thing):
         self.is_flowing = False
         check_letters_and_ranges(self)
 
+    def find_outline(self):
+        return find_box_corners(self.width, self.height)
+
     def flow(self, place, seconds, mouse_path):
         check_letters_and_ranges(self)
         if not self.is_flowing:
@@ -100,11 +105,17 @@ def check_letters_and_ranges(particles):
 
 def new_particle(source, place):
     direction = -1 if place.flipped else 1
+    right = random.uniform(-0.5, 0.5) * source.width * place.scale
+    down = random.uniform(-0.5, 0.5) * source.height * place.scale
+    right, down = turn_point(right, down, place.angle)
+    speed_x = pick_value(source.speed_x) * place.scale * direction
+    speed_y = pick_value(source.speed_y) * place.scale
+    speed_x, speed_y = turn_point(speed_x, speed_y, place.angle)
     return Particle(
-        x=place.x + random.uniform(-0.5, 0.5) * source.width * place.scale,
-        y=place.y + random.uniform(-0.5, 0.5) * source.height * place.scale,
-        speed_x=pick_value(source.speed_x) * place.scale * direction,
-        speed_y=pick_value(source.speed_y) * place.scale,
+        x=place.x + right,
+        y=place.y + down,
+        speed_x=speed_x,
+        speed_y=speed_y,
         size=pick_value(source.size) * place.scale,
         lifetime=pick_value(source.lifetime),
     )

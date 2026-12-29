@@ -3,19 +3,24 @@ import unicodedata
 from functools import lru_cache
 
 
-def check_thing(thing, thing_type):
+def check_thing(thing, thing_type, tool="add()"):
     if isinstance(thing, thing_type):
         return
     if thing is None:
-        raise TypeError("add() was given None. Does the function that makes your thing end with return?")
+        raise TypeError(f"{tool} was given None. Does the function that makes your thing end with return?")
     if inspect.isclass(thing):
-        raise TypeError(f"add() needs a thing. Write {thing.__name__}() with brackets, not {thing.__name__}.")
-    raise TypeError(f"add() needs a thing, such as Ball() or Box(), not {thing!r}.")
+        raise TypeError(f"{tool} needs a thing. Write {thing.__name__}() with brackets, not {thing.__name__}.")
+    raise TypeError(f"{tool} needs a thing, such as Ball() or Box(), not {thing!r}.")
 
 
-def check_is_new(thing, things=()):
-    is_already_there = thing.group or thing in things
-    if is_already_there:
+def check_is_not_a_scene(thing):
+    is_scene = thing.view is not None
+    if is_scene:
+        raise TypeError("A scene cannot be put inside something else. Put its things in a Group instead.")
+
+
+def check_is_new(thing):
+    if thing.group:
         raise ValueError("add() was given something that is already in the scene or a group. Make a new one each time.")
 
 
@@ -123,3 +128,11 @@ def check_polygon(points, settings):
         raise ValueError(f"A Polygon needs at least 3 points, not {len(points)}.")
     if "width" in settings or "height" in settings:
         raise TypeError("A Polygon has no width or height. Its points decide its size.")
+
+
+def refuse_to_turn_the_sky():
+    raise ValueError("A Backdrop always runs from the top of the window to the bottom, so it cannot rotate.")
+
+
+def refuse_to_resize_words():
+    raise ValueError("Text is always one letter high in a terminal. Use a Sprite for letters that have a size.")

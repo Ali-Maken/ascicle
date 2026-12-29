@@ -2,22 +2,12 @@ import copy
 import math
 
 from ascicle.picture.colours import check_colour
-from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, light_from
+from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, find_direction, light_from
 from ascicle.picture.point import SMOOTH_LETTERS
-from ascicle.things.corners import find_polygon_size, is_inside
+from ascicle.things.corners import find_box_corners, find_polygon_size, is_inside
 from ascicle.things.mistakes import check_letters, check_polygon
-from ascicle.things.thing import Thing, find_place
-
-
-class Backdrop(Thing):
-    def __init__(self, top="black", bottom="navy", middle=None, brightness=0.35, layer=-100):
-        for colour in (top, bottom, middle or top):
-            check_colour(colour)
-        super().__init__(x=0, y=0, layer=layer)
-        self.top = top
-        self.middle = middle
-        self.bottom = bottom
-        self.brightness = brightness
+from ascicle.things.thing import Thing
+from ascicle.tools.place import find_place, turn_point
 
 
 class Shape(Thing):
@@ -51,17 +41,17 @@ class Shape(Thing):
         self.letters = letters
         self.light_direction = UPPER_LEFT
 
-    def facing_the_light(self):
+    def facing_the_light(self, place):
         lit_shape = copy.copy(self)
-        lit_shape.light_direction = self.find_light_direction()
+        lit_shape.light_direction = turn_point(*self.find_light_direction(place), -place.angle)
         return lit_shape
 
-    def find_light_direction(self):
+    def find_light_direction(self, place):
         is_glowing = self.glow > 0
         if is_glowing:
             return FROM_THE_FRONT
         if self.lit_by:
-            return find_direction(find_place(self), find_place(self.lit_by))
+            return find_direction(place, find_place(self.lit_by))
         return UPPER_LEFT
 
     def shade(self, tilt_x, tilt_y):
@@ -71,6 +61,9 @@ class Shape(Thing):
 
     def find_size(self):
         return self.width, self.height
+
+    def find_outline(self):
+        return find_box_corners(self.width, self.height)
 
     def mirrored(self):
         return self
@@ -83,6 +76,10 @@ class Shape(Thing):
 
 
 class RoundShape(Shape):
+    def find_outline(self):
+        ways = [step / 32 * math.pi for step in range(64)]
+        return [(self.width / 2 * math.cos(way), self.height / 2 * math.sin(way)) for way in ways]
+
     def distance_from(self, x, y):
         distance_in_radiuses = math.hypot(x / (self.width / 2), y / (self.height / 2))
         is_inside = distance_in_radiuses <= 1
@@ -162,6 +159,9 @@ class Polygon(StraightShape):
     def find_size(self):
         return find_polygon_size(tuple(self.points))
 
+    def find_outline(self):
+        return self.points
+
     def mirrored(self):
         mirror_image = copy.copy(self)
         mirror_image.points = tuple((-x, y) for x, y in self.points)
@@ -180,14 +180,20 @@ class Drawn(Shape):
         self.light_at = light_at
         self.still = still
 
+    def find_outline(self):
+        tops, bottoms = [], []
+        for x in spread_out(self.width, count=40):
+            filled = [y for y in spread_out(self.height, count=100) if self.light_at(x, y) > 0]
+            if filled:
+                tops.append((x, filled[0]))
+                bottoms.append((x, filled[-1]))
+        return tops + bottoms[::-1]
+
     def mirrored(self):
         mirror_image = copy.copy(self)
         mirror_image.light_at = lambda x, y: self.light_at(-x, y)
         return mirror_image
 
 
-def find_direction(place, light_place):
-    right = light_place.x - place.x
-    down = light_place.y - place.y
-    distance = math.hypot(right, down) or 1
-    return 0.6 * right / distance, 0.6 * down / distance
+def spread_out(size, count):
+    return [size * (step / count - 0.5) for step in range(count + 1)]

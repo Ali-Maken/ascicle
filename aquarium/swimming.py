@@ -1,9 +1,6 @@
-from ascicle import slide
-
-
 def swim(fish, speed):
     fish.calm_speed = abs(speed)
-    slide(fish, speed, loop=220)
+    fish.slide(speed, loop=220)
     fish.every_frame(flee_from_the_mouse)
     fish.every_frame(turn_around)
 

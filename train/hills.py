@@ -1,6 +1,6 @@
 import random
 
-from ascicle import Polygon, Scene, slide
+from ascicle import Polygon, Scene
 
 
 def add_hills(scene):
@@ -12,7 +12,7 @@ def add_hills(scene):
 def add_row(scene, y, height, speed, **surface):
     for x in range(-150, 150, 60):
         hill = make_hill(x + random.uniform(-8, 8), y, height * random.uniform(0.7, 1), **surface)
-        slide(hill, speed)
+        hill.slide(speed)
         scene.add(hill)
 
 

@@ -1,7 +1,7 @@
 import math
 import re
 
-from ascicle.things.thing import find_place
+from ascicle.tools.place import find_own_direction, find_place
 
 
 class Mouse:
@@ -57,9 +57,7 @@ class Mouse:
         if is_right_under_the_mouse:
             return 1, 0
 
-        counts_backwards = thing.group and find_place(thing.group).flipped
-        direction = -1 if counts_backwards else 1
-        return direction * right / distance, down / distance
+        return find_own_direction(thing, right / distance, down / distance)
 
 
 def find_unfinished_signal(text):

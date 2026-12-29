@@ -1,25 +1,39 @@
-from dataclasses import dataclass
-
 from ascicle.things.mistakes import (
     check_function,
     check_is_inside,
     check_is_new,
+    check_is_not_a_scene,
     check_is_not_around,
     check_thing,
 )
+from ascicle.tools.place import find_with_groups, place_inside
+from ascicle.tools.tools import Tools
 
 
-class Thing:
+class Thing(Tools):
     still = True
+    stays_upright = False
+    view = None
 
     def __init__(self, x, y, layer, scale=1):
         self.x = x
         self.y = y
         self.layer = layer
         self.scale = scale
+        self.nearness = 1
+        self.angle = 0
+        self.flipped = False
         self.group = None
         self.movements = []
+        self.running = {}
+        self.goals = {}
         self.click_functions = []
+
+    def find_outline(self):
+        return []
+
+    def find_parts(self, place):
+        return [(self, place)]
 
     def every_frame(self, function):
         check_function(function)
@@ -31,7 +45,9 @@ class Thing:
 
     def move(self, scene):
         for function in list(self.movements):
-            function(self, scene)
+            is_still_wanted = function in self.movements
+            if is_still_wanted:
+                function(self, scene)
 
     def click(self, scene):
         for function in list(self.click_functions):
@@ -47,6 +63,7 @@ class Group(Thing):
     def add(self, *things):
         for thing in things:
             check_thing(thing, Thing)
+            check_is_not_a_scene(thing)
             check_is_new(thing)
             check_is_not_around(thing, find_with_groups(self))
             thing.group = self
@@ -57,63 +74,16 @@ class Group(Thing):
         self.things.remove(thing)
         thing.group = None
 
+    def find_parts(self, place):
+        parts = []
+        for thing in sorted(self.things, key=lambda thing: thing.layer):
+            parts += thing.find_parts(place_inside(thing, self.find_place_for_parts(place)))
+        return parts
+
+    def find_place_for_parts(self, place):
+        return place
+
     def move(self, scene):
         super().move(scene)
         for thing in list(self.things):
             thing.move(scene)
-
-
-@dataclass(frozen=True)
-class Place:
-    x: float = 0
-    y: float = 0
-    scale: float = 1
-    flipped: bool = False
-
-
-def find_visible_things(things, outer_place):
-    visible_things = []
-    for thing in sorted(things, key=lambda thing: thing.layer):
-        place = place_inside(thing, outer_place)
-        is_group = isinstance(thing, Group)
-        is_visible = place.scale > 0
-        if is_group:
-            visible_things += find_visible_things(thing.things, place)
-        elif is_visible:
-            visible_things.append((thing, place))
-    return visible_things
-
-
-def find_place(thing):
-    outer_place = find_place(thing.group) if thing.group else Place()
-    return place_inside(thing, outer_place)
-
-
-def move_on_screen(thing, right, down):
-    outer_place = find_place(thing.group) if thing.group else Place()
-    is_hidden = outer_place.scale == 0
-    if is_hidden:
-        return
-
-    direction = -1 if outer_place.flipped else 1
-    thing.x += direction * right / outer_place.scale
-    thing.y += down / outer_place.scale
-
-
-def find_with_groups(thing):
-    found = []
-    while thing:
-        found.append(thing)
-        thing = thing.group
-    return found
-
-
-def place_inside(thing, outer_place):
-    direction = -1 if outer_place.flipped else 1
-    turns_around = isinstance(thing, Group) and thing.flipped
-    return Place(
-        x=outer_place.x + thing.x * outer_place.scale * direction,
-        y=outer_place.y + thing.y * outer_place.scale,
-        scale=outer_place.scale * thing.scale,
-        flipped=outer_place.flipped != turns_around,
-    )

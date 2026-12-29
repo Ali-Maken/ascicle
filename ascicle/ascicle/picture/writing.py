@@ -1,6 +1,7 @@
 from ascicle.picture.colours import find_colours
 from ascicle.picture.point import Point, fill_cell
 from ascicle.things.mistakes import check_letter_width, check_sprite
+from ascicle.things.sprite import split_into_rows
 
 
 def draw_text(text, place, view):
@@ -42,12 +43,6 @@ def draw_sprite(sprite, place, view):
 def find_best_version(versions, height):
     drawings = [split_into_rows(version) for version in versions]
     return min(drawings, key=lambda rows: abs(len(rows) - height))
-
-
-def split_into_rows(drawing):
-    rows = drawing.removeprefix("\n").removesuffix("\n").split("\n")
-    longest_row = max(len(row) for row in rows)
-    return [row.ljust(longest_row) for row in rows]
 
 
 def resize(rows, row_count, letters_across):

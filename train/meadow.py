@@ -1,6 +1,6 @@
 import random
 
-from ascicle import Box, Scene, Sprite, slide
+from ascicle import Box, Scene, Sprite
 
 GRASSES = [(",;,", ".\\|/."), ("\\|/", "\\\\|//"), (",.;:;.,", ".,:;|;:;:,."), (";:;", ",;|;:,")]
 
@@ -12,7 +12,7 @@ def add_meadow(scene, y):
     for _ in range(70):
         distance = random.uniform(2.5, height)
         grass = make_grass(x=random.uniform(-150, 150), y=y + distance, scale=0.8 + distance / 40)
-        slide(grass, speed=-25 - distance)
+        grass.slide(speed=-25 - distance)
         scene.add(grass)
 
 

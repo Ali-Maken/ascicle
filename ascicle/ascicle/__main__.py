@@ -5,12 +5,12 @@ from ascicle.greeting.black_hole import make_black_hole
 from ascicle.greeting.colour_chart import paint, print_colour_chart
 
 FIRST_SCENE = """\
-from ascicle import Ball, Scene, orbit
+from ascicle import Ball, Scene
 
 scene = Scene()
 planet = Ball(y=50, width=40, height=40, colour="orange")
 moon = Ball(width=12, height=12, colour="moonlight")
-orbit(moon, around=planet, width=100, height=30, seconds=6)
+moon.orbit(around=planet, width=100, height=30, seconds=6)
 scene.add(planet, moon)
 scene.play()"""
 
