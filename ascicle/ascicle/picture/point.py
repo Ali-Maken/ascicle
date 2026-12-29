@@ -1,14 +1,14 @@
 from typing import NamedTuple
 
-
 PARTS = "top", "middle", "bottom"
+SMOOTH_LETTERS = ".:-=+*#%@"
 
 
 class Point(NamedTuple):
     light: float
     colours: tuple
     character: str | None = None
-    letters: str = ".:-=+*#%@"
+    letters: str = SMOOTH_LETTERS
 
 
 NOTHING = Point(light=0, colours=None)

@@ -2,7 +2,7 @@ import itertools
 import math
 
 from ascicle.picture.point import NOTHING, PARTS
-from ascicle.things.outline import find_edges
+from ascicle.things.corners import find_edges
 
 
 class View:

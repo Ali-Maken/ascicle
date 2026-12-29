@@ -2,7 +2,6 @@ import math
 import random
 from functools import lru_cache
 
-
 UPPER_LEFT = (-0.4, -0.3)
 FROM_THE_FRONT = (0, 0)
 
