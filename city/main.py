@@ -2,7 +2,7 @@ from ascicle import Scene
 from buildings import add_buildings
 from models.cruiser import make_cruiser
 from models.highway import make_highway
-from moon import make_moon
+from models.moon import make_moon
 from sky import add_night_sky
 from water import add_water
 

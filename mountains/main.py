@@ -5,7 +5,7 @@ from birds import add_birds
 from clouds import add_clouds
 from far_hills import make_far_hills
 from lake import add_lake
-from moon import make_moon
+from models.moon import make_moon
 from rain import add_light_rain
 from shore import add_shore
 from sky import add_dusk
@@ -16,7 +16,7 @@ def main():
     random.seed("mountains")
     scene = Scene()
     add_dusk(scene)
-    scene.add(make_moon(x=-45, y=13))
+    scene.add(make_moon(x=-45, y=13, size=9, glow=40, flat=True))
     add_clouds(scene)
     add_birds(scene)
     add_lake(scene, moon_x=-45)
