@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import fade_towards_edge
-from ascicle.things.mistakes import check_range
+from ascicle.things.mistakes import check_letters, check_range
 from ascicle.things.thing import Thing
 
 
@@ -41,8 +41,11 @@ class Particles(Thing):
         colour="grey",
         pushed_by_mouse=False,
         layer=0,
+        letters=None,
     ):
         check_colour(colour)
+        if letters is not None:
+            check_letters(letters)
         check_range("lifetime", lifetime)
         check_range("speed_x", speed_x)
         check_range("speed_y", speed_y)
@@ -61,6 +64,7 @@ class Particles(Thing):
         self.thickness = thickness
         self.colour = colour
         self.pushed_by_mouse = pushed_by_mouse
+        self.letters = letters
         self.alive = []
         self.births_due = 0
         self.is_flowing = False

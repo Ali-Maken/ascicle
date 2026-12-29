@@ -184,3 +184,33 @@ class PushTest(unittest.TestCase):
         scene.mouse.follow([(0, 60), (0, 50)])
         scene.move(1 / 15)
         self.assertTrue(all(particle.wind_y < 0 for particle in particles.alive))
+
+
+class WayToTest(unittest.TestCase):
+    def make_mouse_at(self, x, y):
+        scene = make_scene()
+        scene.mouse.follow([(x, y)])
+        return scene.mouse
+
+    def test_points_from_the_mouse_to_the_thing_with_length_one(self):
+        away_x, away_y = self.make_mouse_at(10, 20).way_to(Ball(x=40, y=60))
+        self.assertAlmostEqual(away_x, 0.6)
+        self.assertAlmostEqual(away_y, 0.8)
+
+    def test_counts_the_way_the_thing_counts_inside_groups(self):
+        for flipped, expected in ((False, 1), (True, -1)):
+            group = Group(x=30, y=50, scale=2, flipped=flipped)
+            ball = Ball()
+            group.add(ball)
+            with self.subTest(flipped=flipped):
+                self.assertEqual(self.make_mouse_at(0, 50).way_to(ball), (expected, 0))
+
+    def test_a_turned_around_group_still_counts_like_the_scene(self):
+        fish = Group(x=30, y=50, flipped=True)
+        self.assertEqual(self.make_mouse_at(0, 50).way_to(fish), (1, 0))
+
+    def test_gives_no_way_before_the_mouse_moves(self):
+        self.assertEqual(make_scene().mouse.way_to(Ball(x=40)), (0, 0))
+
+    def test_never_freezes_a_thing_right_under_the_mouse(self):
+        self.assertEqual(self.make_mouse_at(40, 50).way_to(Ball(x=40, y=50)), (1, 0))

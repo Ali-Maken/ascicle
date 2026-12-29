@@ -5,13 +5,19 @@ import random
 from ascicle.picture.colours import blend_colours, find_colours, pick_colour
 from ascicle.picture.light import fade_towards_edge, roughness
 from ascicle.picture.outline import draw_outline
-from ascicle.picture.point import Point, fill_cell
+from ascicle.picture.point import SMOOTH_LETTERS, Point, fill_cell
 from ascicle.picture.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
 from ascicle.things.shapes import Backdrop, Box, Shape, StraightShape
 from ascicle.things.sprite import Sprite
 from ascicle.things.stars import Stars
+
+
+def draw_thing(thing, place, view):
+    if isinstance(thing, Particles):
+        return draw_particles(thing, view)
+    return draw_solid_part(thing, place, view), draw_soft_part(thing, place, view)
 
 
 def draw_solid_part(thing, place, view):
@@ -31,8 +37,6 @@ def draw_solid_part(thing, place, view):
 
 
 def draw_soft_part(thing, place, view):
-    if isinstance(thing, Particles):
-        return draw_particles(thing, view)
     is_glowing = isinstance(thing, Shape) and thing.glow > 0
     if is_glowing:
         return draw_glow(thing, place, view)
@@ -78,11 +82,14 @@ def draw_stars(stars, view):
 
 def draw_particles(particles, view):
     colours = find_colours(particles.colour)
-    points = {}
+    letters = particles.letters or SMOOTH_LETTERS
+    solid, soft = {}, {}
     for (row, column), thickness in cloud_thickness(particles, view).items():
         light = 1 - math.exp(-thickness)
-        points |= fill_cell(row, column, Point(round(light, 4), colours))
-    return points
+        hides_what_is_behind = particles.letters and light > 0.3
+        part = solid if hides_what_is_behind else soft
+        part |= fill_cell(row, column, Point(round(light, 4), colours, letters=letters))
+    return solid, soft
 
 
 def cloud_thickness(particles, view):
@@ -105,7 +112,7 @@ def puff_thickness(particle, view):
 
 
 def draw_shape(shape, place, view):
-    own_width, own_height = shape.size()
+    own_width, own_height = shape.find_size()
     width = own_width * place.scale
     height = own_height * place.scale
     is_gone = width <= 0 or height <= 0
@@ -130,7 +137,7 @@ def fill_evenly(shape, place, width, height, view):
 
 
 def shade_every_point(shape, place, width, height, view):
-    own_width, own_height = shape.size()
+    own_width, own_height = shape.find_size()
     colours = find_colours(shape.colour)
     points = {}
     for spot, x, y in view.points_around(place, width, height):
@@ -157,7 +164,7 @@ def finish_light(light, shape, x, y):
 
 
 def draw_glow(shape, place, view):
-    own_width, own_height = shape.size()
+    own_width, own_height = shape.find_size()
     is_gone = own_width <= 0 or own_height <= 0 or place.scale <= 0 or shape.brightness <= 0
     if is_gone:
         return {}

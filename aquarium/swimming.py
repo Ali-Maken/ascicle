@@ -11,8 +11,8 @@ def swim(fish, speed):
 def flee_from_the_mouse(fish, scene):
     is_scared = scene.mouse.is_near(fish, distance=22)
     if is_scared:
-        away = 1 if fish.x > scene.mouse.x else -1
-        fish.speed += 60 * away * scene.seconds
+        away_x, _ = scene.mouse.way_to(fish)
+        fish.speed += 60 * away_x * scene.seconds
         return
 
     calm_speed = fish.calm_speed if fish.speed > 0 else -fish.calm_speed

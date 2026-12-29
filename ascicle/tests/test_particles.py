@@ -134,3 +134,28 @@ class ParticleVisibilityTest(unittest.TestCase):
             scene.move(1 / 15)
             self.assertLessEqual(len(particles.alive), 2)
             self.assertNotEqual(scene.to_text().strip(), "", f"step {step}")
+
+
+class SmokeWithLettersTest(unittest.TestCase):
+    def draw_smoke_before_a_wall(self, **settings):
+        scene = make_scene()
+        scene.add(Box(y=50, width=300, height=100, colour="red", flat=True, letters="W"))
+        scene.add(Particles(y=50, size=40, per_second=30, colour=[231], **settings))
+        for _ in range(5):
+            scene.move(1 / 15)
+        return scene
+
+    def test_thick_smoke_with_letters_hides_what_is_behind_it(self):
+        scene = self.draw_smoke_before_a_wall(letters="oO")
+        self.assertEqual(scene.to_text().split("\n")[12][40], "O")
+        self.assertEqual(scene.to_text().split("\n")[12][2], "W")
+        colour_in_the_middle = read_letter_colours(scene.to_text(coloured=True).split("\n")[12])
+        self.assertIn((1, 1, 1), colour_in_the_middle)
+
+    def test_smoke_without_letters_only_brightens_what_is_behind_it(self):
+        scene = self.draw_smoke_before_a_wall()
+        self.assertEqual(scene.to_text().split("\n")[12][40], "W")
+
+    def test_unusable_letters_are_explained(self):
+        with self.assertRaisesRegex(ValueError, "from dark to bright"):
+            Particles(letters="")

@@ -109,7 +109,7 @@ Letters that work well: rock `;:/x%#`, snow `%8#WM@`, far hills `.,:;/`, snow in
 
 ## Draw with letters
 
-A `Sprite` is bright at the top and darker below, or evenly lit with `flat=True`. When the window has few letters, a large drawing gets squeezed. So you may give a small one too, and the one that fits best is shown:
+A `Sprite` is bright at the top and darker below, or evenly lit with `flat=True`. When the window has few letters, a large drawing gets squeezed. So you may give a small one too, or even three, and the one that fits best is shown:
 
 ```python
 from ascicle import Scene, Sprite
@@ -128,6 +128,7 @@ scene.play()
 ```
 
 - One sprite has one colour. For more, put several in a `Group`, one for each part. Give them the same number of rows and equally long rows, with spaces where the other parts are.
+- A letter is about twice as tall as wide, so 10 rows of 40 letters look twice as wide as tall. Give all versions the same proportions. A drawing of 10 rows with `height=10` fits a window of 100 rows exactly.
 - Start the drawing with `r"""`, so that `\` stays as you typed it.
 - Change the drawing while playing with `bird.versions = [small_wings_down, large_wings_down]`.
 - Heavy letters such as `@ # 8 %` look solid and stay good when they are stretched. Round letters such as `d b Y P ( )` make good edges.
@@ -233,8 +234,11 @@ scene.play()
 | `size`, `growth` | 4, 0 | Starting size, and change per second |
 | `thickness` | 1 | 0.2 is thin like steam, 3 is solid |
 | `pushed_by_mouse` | `False` | `True` lets the mouse blow them around |
+| `letters` | none | Your own letters from dark to bright, such as `letters=".:coeO08"` for smoke |
 
 `(5, 8)` means each particle picks its own value between 5 and 8.
+
+Particles make what is behind them brighter, like steam or snow. With `letters`, a thick cloud hides what is behind it, like the smoke of a train.
 
 ## Mouse
 
@@ -263,6 +267,7 @@ scene.play()
 | `thing.on_click(function)` | Runs `function(thing, scene)` when the thing is clicked. Clicking a part also clicks its group |
 | `scene.mouse.is_over(thing)` | The thing is under the mouse, with nothing in front |
 | `scene.mouse.is_near(thing, distance=20)` | The mouse is within 20 units of its centre |
+| `away_x, away_y = scene.mouse.way_to(thing)` | The way from the mouse to the thing, also inside groups. Add it to `x` and `y` to flee, subtract it to follow |
 | `scene.mouse.x`, `scene.mouse.y` | Where the mouse is. Until it first moves, that is the middle of the screen |
 | `scene.mouse.is_down` | A button is held |
 
@@ -356,9 +361,10 @@ from ascicle import Backdrop, Scene, Text
 def swim_away(fish, scene):
     is_scared = scene.mouse.is_near(fish, distance=20)
     if is_scared:
-        away = 1 if fish.x > scene.mouse.x else -1
-        fish.x += 30 * away * scene.seconds
-        fish.text = "><>" if away == 1 else "<><"
+        away_x, away_y = scene.mouse.way_to(fish)
+        fish.x += 30 * away_x * scene.seconds
+        fish.y += 30 * away_y * scene.seconds
+        fish.text = "><>" if away_x > 0 else "<><"
 
 
 scene = Scene()
@@ -408,7 +414,7 @@ scene.play()
 
 A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/saturn.py` beside this folder.
 
-**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest.
+**Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest. `grain` on a big thing that moves is slow: leave it out there, or let the thing stand still.
 
 ## Go deeper
 

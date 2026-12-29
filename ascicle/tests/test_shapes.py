@@ -233,6 +233,15 @@ class GlowTest(unittest.TestCase):
             self.assertNotEqual(print_things(shape).split("\n")[12][47], " ")
 
 
+class OwnNumbersTest(unittest.TestCase):
+    def test_a_shape_can_carry_its_own_size(self):
+        square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
+        for shape in (Ball(y=50), Box(y=50), Ring(y=50), Polygon(square, y=50)):
+            before = print_things(shape)
+            shape.size = 1.2
+            self.assertEqual(print_things(shape), before)
+
+
 class GrainTest(unittest.TestCase):
     def test_grain_makes_a_flat_wall_uneven(self):
         smooth = print_things(Box(y=50, width=80, height=80)).split("\n")[12][30:50]

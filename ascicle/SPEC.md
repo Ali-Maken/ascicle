@@ -144,6 +144,7 @@ Ease comes first, but nothing is locked away. Like ReportLab's canvas beneath it
 | `thickness` | How solid each particle looks |
 | `colour` | Same as for shapes |
 | `pushed_by_mouse` | Whether the mouse stirs them |
+| `letters` | Its own letters. A thick cloud then hides what is behind it; without them it only makes it brighter |
 
 `lifetime`, `speed_x`, `speed_y` and `size` accept one number, or a range such as `(3, 5)` from which each particle picks its own value.
 
@@ -157,6 +158,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
 - `scene.mouse.x` and `scene.mouse.y` use scene units. `scene.mouse.is_down` says whether a button is held.
 - `scene.mouse.is_over(thing)` and `scene.mouse.is_near(thing, distance)` are false until the mouse first moves.
+- `scene.mouse.way_to(thing)` gives the way from the mouse to the thing as two numbers with length 1, counted as the thing's own `x` and `y`, so it is right inside groups. It is `0, 0` until the mouse first moves.
 
 ### Playing
 

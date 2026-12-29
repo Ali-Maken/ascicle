@@ -3,7 +3,7 @@ from functools import lru_cache
 from typing import NamedTuple
 
 from ascicle.picture.colours import add_light, pick_colour, red_green_blue
-from ascicle.picture.drawing import draw_soft_part, draw_solid_part
+from ascicle.picture.drawing import draw_thing
 from ascicle.picture.point import NOTHING, PARTS, Point
 from ascicle.things.shapes import Shape
 from ascicle.things.thing import Place, find_visible_things
@@ -22,11 +22,8 @@ def draw_changed_things(things, view, old_drawings):
             thing.face_the_light()
         drawing = old_drawings.get((thing, place))
         if has_changed(thing, drawing):
-            drawing = Drawing(
-                settings=vars(thing).copy(),
-                solid=draw_solid_part(thing, place, view),
-                soft=draw_soft_part(thing, place, view),
-            )
+            solid, soft = draw_thing(thing, place, view)
+            drawing = Drawing(vars(thing).copy(), solid, soft)
         drawings[thing, place] = drawing
     return drawings
 

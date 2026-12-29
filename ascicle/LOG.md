@@ -4,7 +4,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- The train and autumn.
+- The final judge, and every success criterion in `SPEC.md`.
 - Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
 
@@ -15,6 +15,16 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Tasks 17 and 18: The train and the autumn day
+
+- Built at the same time by two builders who had read only the guide, both from parts.
+- Found: smoke in front of hills only made the hills brighter, so the train's smoke was 26 balls moved by hand. Improved: `Particles(letters=...)`, where a thick cloud hides what is behind it. The judge let it in, without any extra setting.
+- Found: a thing inside a group could not know which way the mouse is. Improved: `scene.mouse.way_to(thing)`. The judge let it in with changes: length 1, right in turned-around groups, and the only way the guide teaches.
+- Found: `puff.size = 1.2` broke a shape, because shapes used that name inside. Fixed for every shape.
+- Guide: how to size a drawing, three versions of a sprite, and that `grain` is slow on big moving things.
+- Not added: leaves as particles with drawings, a ribbon for paths, a ready-made sway, a horizon for `Backdrop`, an outline on top only. The scenes made these easily with what is there, or only one scene wants them.
+- Ideas: `grain` that moves along without being worked out again, and a way to stand one thing on another.
 
 ## Code quality check
 

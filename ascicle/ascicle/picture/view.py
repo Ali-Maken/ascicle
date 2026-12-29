@@ -72,7 +72,7 @@ class View:
         return spots
 
     def spots_in_polygon(self, polygon, center, width, height):
-        own_width, own_height = polygon.size()
+        own_width, own_height = polygon.find_size()
         spots = []
         for row, part, y in self.lines_between(center.y - height / 2, center.y + height / 2):
             edges = find_edges(tuple(polygon.points), (y - center.y) * own_height / height)

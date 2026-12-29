@@ -67,11 +67,11 @@ Every scene: `main.py` tells the story, every file is under 100 lines, only `asc
   3. Done: `letters` for rough things (16c, step 2)
   4. Done: `Sprite` for drawings made of letters
   5. Done: `outline` for big, flat shapes (16c, step 3)
-  6. Scenes. Done: all five. **Next:** you look at the aquarium and solar system
+  6. Scenes. Done: all seven
   7. Done: parts like Lego. Every part of every scene has its own file and preview, and fits any scene. The cruiser and highway are in `models/`
   8. Guide and log, then the train and autumn
-- [ ] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
-- [ ] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
+- [x] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
+- [x] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
 - [ ] **You look at all four**
 
 ## Phase 5: Final check

@@ -65,14 +65,14 @@ class Shape(Thing):
             return 1
         return light_from(self.light_direction, tilt_x, tilt_y)
 
-    def size(self):
+    def find_size(self):
         return self.width, self.height
 
     def mirrored(self):
         return self
 
     def distance_from(self, x, y):
-        width, height = self.size()
+        width, height = self.find_size()
         beside = max(0, abs(x) - width / 2)
         above_or_below = max(0, abs(y) - height / 2)
         return math.hypot(beside, above_or_below)
@@ -155,7 +155,7 @@ class Polygon(StraightShape):
         super().__init__(**settings)
         self.points = tuple(points)
 
-    def size(self):
+    def find_size(self):
         return find_polygon_size(tuple(self.points))
 
     def mirrored(self):
@@ -166,7 +166,7 @@ class Polygon(StraightShape):
     def light_at(self, x, y):
         if not is_inside(self.points, x, y):
             return 0
-        width, height = self.size()
+        width, height = self.find_size()
         return self.shade(x / width, y / height)
 
 

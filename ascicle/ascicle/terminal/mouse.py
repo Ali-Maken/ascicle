@@ -46,6 +46,21 @@ class Mouse:
         place = find_place(thing)
         return self.has_moved and math.hypot(self.x - place.x, self.y - place.y) <= distance
 
+    def way_to(self, thing):
+        if not self.has_moved:
+            return 0, 0
+
+        place = find_place(thing)
+        right, down = place.x - self.x, place.y - self.y
+        distance = math.hypot(right, down)
+        is_right_under_the_mouse = distance == 0
+        if is_right_under_the_mouse:
+            return 1, 0
+
+        counts_backwards = thing.group and find_place(thing.group).flipped
+        direction = -1 if counts_backwards else 1
+        return direction * right / distance, down / distance
+
 
 def find_unfinished_signal(text):
     ending = re.search(r"\033[^Mm]*$", text)
