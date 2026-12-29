@@ -5,17 +5,21 @@ from planet import make_planet
 from saturn import make_saturn
 from sun import make_sun
 
+CRATERS = ".,:;coO0@"
+CLOUDS = ".-~=szS8@"
+OCEANS = ".-~=wW%#@"
+
 
 def main():
     scene = Scene()
     scene.add(Stars(count=200, layer=-3))
     add_milky_way(scene)
     sun = make_sun(x=0, y=50)
-    mercury = make_planet(size=6, colour="grey", sun=sun)
-    venus = make_planet(size=11, colour="pink", sun=sun)
-    earth = make_planet(size=15, colour=[18, 26, 33, 39, 71, 114, 75], sun=sun)
-    moon = make_planet(size=4, colour="white", sun=sun)
-    mars = make_planet(size=10, colour="red", sun=sun)
+    mercury = make_planet(size=6, colour="grey", sun=sun, letters=CRATERS)
+    venus = make_planet(size=11, colour="pink", sun=sun, letters=CLOUDS)
+    earth = make_planet(size=15, colour=[18, 26, 33, 39, 71, 114, 75], sun=sun, letters=OCEANS)
+    moon = make_planet(size=4, colour="white", sun=sun, letters=CRATERS)
+    mars = make_planet(size=10, colour="red", sun=sun, letters=CRATERS)
     jupiter = make_jupiter(sun)
     saturn = make_saturn(sun)
 

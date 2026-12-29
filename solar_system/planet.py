@@ -2,9 +2,9 @@ from ascicle import Ball, Group, Ring, Scene
 from sun import make_sun
 
 
-def make_planet(size, colour, sun):
+def make_planet(size, colour, sun, letters):
     planet = Group()
-    planet.add(Ball(width=size, height=size, colour=colour, grain=0.5, lit_by=sun))
+    planet.add(Ball(width=size, height=size, colour=colour, grain=0.7, lit_by=sun, letters=letters))
     planet.on_click(send_out_a_ripple)
     return planet
 
@@ -25,7 +25,7 @@ def spread(ripple, scene):
 if __name__ == "__main__":
     scene = Scene()
     sun = make_sun(x=-60, y=20, scale=0.5)
-    planet = make_planet(size=40, colour="red", sun=sun)
+    planet = make_planet(size=40, colour="red", sun=sun, letters=".,:;coO0@")
     planet.y = 50
     scene.add(sun, planet)
     scene.play()

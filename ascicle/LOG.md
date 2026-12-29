@@ -16,6 +16,14 @@ Starts as its own spec, once 2D passes all of these:
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
 
+## Task 16c: The aquarium and solar system in letters
+
+- Big fish: scales, stripes, fins and an eye, as four sprites in two sizes. Plants: leaves on a stem. Sand and nearer hills, the sun and the planets: their own `letters`. Nothing changed place or size.
+- Found: a shape placed on top of a sprite, such as an eye, slips off in small windows. Draw such details in the sprite's own grid.
+- Found: a space in `letters` makes holes. Leaves need to overlap by a row, or their stem breaks in small windows.
+- Found: low power mode makes every scene twice as slow. Measure at full power.
+- No framework change was needed.
+
 ## Parts like Lego: every scene
 
 - Split the mountains, aquarium, solar system and coffee cup: 22 parts, each in its own file with a preview.

@@ -4,7 +4,7 @@ from sun import make_sun
 
 
 def make_saturn(sun):
-    saturn = make_planet(size=17, colour=[94, 136, 179, 222, 229], sun=sun)
+    saturn = make_planet(size=17, colour=[94, 136, 179, 222, 229], sun=sun, letters=".-~=sS8%@")
     add_ring_of_pebbles(saturn, sun)
     return saturn
 

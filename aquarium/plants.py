@@ -1,6 +1,19 @@
 import random
 
-from ascicle import Ball, Group, Scene
+from ascicle import Group, Scene, Sprite
+
+LEAF = [r"""
+\8/
+ 8/
+ 8
+""", r"""
+b.  88  .d
+Y8b.88.d8P
+ 'Y8888P'
+   '88'
+    88
+    88
+"""]
 
 
 def add_plants(scene):
@@ -11,7 +24,7 @@ def add_plants(scene):
 def make_plant(x, y, height, scale=1, layer=0):
     plant = Group(x=x, y=y, scale=scale, layer=layer)
     for leaf_y in range(0, height, 5):
-        leaf = Ball(y=-leaf_y, width=5, height=8, colour="dark green", flat=True, brightness=0.3 + leaf_y / 100)
+        leaf = Sprite(*LEAF, y=-leaf_y, height=6, colour="dark green", flat=True, brightness=0.3 + leaf_y / 100)
         leaf.every_frame(sway)
         plant.add(leaf)
     return plant
