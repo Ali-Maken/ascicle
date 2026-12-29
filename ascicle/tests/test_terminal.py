@@ -1,7 +1,9 @@
+import fcntl
 import os
 import pty
 import select
 import signal
+import struct
 import subprocess
 import sys
 import termios
@@ -22,6 +24,14 @@ from ascicle import Scene
 scene = Scene()
 scene.play()
 print("mouse was right of the middle:", scene.mouse.x > 0)
+"""
+
+SHOW_SIZE_AFTERWARDS = """
+from ascicle import Scene
+
+scene = Scene()
+scene.play()
+print("size:", scene.view.columns, scene.view.rows)
 """
 
 BREAK_WHILE_PLAYING = """
@@ -118,3 +128,23 @@ class TerminalTest(unittest.TestCase):
     def test_mouse_signals_reach_the_scene(self):
         output, _ = play_in_terminal(SHOW_MOUSE_AFTERWARDS, signal.SIGINT, mouse_signals=b"\033[<35;70;5M")
         self.assertIn("mouse was right of the middle: True", output)
+
+    def test_picture_fits_when_the_window_changes_while_playing(self):
+        controller, terminal = pty.openpty()
+        set_window_size(terminal, columns=80, rows=24)
+        environment = {name: value for name, value in os.environ.items() if name not in ("COLUMNS", "LINES")}
+        command = [sys.executable, "-c", SHOW_SIZE_AFTERWARDS]
+        process = subprocess.Popen(command, stdin=terminal, stdout=terminal, stderr=terminal, env=environment)
+        read_until_the_scene_opens(controller)
+        set_window_size(terminal, columns=120, rows=40)
+        read_for(controller, seconds=0.5)
+        process.send_signal(signal.SIGINT)
+        output = read_for(controller, seconds=0.5)
+        process.wait(timeout=10)
+        os.close(controller)
+        os.close(terminal)
+        self.assertIn("size: 120 40", output)
+
+
+def set_window_size(terminal, columns, rows):
+    fcntl.ioctl(terminal, termios.TIOCSWINSZ, struct.pack("HHHH", rows, columns, 0, 0))

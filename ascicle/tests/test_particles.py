@@ -1,7 +1,7 @@
 import unittest
 
 from ascicle import Backdrop, Box, Group, Particles
-from tests.helpers import is_reddish, make_scene, read_colours_behind, read_letter_colours
+from tests.helpers import is_reddish, make_scene, read_letter_colours
 
 
 def flow(particles, frames=1):
@@ -82,8 +82,8 @@ class DrawingTest(unittest.TestCase):
         scene.move(1 / 15)
         middle_before = text_before.split("\n")[12]
         middle_after = scene.to_text(coloured=True).split("\n")[12]
-        wall_blue = max(blue for _, _, blue in read_colours_behind(middle_before))
-        blues_after = [blue for _, _, blue in read_colours_behind(middle_after) if blue > 0]
+        wall_blue = max(blue for _, _, blue in read_letter_colours(middle_before))
+        blues_after = [blue for _, _, blue in read_letter_colours(middle_after)]
         self.assertGreaterEqual(min(blues_after), wall_blue)
 
     def test_thick_particles_cover_a_dark_backdrop(self):

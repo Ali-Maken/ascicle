@@ -1,21 +1,17 @@
 import itertools
 import math
 import random
-from typing import NamedTuple
 
 from ascicle.picture.colours import blend_colours, find_colours, pick_colour
+from ascicle.picture.edges import draw_outline
 from ascicle.picture.light import fade_towards_edge, roughness
+from ascicle.picture.point import Point, fill_cell
+from ascicle.picture.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop, Box, Polygon, Shape
+from ascicle.things.shapes import Backdrop, Box, Polygon, Shape, StraightShape
+from ascicle.things.sprite import Sprite
 from ascicle.things.stars import Stars
-
-
-class Point(NamedTuple):
-    light: float
-    colours: tuple
-    character: str | None = None
-    behind: tuple | None = None
 
 
 def draw_solid_part(thing, place, view):
@@ -25,8 +21,12 @@ def draw_solid_part(thing, place, view):
         return draw_stars(thing, view)
     if isinstance(thing, Text):
         return draw_text(thing, place, view)
+    if isinstance(thing, Sprite):
+        return draw_sprite(thing, place, view)
     if isinstance(thing, Shape):
-        return draw_shape(thing, place, view)
+        points = draw_shape(thing, place, view)
+        has_outline = isinstance(thing, StraightShape) and thing.outline
+        return points | draw_outline(thing, points, view) if has_outline else points
     return {}
 
 
@@ -63,10 +63,6 @@ def find_sky_colour(backdrop, way_down):
     return blend_colours(middle, bottom, round(way_down * 2 - 1, 2))
 
 
-def fill_cell(row, column, point):
-    return {(row, column, part): point for part in ("top", "middle", "bottom")}
-
-
 def draw_stars(stars, view):
     colours = find_colours(stars.colour)
     same_every_time = random.Random(2)
@@ -82,17 +78,17 @@ def draw_stars(stars, view):
 
 def draw_particles(particles, view):
     colours = find_colours(particles.colour)
-    cells = {}
-    for cell, thickness in cloud_thickness(particles, view).items():
+    points = {}
+    for (row, column), thickness in cloud_thickness(particles, view).items():
         light = 1 - math.exp(-thickness)
-        cells[cell] = Point(round(light, 4), colours)
-    return cells
+        points |= fill_cell(row, column, Point(round(light, 4), colours))
+    return points
 
 
 def cloud_thickness(particles, view):
     cloud = {}
     for particle in particles.alive:
-        for cell, thickness in puff_thickness(particle, view).items():
+        for cell, thickness in puff_thickness(particle, view):
             cloud[cell] = cloud.get(cell, 0) + thickness * particles.thickness
     return cloud
 
@@ -100,35 +96,12 @@ def cloud_thickness(particles, view):
 def puff_thickness(particle, view):
     is_gone = particle.size <= 0
     if is_gone:
-        return {}
+        return
 
     radius = max(particle.size / 2, view.smallest_size)
     strength = 1 - particle.age / particle.lifetime
-    puff = {}
     for cell, x, y in view.cells_around(particle, radius * 2, radius * 2):
-        puff[cell] = strength * fade_towards_edge(math.hypot(x, y) / radius)
-    return puff
-
-
-def draw_text(text, place, view):
-    lines = text.text.split("\n")
-    longest_line = max(len(line) for line in lines)
-    first_row = view.row_of(place.y) - (len(lines) - 1) // 2
-    first_column = view.column_of(place.x) - longest_line // 2
-    colours = find_colours(text.colour)
-    points = {}
-    for row, line in enumerate(lines, start=first_row):
-        points |= draw_line(line, row, first_column, colours)
-    return points
-
-
-def draw_line(line, row, first_column, colours):
-    points = {}
-    for column, character in enumerate(line, start=first_column):
-        is_visible = character != " "
-        if is_visible:
-            points |= fill_cell(row, column, Point(1, colours, character))
-    return points
+        yield cell, strength * fade_towards_edge(math.hypot(x, y) / radius)
 
 
 def draw_shape(shape, place, view):
@@ -144,7 +117,7 @@ def draw_shape(shape, place, view):
     shape = shape.mirrored() if place.flipped else shape
     colours = find_colours(shape.colour)
     is_evenly_lit = shape.flat and not shape.grain
-    even_point = Point(round(finish_light(1, shape, 0, 0), 4), colours)
+    even_point = shade_point(1, shape, 0, 0, colours)
     if is_evenly_lit and isinstance(shape, Box):
         return dict.fromkeys(view.spots_in_box(place, visible_width, visible_height), even_point)
     if is_evenly_lit and isinstance(shape, Polygon):
@@ -155,9 +128,16 @@ def draw_shape(shape, place, view):
         own_x = x * own_width / visible_width
         own_y = y * own_height / visible_height
         light = shape.light_at(own_x, own_y)
-        if light > 0:
-            points[spot] = Point(round(finish_light(light, shape, own_x, own_y), 4), colours)
+        is_dark = light <= 0
+        if is_dark:
+            continue
+        is_even = is_evenly_lit and light == 1
+        points[spot] = even_point if is_even else shade_point(light, shape, own_x, own_y, colours)
     return points
+
+
+def shade_point(light, shape, x, y, colours):
+    return Point(round(finish_light(light, shape, x, y), 4), colours, letters=shape.letters)
 
 
 def finish_light(light, shape, x, y):
@@ -178,10 +158,10 @@ def draw_glow(shape, place, view):
     width = (own_width + 2 * shape.glow) * place.scale
     height = (own_height + 2 * shape.glow) * place.scale
     colours = find_colours(shape.colour)
-    cells = {}
-    for cell, x, y in view.cells_around(place, width, height):
+    points = {}
+    for (row, column), x, y in view.cells_around(place, width, height):
         distance = shape.distance_from(x / place.scale, y / place.scale) / shape.glow
         nearness = 1 - distance
         if nearness > 0:
-            cells[cell] = Point(round(0.6 * shape.brightness * nearness**2, 4), colours)
-    return cells
+            points |= fill_cell(row, column, Point(round(0.6 * shape.brightness * nearness**2, 4), colours))
+    return points

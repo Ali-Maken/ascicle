@@ -12,12 +12,6 @@ def find_colours(colour):
 STRENGTHS = 0, 0.37, 0.53, 0.69, 0.84, 1
 
 
-def pick_by_light(dark_to_bright, light):
-    position = int(light * len(dark_to_bright))
-    last_position = len(dark_to_bright) - 1
-    return dark_to_bright[min(position, last_position)]
-
-
 @lru_cache(maxsize=10_000)
 def pick_colour(dark_to_bright, light):
     position = min(1, max(0, light)) * (len(dark_to_bright) - 1)

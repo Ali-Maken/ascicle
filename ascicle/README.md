@@ -38,7 +38,8 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `Ball`, `Box` | `width`, `height` |
 | `Ring` | `width`, `height`, `thickness` (at least 2 looks best) |
 | `Polygon` | corner points around its own centre: `Polygon([(-20, 10), (0, -15), (20, 10)], y=50)` |
-| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big, and spaces are see-through. Change the words with `sign.text = "CLOSED"`. Text stays readable in a flipped group, so turn a small fish yourself: `fish.text = "<><"` |
+| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big, and spaces are see-through. Change the words with `sign.text = "CLOSED"`. Text stays readable in a flipped group |
+| `Sprite` | a drawing you type: `Sprite("><>", y=50, height=5)`. It keeps its size however small the letters are, and turns around in a flipped group |
 
 `Ball`, `Box`, `Ring`, `Polygon` and `Drawn` share these settings:
 
@@ -51,6 +52,8 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `glow` | How far light spreads around it and onto what is behind, for suns, lamps and headlights. Try 10 to 30 |
 | `grain` | How rough it looks, 0 to 1, for rock, trees and planets |
 | `lit_by` | The thing that lights it: `lit_by=sun`. Otherwise light comes from the upper left |
+| `letters` | Your own letters from dark to bright, for rough things, see below |
+| `outline` | A colour for a line around it: `outline="haze"`. Only for `Box` and `Polygon`, best on big, flat ones |
 
 `Backdrop` also takes `brightness` (0.35 if you leave it out) and `layer`. `Stars` and `Text` also take `colour` and `layer`.
 
@@ -65,11 +68,69 @@ See every colour with `python -m ascicle`:
 - moonlight, for a moon with `glow=40` that shines softly into a dark sky
 - fire and ocean, which change colour from dark to bright
 
-Light decides three things at once: the character, from `.` through `:-=+*#%` to `@`, the shade of its colour, and a darker shade that fills the space behind it. That is why a scene looks like a photo from afar.
+Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and how bright its colour is. Shadows are dark letters. Nothing is painted behind the letters: they make the whole picture, in front of one nearly black night.
 
 A named colour or a list changes smoothly from dark to bright. Your terminal must show millions of colours, as Ghostty, iTerm2, Kitty and VS Code do.
 
-For exact colours, give a list of terminal numbers from dark to bright: `colour=[52, 124, 203]`.
+For exact colours, give a list of terminal numbers from dark to bright: `colour=[52, 124, 203]`. Dim things, with a light under 0.75, are shown a little darker than that. `Text` is always exact.
+
+## Make it look like a picture
+
+The smaller the characters, the more of them fit, and the more a scene looks like a real picture. Your terminal decides their size, not the scene.
+
+1. Start the scene. It fills the window by itself.
+2. In Ghostty and iTerm2, press Cmd and `-` a few times to make the letters smaller. The picture fits itself again each time. Up to 100 rows, every scene stays smooth.
+3. Afterwards, press Cmd and `0` to go back to your normal size.
+
+Everything keeps its size and place: a mountain only gets more detail. The one exception is `Text`, so use `Sprite` or a small `Box` for things such as birds and windows.
+
+Less space between the rows makes it look even more solid. This opens a scene in its own Ghostty window, with small letters and tight rows, and leaves your settings alone:
+
+```
+open -na Ghostty --args --window-save-state=never --maximize=true --font-size=8 --adjust-cell-height=-25% -e "$(which python)" "$PWD/main.py"
+```
+
+Make wide things such as water wider than any window, with `width=300`. A width worked out from `scene.right` stays as it was at the start.
+
+## Letters that look like the material
+
+Every shape uses `.:-=+*#%@`, from dark to bright. That is best for smooth, round things. For rough things, choose your own letters and add `grain`, which mixes them:
+
+```python
+from ascicle import Polygon, Scene
+
+scene = Scene()
+mountain = [(-60, 30), (0, -30), (60, 30)]
+scene.add(Polygon(mountain, y=50, colour="haze", flat=True, brightness=0.6, grain=0.8, letters=";:/x%#", outline="grey"))
+scene.play()
+```
+
+Letters that work well: rock `;:/x%#`, snow `%8#WM@`, far hills `.,:;/`, snow in the shade `=xn%#&`.
+
+## Draw with letters
+
+A `Sprite` is bright at the top and darker below, or evenly lit with `flat=True`. When the window has few letters, a large drawing gets squeezed. So you may give a small one too, and the one that fits best is shown:
+
+```python
+from ascicle import Scene, Sprite
+
+small_fish = "><>"
+large_fish = r"""
+\8b   .d8888b.
+ \88888888888(O)8b
+ /8888888888888P'
+/8P   'Y888P'
+"""
+
+scene = Scene()
+scene.add(Sprite(small_fish, large_fish, y=50, height=14, colour="orange"))
+scene.play()
+```
+
+- One sprite has one colour. For more, put several in a `Group`, one for each part. Give them the same number of rows and equally long rows, with spaces where the other parts are.
+- Start the drawing with `r"""`, so that `\` stays as you typed it.
+- Change the drawing while playing with `bird.versions = [small_wings_down, large_wings_down]`.
+- Heavy letters such as `@ # 8 %` look solid and stay good when they are stretched. Round letters such as `d b Y P ( )` make good edges.
 
 ## Move things
 
@@ -114,6 +175,42 @@ scene.play()
 ```
 
 Inside a group, `x` and `y` count from the group's centre. `flipped=True` turns it to face the other way. `car.remove(part)` takes a part away.
+
+## Build from parts, like Lego
+
+Give each part of a scene its own file, and end it with a small preview:
+
+```python
+from ascicle import Ball, Box, Group, Scene
+
+
+def make_lamp(x, y, scale=1, layer=0):
+    lamp = Group(x=x, y=y, scale=scale, layer=layer)
+    lamp.add(Box(y=-7, width=1, height=14, colour="grey", flat=True))
+    lamp.add(Ball(y=-15, width=4, height=4, colour="yellow", glow=10))
+    return lamp
+
+
+if __name__ == "__main__":
+    scene = Scene()
+    scene.add(make_lamp(x=0, y=80, scale=3))
+    scene.play()
+```
+
+Save it as `lamp.py`. `python lamp.py` shows only the lamp, on an empty screen. In your scene, write `from lamp import make_lamp`: Python then skips everything under the `if` line.
+
+- A part is anything you want to look at, change or use again on its own: one tower, a moon, a road.
+- `make_...` builds one thing and gives it back, so you choose where it goes. `add_...` puts things straight into the scene, such as a whole row of towers.
+- Let a part take `x`, `y`, `scale` and `layer`, as far as they make sense. Then it fits into any scene.
+- If a part needs a partner, add one to its preview: a planet needs a sun to light it.
+
+Does a second scene want the part? Move its file to the `models` folder beside this guide. Every scene can use what is in there:
+
+```
+from models.cruiser import make_cruiser
+```
+
+Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no preview.
 
 ## Particles
 
@@ -275,6 +372,25 @@ scene.play()
 
 See the `aquarium` folder for a whole school, and `mountains` for a lake that ripples.
 
+**A mountain and its reflection**
+
+```python
+from ascicle import Backdrop, Box, Polygon, Scene
+
+peak = [(-60, 0), (-25, -25), (0, -50), (30, -20), (70, 0)]
+upside_down = [(x, -y * 0.6) for x, y in peak]
+
+scene = Scene()
+scene.add(Backdrop(top="midnight blue", bottom="haze", brightness=0.6))
+scene.add(Box(y=82, width=300, height=36, colour="dark teal", flat=True, brightness=0.4))
+scene.add(Polygon(peak, y=64, colour="white", flat=True, brightness=0.7))
+scene.add(Polygon(upside_down, y=64, colour="white", flat=True, brightness=0.4))
+scene.add(Box(y=64, width=300, height=3, colour="black"))
+scene.play()
+```
+
+The dark line at the shore is what makes the lower half look like water. See `mountains/clouds.py` for clouds: a few overlapping flat balls, drawn twice, with the darker ones a little lower.
+
 **A planet lit by its sun**
 
 ```python
@@ -290,7 +406,7 @@ scene.add(Stars(), sun, earth, moon)
 scene.play()
 ```
 
-A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/planets.py` beside this folder.
+A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/saturn.py` beside this folder.
 
 **Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest.
 

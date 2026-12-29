@@ -1,30 +1,40 @@
 import itertools
 import math
 
+from ascicle.picture.point import NOTHING, PARTS
 from ascicle.things.outline import find_edges
 
 
 class View:
-    def __init__(self, columns, rows):
+    def __init__(self, columns, rows, letter_shape=2):
         self.columns = columns
         self.rows = rows
-        self.rows_per_unit = min(rows, columns / 2) / 100
+        self.letter_shape = letter_shape
+        self.rows_per_unit = min(rows, columns / letter_shape) / 100
         self.smallest_size = 0.75 / self.rows_per_unit
+        self.empty_picture = dict.fromkeys(itertools.product(range(rows), range(columns), PARTS), NOTHING)
 
     def x_of(self, column):
-        return (column + 0.5 - self.columns / 2) / self.rows_per_unit / 2
+        return (column + 0.5 - self.columns / 2) / self.rows_per_unit / self.letter_shape
 
     def y_of(self, row):
         return (row + 0.5 - self.rows / 2) / self.rows_per_unit + 50
 
     def column_of(self, x):
-        return math.floor(self.columns / 2 + x * self.rows_per_unit * 2)
+        return math.floor(self.columns / 2 + x * self.rows_per_unit * self.letter_shape)
 
     def row_of(self, y):
         return math.floor(self.rows / 2 + (y - 50) * self.rows_per_unit)
 
+    def has_cell(self, row, column):
+        return 0 <= row < self.rows and 0 <= column < self.columns
+
     def columns_between(self, left, right):
         return range(max(0, self.column_of(left) - 1), min(self.columns, self.column_of(right) + 2))
+
+    def columns_around(self, center, width):
+        columns = self.columns_between(center.x - width / 2, center.x + width / 2)
+        return [(column, self.x_of(column) - center.x) for column in columns]
 
     def columns_inside(self, left, right):
         return [column for column in self.columns_between(left, right) if left <= self.x_of(column) <= right]
@@ -33,17 +43,18 @@ class View:
         return range(max(0, self.row_of(top) - 1), min(self.rows, self.row_of(bottom) + 2))
 
     def cells_around(self, center, width, height):
-        columns = self.columns_between(center.x - width / 2, center.x + width / 2)
+        columns = self.columns_around(center, width)
         for row in self.rows_between(center.y - height / 2, center.y + height / 2):
             y = self.y_of(row) - center.y
-            for column in columns:
-                yield (row, column), self.x_of(column) - center.x, y
+            for column, x in columns:
+                yield (row, column), x, y
 
     def points_around(self, center, width, height):
-        columns = self.columns_between(center.x - width / 2, center.x + width / 2)
-        for row, part, y in self.lines_between(center.y - height / 2, center.y + height / 2):
-            for column in columns:
-                yield (row, column, part), self.x_of(column) - center.x, y - center.y
+        columns = self.columns_around(center, width)
+        for row, part, line_y in self.lines_between(center.y - height / 2, center.y + height / 2):
+            y = line_y - center.y
+            for column, x in columns:
+                yield (row, column, part), x, y
 
     def lines_between(self, top, bottom):
         parts = [("top", -0.33), ("middle", 0), ("bottom", 0.33)]

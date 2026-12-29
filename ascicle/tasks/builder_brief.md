@@ -17,8 +17,8 @@ Do not read or change the framework's source. If the guide leaves you stuck, fin
 - Tiny things (a small fish, a bird, a window) read best as `Text`. Big things read best as shapes.
 
 ## Rules
-- Files in the folder you are given: `main.py` tells the story; add other files, named after what they hold, only if that makes it easier to read. Every file short and easy to read, under 100 lines. Never cram code to save lines: one idea per line, lines under 120 characters.
-- Only `ascicle` and the standard library. No terminal codes, no comments, no numbers that need explaining.
+- Files in the folder you are given: `main.py` tells the story. Every part has its own file with a preview, as in the guide under "Build from parts". Every file short and easy to read, under 100 lines. Never cram code to save lines: one idea per line, lines under 120 characters.
+- Only `ascicle`, `models` and the standard library. No terminal codes, no comments, no numbers that need explaining.
 - Reacts to the mouse. At least 80% of the screen filled. Under 67 ms per frame at 156x43 (the Mac is in low power mode, so this is the slow case).
 - Must look good at 156x43 (the user's window, judge this first), and also at 100x30 and 200x60.
 

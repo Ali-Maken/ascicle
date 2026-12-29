@@ -1,27 +1,34 @@
-from ascicle import Backdrop, Ball, Box, Particles, Scene, Stars
+from ascicle import Scene
 from buildings import add_buildings
-from highway import add_bike, add_highway
+from models.cruiser import make_cruiser
+from models.highway import make_highway
+from moon import make_moon
+from sky import add_night_sky
+from water import add_water
 
 
 def main():
     scene = Scene()
     add_night_sky(scene)
+    scene.add(make_moon(x=48, y=17))
     add_buildings(scene)
-    add_water(scene)
-    add_highway(scene)
+    add_water(scene, moon_x=48)
+    scene.add(make_highway(y=94, layer=4))
     add_bike(scene)
     scene.play()
 
 
-def add_night_sky(scene):
-    moon = Ball(x=48, y=17, width=14, height=14, colour="moonlight", glow=36)
-    scene.add(Backdrop(top="midnight blue", bottom="midnight purple", brightness=0.4), Stars(count=90), moon)
+def add_bike(scene):
+    bike = make_cruiser(x=-42, y=89.3, scale=0.8, layer=5)
+    bike.every_frame(speed_up_while_the_mouse_is_held)
+    scene.add(bike)
 
 
-def add_water(scene):
-    water = Box(y=84, width=400, height=40, colour="midnight blue", flat=True, brightness=0.4)
-    moonlight = Particles(x=48, y=76, width=12, height=16, per_second=30, size=1.5, thickness=0.5, colour="moonlight", layer=2)
-    scene.add(water, moonlight)
+def speed_up_while_the_mouse_is_held(bike, scene):
+    if scene.mouse.is_down:
+        scene.pace = min(3, scene.pace + 2 * scene.seconds)
+    else:
+        scene.pace = max(1, scene.pace - scene.seconds)
 
 
 main()

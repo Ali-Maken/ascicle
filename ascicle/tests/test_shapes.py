@@ -1,6 +1,6 @@
 import unittest
 
-from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene, Stars
+from ascicle import Backdrop, Ball, Box, Drawn, Group, Particles, Polygon, Ring, Scene, Stars, Text
 from ascicle.picture.colours import blend_colours
 from tests.helpers import is_reddish, make_scene, print_things, read_colours_behind, read_letter_colours
 
@@ -147,6 +147,13 @@ class ZeroSizeTest(unittest.TestCase):
         self.assertEqual(len(scene.to_text()), 80)
 
 
+def find_red_of_a_wall(**settings):
+    scene = make_scene()
+    scene.add(Box(y=50, width=300, height=300, colour=[196], flat=True, **settings))
+    text = scene.to_text(coloured=True)
+    return max(read_letter_colours(text))[0]
+
+
 class ColourTest(unittest.TestCase):
     def test_named_colour_is_used(self):
         scene = Scene()
@@ -165,18 +172,19 @@ class ColourTest(unittest.TestCase):
         scene.add(Ball(y=50, width=60, height=60, colour=[17, 45]))
         self.assertGreater(len(set(read_letter_colours(scene.to_text(coloured=True)))), 5)
 
-    def test_colour_also_fills_the_space_behind_the_characters(self):
+    def test_only_letters_have_colour(self):
         scene = make_scene()
-        scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True))
-        self.assertTrue(any(is_reddish(colour) for colour in read_colours_behind(scene.to_text(coloured=True))))
+        scene.add(Backdrop(top="orange", bottom="pink"))
+        scene.add(Ball(y=50, width=40, height=40, colour="red", glow=20))
+        scene.add(Text("OPEN", y=50, colour="yellow"))
+        colours_behind = read_colours_behind(scene.to_text(coloured=True))
+        self.assertEqual(len(colours_behind), 1)
+        self.assertLess(max(colours_behind[0]), 0.05)
 
-    def test_brighter_things_are_brighter_behind_the_characters(self):
-        def find_red_behind(brightness):
-            scene = make_scene()
-            scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True, brightness=brightness))
-            return max(read_colours_behind(scene.to_text(coloured=True)))
-
-        self.assertGreater(find_red_behind(1), find_red_behind(0.5))
+    def test_letters_are_dimmer_on_dimmer_things(self):
+        dim_letter = find_red_of_a_wall(brightness=0.2)
+        bright_letter = find_red_of_a_wall(brightness=0.8)
+        self.assertLess(dim_letter, bright_letter)
 
     def test_plain_text_has_no_colour_codes(self):
         scene = Scene()
@@ -369,3 +377,27 @@ class StarsTest(unittest.TestCase):
         self.assertGreater(len(places_before), 80)
         self.assertEqual(places_before, places_after)
         self.assertNotEqual(scene.to_text(coloured=True), colours_before)
+
+
+class LettersTest(unittest.TestCase):
+    def test_a_shape_uses_its_own_letters(self):
+        text = print_things(Ball(y=50, width=80, height=80, letters="abc"))
+        self.assertEqual(set(text), set("abc \n"))
+
+    def test_the_last_letter_is_the_brightest(self):
+        for brightness, letter in [(0.15, "a"), (0.5, "b"), (1, "c")]:
+            with self.subTest(brightness=brightness):
+                text = print_things(Box(y=50, width=80, height=80, flat=True, brightness=brightness, letters="abc"))
+                middle_line = text.split("\n")[12]
+                self.assertEqual(middle_line[40], letter)
+
+    def test_letters_stay_when_light_falls_on_them(self):
+        wall = Box(y=50, width=80, height=80, flat=True, brightness=0.3, letters="ab")
+        lamp = Ball(y=50, width=4, height=4, glow=20, layer=1)
+        steam = Particles(y=50, width=40, height=40, layer=2)
+        self.assertLessEqual({"a", "b"}, set(print_things(lamp, wall, steam)))
+
+    def test_other_shapes_keep_the_usual_letters(self):
+        plain = print_things(Ball(y=50, width=80, height=80))
+        with_usual_letters = print_things(Ball(y=50, width=80, height=80, letters=".:-=+*#%@"))
+        self.assertEqual(plain, with_usual_letters)

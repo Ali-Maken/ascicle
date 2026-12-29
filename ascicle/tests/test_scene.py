@@ -1,6 +1,8 @@
+import os
 import unittest
+from unittest import mock
 
-from ascicle import Backdrop, Ball, Box, Group, Scene, orbit, slide
+from ascicle import Backdrop, Ball, Box, Group, Scene, Stars, orbit, slide
 from tests.helpers import make_scene, print_things, read_letter_colours
 
 RED = [196]
@@ -362,3 +364,16 @@ class RedrawingTest(unittest.TestCase):
                 text_before = self.scene.to_text(coloured=True)
                 setattr(self.ball, setting, value)
                 self.assertNotEqual(self.scene.to_text(coloured=True), text_before)
+
+
+class WindowTest(unittest.TestCase):
+    def test_a_resized_scene_looks_as_if_it_started_at_that_size(self):
+        resized = make_scene(columns=80, rows=24)
+        started_large = make_scene(columns=200, rows=60)
+        for scene in (resized, started_large):
+            scene.add(Backdrop(), Stars(), Ball(x=30, y=50, width=40, height=40, glow=10))
+        resized.to_text()
+        with mock.patch.dict(os.environ, {"COLUMNS": "200", "LINES": "60"}):
+            resized.fit_window()
+        self.assertEqual(resized.to_text(coloured=True), started_large.to_text(coloured=True))
+        self.assertEqual(resized.right, started_large.right)

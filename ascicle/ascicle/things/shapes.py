@@ -3,7 +3,7 @@ import math
 
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, light_from
-from ascicle.things.mistakes import check_polygon
+from ascicle.things.mistakes import check_letters, check_polygon
 from ascicle.things.outline import find_polygon_size, is_inside
 from ascicle.things.thing import Thing, find_place
 
@@ -33,9 +33,11 @@ class Shape(Thing):
         glow=0,
         grain=0,
         lit_by=None,
+        letters=".:-=+*#%@",
         layer=0,
     ):
         check_colour(colour)
+        check_letters(letters)
         super().__init__(x, y, layer, scale)
         self.width = width
         self.height = height
@@ -45,6 +47,7 @@ class Shape(Thing):
         self.glow = glow
         self.grain = grain
         self.lit_by = lit_by
+        self.letters = letters
         self.light_direction = UPPER_LEFT
 
     def face_the_light(self):
@@ -127,7 +130,15 @@ class Ring(RoundShape):
         return outer, inner
 
 
-class Box(Shape):
+class StraightShape(Shape):
+    def __init__(self, *place_and_size, outline=None, **settings):
+        super().__init__(*place_and_size, **settings)
+        if outline:
+            check_colour(outline)
+        self.outline = outline
+
+
+class Box(StraightShape):
     def light_at(self, x, y):
         tilt_x = x / (self.width / 2)
         tilt_y = y / (self.height / 2)
@@ -137,7 +148,7 @@ class Box(Shape):
         return self.shade(tilt_x**5, tilt_y**5)
 
 
-class Polygon(Shape):
+class Polygon(StraightShape):
     def __init__(self, points, **settings):
         check_polygon(points, settings)
         super().__init__(**settings)

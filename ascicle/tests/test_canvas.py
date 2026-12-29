@@ -3,7 +3,6 @@ from dataclasses import replace
 
 from ascicle import Backdrop, Ball, Box, Canvas, Group, Particles, Text
 from tests import helpers
-from tests.helpers import is_reddish, read_colours_behind
 
 
 def make_scene():
@@ -27,14 +26,11 @@ class TextTest(unittest.TestCase):
         self.assertEqual(scene.to_text().split("\n")[12].index("O"), 36)
         self.assertIn("\033[38;5;226mOPEN", scene.to_text(coloured=True))
 
-    def test_letters_keep_the_colour_of_the_wall_behind_them(self):
+    def test_text_stays_exact_in_front_of_a_wall(self):
         scene = make_scene()
-        scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True))
+        scene.add(Box(y=50, width=60, height=60, colour=[196], flat=True, brightness=0.3))
         scene.add(Text("OPEN", y=50, colour=[226]))
-        middle_line = scene.to_text(coloured=True).split("\n")[12]
-        colours_behind = {colour for colour in read_colours_behind(middle_line) if colour != (0, 0, 0)}
-        self.assertEqual(len(colours_behind), 1)
-        self.assertTrue(is_reddish(colours_behind.pop()))
+        self.assertIn("\033[38;5;226mOPEN", scene.to_text(coloured=True))
 
     def test_several_lines_keep_their_shape(self):
         lines = print_things(Text("/\\\n\\/", y=50))

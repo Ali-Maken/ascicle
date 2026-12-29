@@ -16,6 +16,97 @@ Starts as its own spec, once 2D passes all of these:
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
 
+## Parts like Lego: every scene
+
+- Split the mountains, aquarium, solar system and coffee cup: 22 parts, each in its own file with a preview.
+- The mountains, aquarium and coffee cup stayed the same, letter for letter, at three sizes.
+- Found: Saturn's ring was loose in the scene, so it stayed the same size while Saturn came nearer and went away. Now it belongs to Saturn and grows and shrinks with it. Nothing else in the solar system changed.
+- Found: a preview can use another part, such as the real sun beside each planet.
+- No framework change was needed.
+
+## Parts like Lego: the city first
+
+- The user wants to look at each part alone, as with models in Blender, and to use parts in other scenes.
+- Rule: a part has its own file, runs on its own, and can be placed in any scene. No framework change was needed.
+- Tried first: the city's bike and highway in the aquarium. Two things were in the way: scenes could not import from each other, and the highway had a fixed place.
+- Built: `models/` with the cruiser and the highway, `make_highway(y, scale, layer)`, and a preview in every city part. The city's picture stayed the same, letter for letter, at three sizes.
+- `models/` lies beside the framework, not beside the scenes: Python already looks there, so nothing needs installing.
+- The mouse that speeds up the ride stays in the city, because it changes the pace of the whole scene.
+
+## Task 16d: Fewer, bigger towers and a smaller cruiser
+
+- The user found the bike and highway too large and the towers too many. Redrawn: about 7 towers in a row instead of 17, twice as wide. The cruiser and lamps are a fifth smaller, the highway is narrower.
+- Found: making the whole cruiser smaller took one setting, `scale=0.8` on its group. Only the drawing for small windows was typed again.
+- At 100 rows the cruiser now has as many rows as its detailed drawing, so none repeat and it needs no larger drawing. With tight rows a few letters across are skipped.
+
+## Task 16d: The cruiser rides
+
+- Wheels turn, faster while the mouse is held. The silencer puffs every four seconds. The rider breathes by one letter every two seconds, and the frame rocks a little.
+- Found: all of it could be made with `versions`, `wave` and `Particles`. No new tool needed, everything stayed in the scene.
+- Found: a drawing that almost fits got doubled letters, such as `dd@@b`. Improved: within a tenth, it is shown as typed.
+- Found: small boxes can be two letters wide in small windows, so windows melted together. The city uses `Sprite("#")` instead.
+- Limit: one letter is the smallest step. In small windows the rider moves a sixth of the cruiser's height.
+
+## Task 16c to 16e: The city, mountains and aquarium with more letters
+
+- Compared at the same picture size: 43, 72 and 100 rows. Nothing moves or changes size, and 100 rows looks best by far.
+- Found: tighter rows would flatten every ball, as letters were taken to be twice as tall as wide. Improved: the terminal is asked for their real shape. The judge passed it.
+- Found: things made with `Text` shrank with the font. Redrawn: windows, road lines, birds, rain, small fish, eyes and bubbles are now sprites or shapes.
+- Found: a sprite could not flap. Improved: `bird.versions` can change while playing.
+- Measured in a real Ghostty window with tight rows: 14 pictures a second at 112 rows, 13 to 15 at 128 rows, out of 15. The terminal itself needs only 2 ms.
+- Redrawn: the cruiser, with a small version, a clear leg and a headlight on the handlebar.
+- Found: parts of one drawing only line up if every row is equally long, and many editors remove spaces at the end of a line. Not solved yet.
+- Next: a sprite larger than its largest version repeats letters. The cruiser needs a version for 100 rows and more.
+
+## Task 16c to 16e: Letters, outlines, sprites and window size
+
+Each was checked by the judge first. It passed one as written and made three simpler.
+
+- Window size while playing. Found: zooming broke the picture. Improved: it fits itself again, with no setting.
+- `letters`. Found: everything used the same nine letters. Improved: rough things take their own. The judge turned down mixed sets of letters, and it was right: one string with `grain` looks more like rock than our first try.
+- `Sprite`. Found: typed drawings shrank with the font. Improved: they keep their size, may have a small and a large version, are lit from above and turn around.
+- `outline`. Found: big shapes had vague edges. Improved: `Box` and `Polygon` can draw theirs with `/ \ _ |`, in a colour of its own.
+- Found while trying the city: a tower cut off by the window got sloped edges. Fixed, with a test.
+- No scene has changed yet. Trial pictures are in `tasks/drafts`, and the user looks at them first.
+- Next: the city and the mountains with these tools. The cruiser needs a small version for 43 rows.
+
+## Task 16e: Speed with many small letters
+
+- Result at 100 rows: slowest scene 69 → 57 ms, solar system 64 → 46, coffee cup 51 → 38, mountains 48 → 34, city 38 → 31. The limit is 67.
+- Result at 120 rows: solar system 170 → 71 ms.
+- Checked: every letter and colour is the same as before, in five scenes at four sizes.
+- Found: every letter was looked up one by one. Improved: the picture is kept in screen order, so nothing is looked up.
+- Found: at 120 rows the framework forgot results it still needed. Improved: it remembers twice as many, for about 20 MB more memory.
+- Found: both speed tools were too pessimistic, as they cleaned memory more often than real playing does. Improved: they measure what you see, for every scene, at 100 rows.
+- Not measured: how fast the terminal itself draws.
+
+## How changes get in
+
+- Found: the rules said what belongs in the framework, but not who decides or how. Improved: four steps in `SPEC.md`, from the need behind an idea to a fresh judge.
+- First case, few or many letters. Verdict: framework, no setting. The watcher's window decides, as on a web page, and the scene is written once.
+- Found: that promise is broken in three places. Scenes are too slow at 100 rows, typed drawings shrink with the font, and the size is read only at the start. Next: fix them in that order, as in `tasks/todo.md`.
+- Turned down: `letters="rock"`. A named material is a finished result, so it becomes an example in the guide.
+
+## Task 16c: The letters make the picture
+
+- Tried and taken out: brighter colours behind the letters. Scenes looked fuller, but the backgrounds did the work, not the ASCII.
+- Learned from two ASCII games, compared in `tasks/letters_audit.md`. We take only what beats ours.
+- Step 1, light. Found: shadows were thin, bright letters. Improved: they are darker letters.
+- Step 1, light. Found: colour was painted behind every letter. Improved: one nearly black colour behind everything, and about 30 lines less code.
+- Found: glow that never changed was worked out again every frame. Improved: it is remembered.
+- Speed: every scene takes 35 ms or less at font size 9. The solar system took 82 ms before.
+- Next: scenes look emptier until they get letters for rough things and outlines, steps 2 and 3.
+
+## Task 16b: Calmer mountains
+
+- Found: many sky colours hid the mountains, and the lake had no edge. Redrawn: one snowy peak, a dusk sky, a dark shoreline, smooth water.
+- Found: reflections needed no special maths. Improved: the guide shows how to turn an outline upside down.
+- Found: round shading turns black against a dark sky. Improved: the guide says how to build clouds from flat balls.
+- Found: clouds were bars and birds were single letters. Redrawn: puffy clouds, and birds that flap.
+- Added: very light rain with a ripple where each drop lands, and a moon with its light on the water.
+- Found: rain needs to know where each drop lands. `Text` drops and `Ring` ripples were enough, so no new tool.
+- Stayed in the scene: everything. The framework's code did not change.
+
 ## Tasks 15 and 16: Aquarium and mountains
 
 - Missing: a smooth back-and-forth without sine, for swaying plants. Added: `scene.wave()`. It replaces `bob`.

@@ -1,13 +1,12 @@
 import argparse
 import gc
 import math
-import shutil
 import time
 
 from ascicle.picture.picture import draw_changed_things, find_front_thing, picture_to_text, stack_drawings
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
-from ascicle.terminal.screen import check_terminal, full_screen, read_input, show_on_screen
+from ascicle.terminal.screen import check_terminal, full_screen, measure_window, read_input, show_on_screen
 from ascicle.things.mistakes import check_is_inside, check_thing
 from ascicle.things.particles import Particles
 from ascicle.things.thing import Place, Thing, find_visible_things, find_with_groups
@@ -17,18 +16,21 @@ FRAME_TIME = 1 / 15
 
 class Scene:
     def __init__(self):
-        columns, rows = shutil.get_terminal_size()
-        self.view = View(columns, rows)
+        self.fill_window()
+        self.mouse = Mouse()
+        self.things = []
+        self.seconds = 0
+        self.time = 0
+        self.pace = 1
+
+    def fill_window(self):
+        columns, rows, letter_shape = measure_window()
+        self.view = View(columns, rows, letter_shape)
         self.left = self.view.x_of(-0.5)
         self.right = self.view.x_of(columns - 0.5)
         self.top = self.view.y_of(-0.5)
         self.bottom = self.view.y_of(rows - 0.5)
-        self.mouse = Mouse()
-        self.things = []
         self.drawings = {}
-        self.seconds = 0
-        self.time = 0
-        self.pace = 1
 
     def add(self, *things):
         for thing in things:
@@ -73,10 +75,16 @@ class Scene:
         while True:
             seconds = min(time.monotonic() - last_time, 0.1)
             last_time = time.monotonic()
+            self.fit_window()
             self.mouse.read(read_input(), self.view)
             self.move(seconds)
             show_on_screen(self.to_text(coloured=True))
             time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
+
+    def fit_window(self):
+        has_new_size = measure_window() != (self.view.columns, self.view.rows, self.view.letter_shape)
+        if has_new_size:
+            self.fill_window()
 
     def move(self, seconds):
         self.seconds = seconds
@@ -106,7 +114,7 @@ class Scene:
 
     def to_text(self, coloured=False):
         self.drawings = draw_changed_things(self.things, self.view, self.drawings)
-        picture = stack_drawings(self.drawings)
+        picture = stack_drawings(self.drawings, self.view)
         return picture_to_text(picture, self.view, coloured)
 
 

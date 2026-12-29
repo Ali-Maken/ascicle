@@ -28,11 +28,48 @@ Every scene: `main.py` tells the story, every file is under 100 lines, only `asc
 - [x] 14c Movements get their own file, once you approve the before and after
 - [x] 15 Aquarium: fish that swim away from the mouse, plants, bubbles
 - [x] 16 Mountains: layers fading into the distance, clouds, a lake
-- [ ] **Next:** 16b Calmer mountains. You could not see the lake, and the sky's many colours competed with the mountains
+- [x] 16b Calmer mountains. You could not see the lake, and the sky's many colours competed with the mountains
   - Sky: one calm, dark colour that softens towards the horizon, one or two faint clouds, no pink stripes
   - Mountains: the main attraction, with a clear snowy peak and fewer, quieter ranges behind it
   - Lake: a clear shoreline, smooth dark water, a soft simple reflection, no pink specks
-  - Show you the picture before anything else starts
+  - Clouds that look like clouds, birds that flap
+  - Very light rain that ripples the lake, and some moonshine
+- [ ] **Next:** you look at the finished mountains, then say whether the train can start
+- [ ] 16c The letters make the picture (a framework change)
+  - Rule: letters draw everything. Painting behind them is only a rare helper
+  - Facts: `letters_audit.md` compares two ASCII games with ours. We take only what beats ours
+  - [x] Step 1, light: no painted backgrounds, one nearly black colour behind everything, and shadows are darker letters. `glow` needed no haze
+  - [x] Step 2, letters: smooth things keep today's letters. A new setting is for rough things only: your own letters from dark to bright, such as `letters=".:x%#"`
+  - [x] Step 3, outlines: `outline="haze"` draws the edges of big, flat shapes with `/ \ ( ) _`. Off unless you ask, because it spoils small and round things
+  - [ ] Step 4, scenes: mountains first, then you look. After that the city, aquarium and solar system, one at a time. Quiet, sparse surroundings around a dense subject
+  - [ ] Step 5, guide and log: explain letters, outlines and small font sizes. Remove what 16c said about backgrounds
+  - Stays the same: how scenes are written, `Text`, `Canvas`, and the coffee cup, which must still match the original letter for letter
+  - Each step: a test that fails first, all tests, pictures of all five scenes, and under 67 ms at 240x66
+  - Risk: finding edges looks at every neighbour, which costs time. Measured in step 3 before going on
+- [x] 16d The detailed cruiser in the city: 38 letters by 11 rows, only ASCII, as in `drafts/cruiser.txt`. The user chose it
+  - Fix the headlight that floats ahead, and the leg that gets lost in the engine. Check it while riding
+- [ ] 16e Many small letters, up to 100 rows
+  - Measured before the speed work, slowest scene: 43 rows 15 ms, 66 rows 32 ms, 86 rows 56 ms, 100 rows 78 ms, 120 rows 224 ms. The limit is 67 ms
+  - Fixed: at 120 rows the solar system jumped, because what the framework remembers no longer fit
+  - Not measured: how fast the terminal itself draws 230 to 290 KB per frame
+  - Verdict: aim for 86 to 100 rows (font 7 or 6). Above that, letters are too small to read and it stops looking like ASCII
+  - Also: `Text` shrinks with the font, so birds and fish nearly vanish, and big plain areas stay plain. More rows need more drawing
+- **Verdicts**, from "How a change gets in" in `SPEC.md`, all passed by the judge. Build order: font size while playing, `letters`, `Sprite`, `outline`
+  - Speed up to 100 rows: framework, no setting. Built
+  - Drawings made of letters that keep their size: framework, as `Sprite(small, large, height=11, colour="red")`. The framework picks the version that fits best and always fills the height. Bright above and dark below, unless `flat=True`. A flipped group mirrors it. Parts with their own colours are several sprites in a `Group`
+  - `letters`: framework, but only one plain string from dark to bright. `grain` mixes them. If it does not look like rock, think again. No `letters="rock"`: a named material is a finished result. Rock, snow and grass go in the guide as examples
+  - `outline="haze"`: framework, a colour instead of `True`, only on `Box` and `Polygon`. Look first whether `letters` already makes edges clear enough
+  - Changing the font size while a scene plays: framework, no setting
+  - The cruiser itself: scene
+- **Order**
+  1. Done: speed. Every scene takes 57 ms or less at 100 rows (363x100). The user still tries it in their own terminal (16e)
+  2. Done: changing the font size while a scene plays
+  3. Done: `letters` for rough things (16c, step 2)
+  4. Done: `Sprite` for drawings made of letters
+  5. Done: `outline` for big, flat shapes (16c, step 3)
+  6. Scenes. Done: the city, mountains, and the small things in the aquarium. **Next:** letters and outlines for the rest of the aquarium and the solar system
+  7. Done: parts like Lego. Every part of every scene has its own file and preview, and fits any scene. The cruiser and highway are in `models/`
+  8. Guide and log, then the train and autumn
 - [ ] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
 - [ ] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
 - [ ] **You look at all four**

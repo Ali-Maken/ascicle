@@ -68,6 +68,11 @@ scene.play()
         self.assertIn("speed", result.stderr)
         self.assertNotIn("\033[?1049h", result.stdout)
 
+    def test_unusable_letters_are_explained(self):
+        for letters in ("", [".", "#"]):
+            with self.subTest(letters=letters), self.assertRaisesRegex(ValueError, "from dark to bright"):
+                Ball(letters=letters)
+
     def test_playing_without_a_terminal_is_explained(self):
         code = "from ascicle import Scene; Scene().play()"
         result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, stdin=subprocess.DEVNULL)

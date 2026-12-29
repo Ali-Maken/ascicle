@@ -1,6 +1,5 @@
 import argparse
 import html
-import os
 import re
 import runpy
 import subprocess
@@ -11,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from ascicle import Scene
+from ascicle.scene import clean_memory_rarely
 from tests.helpers import read_colour
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -18,11 +18,12 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 def main():
     wishes = read_wishes()
-    os.environ["COLUMNS"], os.environ["LINES"] = str(wishes.columns), str(wishes.rows)
     sys.argv = [wishes.scene]
     sys.path.insert(0, str(Path(wishes.scene).resolve().parent))
-    with mock.patch.object(Scene, "play", lambda scene: photograph(scene, wishes)):
-        runpy.run_path(wishes.scene)
+    letter_shape = wishes.letter_height / wishes.letter_width
+    window = mock.patch("ascicle.scene.measure_window", return_value=(wishes.columns, wishes.rows, letter_shape))
+    with window, mock.patch.object(Scene, "play", lambda scene: photograph(scene, wishes)):
+        runpy.run_path(wishes.scene, run_name="__main__")
 
 
 def read_wishes():
@@ -32,11 +33,14 @@ def read_wishes():
     parser.add_argument("--columns", type=int, default=156)
     parser.add_argument("--rows", type=int, default=43)
     parser.add_argument("--frames", type=int, default=30)
+    parser.add_argument("--letter-width", type=float, default=7.62)
+    parser.add_argument("--letter-height", type=float, default=16.5)
     parser.add_argument("--mouse", type=float, nargs=2, metavar=("X", "Y"))
     return parser.parse_args()
 
 
 def photograph(scene, wishes):
+    clean_memory_rarely()
     start = time.perf_counter()
     for frame in range(wishes.frames):
         is_time_for_the_mouse = wishes.mouse and frame == wishes.frames // 2
@@ -50,20 +54,22 @@ def photograph(scene, wishes):
 
 
 def save_picture(text, wishes):
-    size = f"--window-size={int(wishes.columns * 7.62)},{int(wishes.rows * 16.5)}"
+    size = f"--window-size={int(wishes.columns * wishes.letter_width)},{int(wishes.rows * wishes.letter_height)}"
     with tempfile.TemporaryDirectory() as folder:
         page = Path(folder) / "scene.html"
-        page.write_text(make_page(text))
+        page.write_text(make_page(text, wishes))
         picture = f"--screenshot={Path(wishes.picture).resolve()}"
-        options = ["--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={folder}/chrome"]
+        options = ["--headless", "--disable-gpu", "--force-device-scale-factor=2", "--hide-scrollbars", f"--user-data-dir={folder}/chrome"]
         subprocess.run([CHROME, *options, size, picture, page.as_uri()], capture_output=True, check=True)
 
 
-def make_page(text):
-    style = """
-        body { margin: 0; background: #16181b }
-        div { display: flex; height: 16.5px; white-space: pre; font: 500 12.65px/16.5px "JetBrains Mono", Menlo }
-        b { height: 16.5px; font-weight: 500 }
+def make_page(text, wishes):
+    height = wishes.letter_height
+    font_size = wishes.letter_width * 1.66
+    style = f"""
+        body {{ margin: 0; background: #16181b }}
+        div {{ display: flex; height: {height}px; white-space: pre; font: 500 {font_size}px/{height}px "JetBrains Mono", Menlo }}
+        b {{ height: {height}px; font-weight: 500 }}
     """
     lines = []
     letter_colour = colour_behind = "black"

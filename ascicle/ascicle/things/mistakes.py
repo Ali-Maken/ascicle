@@ -31,6 +31,18 @@ def check_range(name, value):
         raise ValueError(f"{name}={value} is backwards. Write the smaller number first: {value[::-1]}.")
 
 
+def check_letters(letters):
+    is_usable = isinstance(letters, str) and letters
+    if not is_usable:
+        raise ValueError(f'letters needs text from dark to bright, such as letters=".:x%#", not {letters!r}.')
+
+
+def check_sprite(versions):
+    has_letters = versions and all(version.strip() for version in versions)
+    if not has_letters:
+        raise ValueError('A Sprite needs a drawing made of letters, such as Sprite("><>", height=5).')
+
+
 def check_polygon(points, settings):
     if len(points) < 3:
         raise ValueError(f"A Polygon needs at least 3 points, not {len(points)}.")

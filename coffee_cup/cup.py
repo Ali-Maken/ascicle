@@ -1,6 +1,6 @@
 import math
 
-from ascicle import Drawn, Group, Ring, light_from_upper_left
+from ascicle import Drawn, Group, Ring, Scene, light_from_upper_left
 
 
 def make_cup():
@@ -47,3 +47,9 @@ def coffee_light(x, y):
     if is_outside:
         return 0
     return 0.2
+
+
+if __name__ == "__main__":
+    scene = Scene()
+    scene.add(make_cup())
+    scene.play()

@@ -1,10 +1,38 @@
+import fcntl
 import os
 import select
+import shutil
 import signal
+import struct
 import sys
 import termios
 import tty
 from contextlib import contextmanager
+
+
+def measure_window():
+    columns, rows = shutil.get_terminal_size()
+    return columns, rows, find_letter_shape(columns, rows)
+
+
+def find_letter_shape(columns, rows):
+    usual_shape = 2
+    real_rows, real_columns, pixels_across, pixels_down = read_window()
+    is_measured = (real_columns, real_rows) == (columns, rows) and pixels_across > 0
+    if not is_measured:
+        return usual_shape
+
+    shape = (pixels_down / rows) / (pixels_across / columns)
+    is_believable = 1 <= shape <= 3
+    return round(shape, 2) if is_believable else usual_shape
+
+
+def read_window():
+    try:
+        answer = fcntl.ioctl(sys.__stdout__, termios.TIOCGWINSZ, bytes(8))
+    except (OSError, ValueError, TypeError):
+        return 0, 0, 0, 0
+    return struct.unpack("HHHH", answer)
 
 
 def check_terminal():

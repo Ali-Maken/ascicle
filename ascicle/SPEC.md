@@ -83,6 +83,16 @@ main()
 - Shapes keep their proportions at any terminal size: a ball is always round.
 - A thing inside a group is placed relative to that group.
 
+### Few or many letters
+
+The person watching chooses how many letters fit, with their window and font size. The scene never does.
+
+- A scene is written once, in scene units, and shows the same picture at any size. More letters add detail, never more space from top to bottom.
+- There is no setting for rows, columns or quality. When the window or font size changes while a scene plays, the picture fits itself again.
+- From 80x24 up to 100 rows, every scene stays recognisable and under 67 ms per frame. Beyond that it still works, but may be less smooth.
+- The framework asks the terminal how tall and wide a letter really is, so a ball stays round with any font or line spacing. If the terminal does not say, a letter counts as twice as tall as wide.
+- `Text` is for words and is always one character per letter. A drawing made of letters has a size in scene units, like any shape.
+
 ### Shapes
 
 | Shape | Good for |
@@ -93,7 +103,8 @@ main()
 | `Ring` | Orbits, handles, planet rings |
 | `Polygon` | Mountains, roofs, fish, trees |
 | `Stars` | Night skies |
-| `Text` | Signs, labels, small ASCII drawings |
+| `Text` | Signs and labels |
+| `Sprite` | Drawings made of letters: cruisers, fish, birds |
 | `Drawn` | Anything else: the user gives a function that returns the light at a point |
 
 Every shape and group has `x`, `y`, `layer` and `scale`. Groups also have `flipped` to face the other way. Shapes also have:
@@ -104,6 +115,8 @@ Every shape and group has `x`, `y`, `layer` and `scale`. Groups also have `flipp
 - `lit_by`: the thing that lights it. Otherwise light comes from the upper left.
 - `glow`: how far light spreads around the shape, for suns, lamps and headlights.
 - `grain`: how rough the surface looks, for rock, concrete and planets.
+- `letters`: the letters it is made of, from dark to bright, for rough things.
+- `outline`: the colour of a line around it, only for `Box` and `Polygon`.
 
 Edges are smoothed.
 
@@ -157,7 +170,7 @@ A wrong value stops the scene before the screen opens, with one plain sentence. 
 ## Tech Stack
 
 - Python 3.14, already set in `mise.toml`.
-- Standard library only. The coffee scene takes about 10 ms per frame at 200x60 today, out of the 67 ms available at 15 frames per second.
+- Standard library only. Every scene has 67 ms per frame, at 15 frames per second.
 - macOS and Linux terminals that show millions of colours, such as Ghostty, iTerm2, Kitty and VS Code.
 
 ## Commands
@@ -168,6 +181,7 @@ Run from this folder:
 Install once:       python -m pip install -e .
 Play a scene:       python ../city/main.py
 Print one frame:    python ../city/main.py --frame 30
+Play one part:      python models/cruiser.py
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
 Take a picture:     mise exec -- python -m tests.take_picture ../city/main.py city.png
@@ -181,13 +195,20 @@ ascicle/            The framework
   things/           What you add: shapes, groups, particles, text, canvas
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
+models/             Parts that any scene can use, such as a cruiser. Not part of the framework
 tests/              One file per area, the speed measurement and the picture tool
 tasks/              Plan, task list and the scene builders' instructions
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 ```
 
-Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`. Every scene starts from its `main.py`, which tells the story. Parts move into their own files, such as `city/buildings.py`, only when that makes the scene easier to read.
+Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
+
+- **A part has its own file**, such as `city/moon.py`.
+- **It runs on its own.** The file ends with a small preview on an empty screen.
+- **It can be placed in any scene.** `make_...` builds one thing and returns it, and the scene decides where it goes. `add_...` puts things straight into a scene.
+
+A part starts in its scene's folder. It moves to `models/` when a second scene wants it. The framework never uses `models/`.
 
 Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 
@@ -201,7 +222,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 
 Ascicle stays general however many scenes are made with it.
 
-1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder.
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
 
@@ -209,12 +230,26 @@ For example, fish that flee and birds that scatter both need to know which way i
 
 `LOG.md` says what was missing and which tool was added.
 
+### How a change gets in
+
+Every new idea, improvement or fix takes the same four steps.
+
+1. **Find the need behind it.** Take the scene out of the sentence. "A fish that jumps in a curve" becomes "a thing that moves along a path".
+2. **Look at what we have.** If today's tools do it easily, show how in the guide and stop. If it is not the framework's job, or no very different scene would need it, it stays in the scene.
+3. **Shape the smallest general tool.** See how other frameworks solve it. The framework does by itself whatever it can, and the author sets only what just they can know. A fix repairs the cause for every scene, not the one where it showed.
+4. **The judge decides.** Is it general? Is it easy for a beginner? Does it avoid clutter? One "no" sends it back to step 3, or out.
+
+**The judge** is a fresh agent that did not propose the idea. It gets only this spec, the guide and the idea. A fix that adds no name or setting and changes no picture skips the judge, but needs a test.
+
+`LOG.md` records the verdict and its reason in one line. The user decides how scenes look, and everything under "Ask first" in Boundaries.
+
 ## Testing Strategy
 
 Tests use `unittest`, which comes with Python.
 
 - **Calculations**: shading, layers, group positions, particle birth and death, mouse reading.
-- **Whole scenes**: every scene runs with `--frame` at 80x24, 120x40 and 200x60.
+- **Whole scenes**: every scene runs with `--frame` at 80x24, 120x40, 200x60 and 363x100.
+- **Parts**: every file with a preview runs on its own.
 - **Coffee comparison**: the new cup without steam is compared with the original.
 - **By eye**: you watch each scene and try the mouse. Tests cannot judge whether it looks good.
 
@@ -235,10 +270,10 @@ Tests use `unittest`, which comes with Python.
    - **train**: crosses the countryside with trailing smoke; the mouse pushes the smoke.
    - **autumn**: a tree, leaves falling gently in the wind, and a path towards the mountains.
 2. Every new scene improves the framework, and `LOG.md` records what was found and changed. The last scenes should need few or no changes. This shows the framework works for scenes it was not designed around.
-3. Each scene's `main.py` tells its story, and every file is short and easy to read, under 100 lines. A lot of code for something general is a sign that the framework is missing a tool. Scenes use only names imported from `ascicle` and the standard library, and contain no terminal codes.
+3. Each scene's `main.py` tells its story, and every file is short and easy to read, under 100 lines. A lot of code for something general is a sign that the framework is missing a tool. Scenes use only names imported from `ascicle`, `models`, their own folder and the standard library, and contain no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
 5. In every scene except coffee_cup and solar_system, at least 80% of the screen is filled with visible characters.
-6. Every scene averages under 67 ms per frame at 200x60 on this Mac.
+6. Every scene averages under 67 ms per frame at 363x100 on this Mac.
 7. After Ctrl+C, a kill signal or an error in the user's code, the cursor, colours and typing work normally.
 8. Every file in `ascicle/` is under 200 lines.
 9. The framework follows all three rules in "What Belongs in the Framework". The final judge checks each one.
@@ -246,7 +281,6 @@ Tests use `unittest`, which comes with Python.
 ## Out of Scope (Deferred)
 
 - Real 3D and a movable camera: the next big step, with its own spec. `LOG.md` says when it can start.
-- Adapting when the terminal is resized during play: V1 uses the size at the start.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.
 - Turning photos into ASCII: a separate feature.
