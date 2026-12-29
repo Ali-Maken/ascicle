@@ -219,7 +219,7 @@ Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no pr
 
 ## Play it small, between lines of text
 
-`scene.play()` fills the window until you press Ctrl+C. `scene.play_small(...)` plays in a small box where the next line of text would be, stops by itself, and your program carries on:
+`scene.play()` fills the window until you press Ctrl+C. `scene.play_small(...)` plays in a small box where the next line of text would be, and then your program carries on:
 
 ```python
 from ascicle import Ball, Scene, orbit
@@ -231,16 +231,18 @@ orbit(earth, around=sun, width=80, height=20, seconds=3)
 scene.add(sun, earth)
 
 print("Good evening.")
-scene.play_small(columns=38, rows=14, seconds=5, below="Have a nice day.\nSee you tomorrow.")
+scene.play_small(columns=38, rows=14, below="Have a nice day.\nSee you tomorrow.")
 ```
 
 - `columns` is how many letters wide the box is, and `rows` how many lines high. Twice as many columns as rows looks square.
 - `below` is text that shows under the picture from the start. `\n` starts a new line. You may leave it out.
+- The scene plays until you press a key. A faint line at the bottom says so, and disappears when you do.
+- Add `seconds=5` when it should stop by itself, for example in a greeting for every new terminal. A key still stops it sooner.
 - Your program waits until the picture stops. Anything you `print` afterwards comes then.
-- If the window is too low for the picture and the text together, both appear at once and the picture stands still.
+- If the window is too low for the picture and the text together, both appear at once, the picture stands still and nothing waits.
 - Choose one big, simple subject. There are few letters to draw it with.
 - Leave out `Backdrop`, and empty places show your terminal's own colour. A dark terminal looks best.
-- The mouse does nothing here. Ctrl+C skips the animation, not the rest of the program.
+- The mouse does nothing here. What you type while it plays is not lost: it lands in your prompt, or in the next `input()`. Ctrl+C ends only the animation, not the rest of the program.
 - When the output goes to a file, it holds one still picture.
 
 `python -m ascicle` is made this way.

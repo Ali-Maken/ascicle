@@ -21,7 +21,7 @@ def main():
     scene = Scene()
     scene.add(make_atom())
     print()
-    scene.play_small(columns=38, rows=15, seconds=5, below=write_greeting())
+    scene.play_small(columns=38, rows=15, below=write_greeting())
 
 
 def write_greeting():

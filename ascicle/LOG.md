@@ -24,6 +24,8 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - The judge let it in with changes: its own method instead of settings on `play()`, one still picture when there is no terminal, and a kill signal that ends the program.
 - Found by the user: the text came only after the animation, which felt stuck. Added `below`, text that shows under the picture from the start. The judge let it in, with a still picture for low windows.
 - Found by the user: the atom looked hollow. Improved: more and bigger balls in the middle, glowing electrons and a faint electron cloud.
+- Found by the user: no commands could be typed while the atom moved. Improved: any key stops it at once, and the letters land in the prompt. Without `seconds`, a scene now plays until a key is pressed, with a faint line that says so.
+- The judge let it in. Not taken over: dropping Enter or Space when they stop the scene, because a program cannot look at a key without taking it, and the first letter of a command would be lost.
 - The atom lives in the framework as the one exception, by the user's choice. Its tilted paths are its own code, because only the atom needs them.
 - The colours moved to `python -m ascicle colours`. The greeting shows a first scene to copy instead, because naming a command and showing its result says the same thing twice.
 

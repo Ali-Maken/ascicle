@@ -108,16 +108,19 @@ def open_screen():
 
 
 def open_small_screen(rows):
-    tty.setcbreak(sys.stdin)
+    tty.setcbreak(sys.stdin, termios.TCSADRAIN)
     hide_cursor = "\033[?25l"
     cut_long_lines = "\033[?7l"
     make_room = "\n" * rows
     print(hide_cursor + cut_long_lines + make_room, end="", flush=True)
 
 
+def has_input():
+    return bool(select.select([sys.stdin], [], [], 0)[0])
+
+
 def read_input():
-    has_input = select.select([sys.stdin], [], [], 0)[0]
-    if not has_input:
+    if not has_input():
         return ""
     return os.read(sys.stdin.fileno(), 4096).decode(errors="ignore")
 
@@ -128,16 +131,26 @@ def show_on_screen(text):
     print(move_cursor_home + paint_night + text, end="", flush=True)
 
 
-def show_on_small_screen(picture, below):
-    height = len(picture.splitlines() + below.splitlines())
+def add_stop_hint(text):
+    faint_grey = "\033[38;5;242m"
+    return text.rstrip("\n") + f"\n\n  {faint_grey}Press any key to stop the animation"
+
+
+def show_on_small_screen(picture, text, height):
     move_cursor_to_first_line = f"\033[{height}A\r"
     print(move_cursor_to_first_line, end="")
-    print_picture_and_text(picture, below)
+    print_picture_and_text(picture, text)
 
 
-def print_picture_and_text(picture, below):
+def clear_small_screen(height):
+    move_cursor_to_first_line = f"\033[{height}A\r"
+    clear_below = "\033[J"
+    print(move_cursor_to_first_line + clear_below, end="")
+
+
+def print_picture_and_text(picture, text):
     reset_colour = "\033[0m"
-    lines = picture.splitlines() + below.splitlines()
+    lines = picture.splitlines() + text.splitlines()
     print("".join(f"{line}{reset_colour}\n" for line in lines), end="", flush=True)
 
 

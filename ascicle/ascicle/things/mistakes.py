@@ -67,7 +67,7 @@ def check_small_box(columns, rows, seconds, below):
             raise ValueError(f"play_small needs {name} as a whole number of 1 or more, not {value!r}.")
 
     is_usable_time = isinstance(seconds, (int, float)) and seconds > 0
-    if not is_usable_time:
+    if seconds is not None and not is_usable_time:
         raise ValueError(f"play_small needs seconds as a number above 0, not {seconds!r}.")
 
     if not isinstance(below, str):

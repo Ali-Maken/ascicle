@@ -163,7 +163,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 ### Playing
 
 - `scene.play()` runs until Ctrl+C, then leaves the terminal exactly as it was, even after an error or a kill signal.
-- `scene.play_small(columns=38, rows=14, seconds=5, below="Good evening.")` plays in a small box between the lines of text, leaves the last picture there, and the program carries on. The text in `below` is optional and shows under the picture from the start. In a window too low for both, the picture stands still. It suits simple scenes with one big subject. It paints no night behind the letters and does not use the mouse. Ctrl+C skips only the animation, and a kill signal ends the program. Without a terminal it prints one plain frame.
+- `scene.play_small(columns=38, rows=14, below="Good evening.")` plays in a small box between the lines of text, leaves the last picture there, and the program carries on. The text in `below` is optional and shows under the picture from the start. In a window too low for both, the picture stands still. It suits simple scenes with one big subject. It paints no night behind the letters and does not use the mouse. It plays until a key is pressed, and a faint line under everything says so until then. With `seconds=5` it stops by itself, or sooner with a key, and shows no line. The key is not a control: typed letters stay for the prompt. Ctrl+C ends only the animation. A kill signal ends the program. Without a terminal it prints one plain frame.
 - `python -m ascicle` greets with a small atom, one line of text, a first scene to copy and the command for the colours. `python -m ascicle colours` prints the colour chart.
 - Any scene run with `--frame 30` prints its 30th frame as plain text and exits.
 

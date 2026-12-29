@@ -7,8 +7,11 @@ from ascicle.picture.picture import draw_changed_things, find_front_thing, pictu
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import (
+    add_stop_hint,
     check_terminal,
+    clear_small_screen,
     full_screen,
+    has_input,
     has_terminal,
     measure_window,
     print_picture_and_text,
@@ -77,7 +80,7 @@ class Scene:
         with full_screen():
             self.animate()
 
-    def play_small(self, columns, rows, seconds, below=""):
+    def play_small(self, columns, rows, seconds=None, below=""):
         check_small_box(columns, rows, seconds, below)
         self.fill_small_box(columns, rows)
         frame_number = read_frame_number()
@@ -88,12 +91,12 @@ class Scene:
             return
 
         self.rehearse()
-        height = self.view.rows + len(below.splitlines())
-        has_room_for_both = height < measure_window()[1]
-        if has_room_for_both:
-            self.animate_small(seconds, below)
-        else:
-            print_picture_and_text(self.to_text(coloured=True), below)
+        text = below if seconds else add_stop_hint(below)
+        height = self.view.rows + len(text.splitlines())
+        has_room_for_all = height < measure_window()[1]
+        if has_room_for_all:
+            self.animate_small(seconds or math.inf, text, height)
+        print_picture_and_text(self.to_text(coloured=True), below)
 
     def fill_small_box(self, columns, rows):
         window_columns, window_rows, letter_shape = measure_window()
@@ -119,15 +122,15 @@ class Scene:
             show_on_screen(self.to_text(coloured=True))
             time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
 
-    def animate_small(self, seconds, below):
+    def animate_small(self, seconds, text, height):
         end = time.monotonic() + seconds
-        with small_screen(self.view.rows + len(below.splitlines())):
-            while time.monotonic() < end:
+        with small_screen(height):
+            while time.monotonic() < end and not has_input():
                 next_frame = time.monotonic() + FRAME_TIME
                 self.move(FRAME_TIME)
-                show_on_small_screen(self.to_text(coloured=True), below)
+                show_on_small_screen(self.to_text(coloured=True), text, height)
                 time.sleep(max(0, next_frame - time.monotonic()))
-        show_on_small_screen(self.to_text(coloured=True), below)
+        clear_small_screen(height)
 
     def fit_window(self):
         has_new_size = measure_window() != (self.view.columns, self.view.rows, self.view.letter_shape)
