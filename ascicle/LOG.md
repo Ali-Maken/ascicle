@@ -22,10 +22,11 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Wanted: a black hole like the one in Interstellar, with real physics. It takes the place of the atom, which is in git: `git show 175292e`.
 - Improved: the path of the light is worked out for every letter. The arch over the top and the bowl below come out by themselves; nobody drew them.
 - Real: the bent light, the speed of the gas, its heat, and the brighter side that comes towards us. Softened only at the end, when light becomes letters.
-- Chosen by hand: the streaks in the gas, the colours, the speed of time, and how wide and bright the thin ring is. Left out: a spinning hole, and the time light needs to reach us.
+- Chosen by hand: the size and life of the clouds, the colours, the speed of time, and how wide and bright the thin ring is. Left out: a spinning hole, and the time light needs to reach us.
 - Found: a very large window was too slow. Improved: the light path behind each letter is remembered, because it never changes.
+- Found: the gas looked like smooth bands, and very thin streaks looked like static. Improved: small clouds, several rings wide. The inner side moves faster, so each cloud gets pulled into a wisp, fades, and a new one is born.
 - The first scene to copy is now a planet with a moon, because a still ball does not show that things move.
-- Next: finer streaks, and richer letters and colours, one step at a time.
+- Next: richer letters and colours. The largest window takes 63 of the 67 ms, so it has to stay light.
 
 ## A small greeting
 
