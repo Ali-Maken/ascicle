@@ -7,7 +7,7 @@ from ascicle.greeting.gas import Gas
 
 LEANING = math.radians(-10)
 UNITS_PER_STEP = 4.4
-WHITE_HOT = ["midnight red", "dark red", "brown", 172, 214, 222, 230, 231]
+WHITE_HOT = ["midnight red", "dark red", "red", "orange", 208, 215, 222, 230, 231]
 
 
 def make_black_hole(x=0, y=50, scale=1):
@@ -21,7 +21,7 @@ def make_black_hole(x=0, y=50, scale=1):
         light = 0
         for glow in glowing:
             light += glow.light * gas.thickness_at(glow.distance, glow.angle)
-        return min(1, 1.4 * light**0.22)
+        return min(1, 1.25 * light**0.15)
 
     def flow(black_hole, scene):
         gas.flow(scene.pace * scene.seconds)

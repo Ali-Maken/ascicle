@@ -25,8 +25,9 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Chosen by hand: the size and life of the clouds, the colours, the speed of time, and how wide and bright the thin ring is. Left out: a spinning hole, and the time light needs to reach us.
 - Found: a very large window was too slow. Improved: the light path behind each letter is remembered, because it never changes.
 - Found: the gas looked like smooth bands, and very thin streaks looked like static. Improved: small clouds, several rings wide. The inner side moves faster, so each cloud gets pulled into a wisp, fades, and a new one is born.
+- Found: most of the gas was too dark, so it stayed brown whatever the colours were. Improved: more light in the dim parts, and colours from deep red through orange and gold to white.
 - The first scene to copy is now a planet with a moon, because a still ball does not show that things move.
-- Next: richer letters and colours. The largest window takes 63 of the 67 ms, so it has to stay light.
+- Next: a trial with several letters for the same brightness. The largest window takes about 60 of the 67 ms, so it has to stay light.
 
 ## A small greeting
 
