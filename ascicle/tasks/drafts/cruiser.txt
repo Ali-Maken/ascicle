@@ -1,0 +1,30 @@
+The 38 by 11 cruiser the user chose. ART is the letters, PAINT says which part each letter belongs to,
+TONES are its colours from top to bottom. Still to fix: the headlight floats ahead, the leg gets lost in the engine.
+
+ART = r'''
+          .d@@@b.
+          8@@@8##)
+          'Y@@@P'        _
+        .d@@@@@8b.___  _//
+        8@@@@@@@@@@888P"\\
+  .____ 8@@@@@@P' .d888b.\\
+ d888888bY@@@@8b.d88888888b\\ .___.
+  .d@@@b.88%Y@@@@@b8888888P'\\d@@@@b.
+ d@P"^"Y@b=(%8#8Y@@b%#8)==.  d@P"^"Y@b
+ 8@( O )@8=[#8%8%Y@@P%8]===~ 8@( O )@8
+ 'Y@@@@@P'=OOOOOO=====~      'Y@@@@@P'
+'''.strip("\n").split("\n")
+PAINT = r'''
+          hhhhhhh
+          hhhhhvvv
+          hhhhhhh        c
+        jjjjjjjjjjjjj  ccc
+        jjjjjjjjjjjjjjjjcc
+  rrrrr jjjjjjjjj rrrrrrrcc
+ rrrrrrrrjjjjjjjrrrrrrrrrrrcc rrrrr
+  tttttttrrcjjjjjjjrrrrrrrrrcctttttt.
+ ttttttttcccccccjjjjcccccccc tttttttttt
+ ttttuttttcccccccjjjjccccccc ttttuttttt
+ tttttttttccccccccccccc      tttttttttt
+'''.strip("\n").split("\n")
+TONES = {"h": [231, 253, 246], "v": [60, 60, 60], "j": [153, 67, 24], "r": [210, 196, 88], "c": [231, 250, 243], "t": [252, 246, 240], "u": [231, 231, 231]}
