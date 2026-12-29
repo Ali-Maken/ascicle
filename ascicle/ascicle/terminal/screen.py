@@ -131,9 +131,25 @@ def show_on_screen(text):
     print(move_cursor_home + paint_night + text, end="", flush=True)
 
 
+def has_room(columns, rows):
+    window_columns, window_rows, _ = measure_window()
+    return columns <= window_columns and rows < window_rows
+
+
 def add_stop_hint(text):
     faint_grey = "\033[38;5;242m"
-    return text.rstrip("\n") + f"\n\n  {faint_grey}Press any key to stop the animation"
+    return "\n".join([*text.splitlines(), "", f"  {faint_grey}Press any key to stop the animation"])
+
+
+def clear_stop_hint():
+    empty_line_and_hint = 2
+    clear_last_lines(empty_line_and_hint)
+
+
+def clear_last_lines(count):
+    move_cursor_to_first_line = f"\033[{count}A\r"
+    clear_below = "\033[J"
+    print(move_cursor_to_first_line + clear_below, end="", flush=True)
 
 
 def show_on_small_screen(picture, text, height):
@@ -142,16 +158,15 @@ def show_on_small_screen(picture, text, height):
     print_picture_and_text(picture, text)
 
 
-def clear_small_screen(height):
-    move_cursor_to_first_line = f"\033[{height}A\r"
-    clear_below = "\033[J"
-    print(move_cursor_to_first_line + clear_below, end="")
-
-
 def print_picture_and_text(picture, text):
     reset_colour = "\033[0m"
     lines = picture.splitlines() + text.splitlines()
     print("".join(f"{line}{reset_colour}\n" for line in lines), end="", flush=True)
+
+
+def print_if_any(text):
+    if text:
+        print(text)
 
 
 def close_screen(normal_input):

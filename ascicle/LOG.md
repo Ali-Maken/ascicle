@@ -37,6 +37,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Found by the user: the atom looked hollow. Improved: more and bigger balls in the middle, glowing electrons and a faint electron cloud.
 - Found by the user: no commands could be typed while the atom moved. Improved: any key stops it at once, and the letters land in the prompt. Without `seconds`, a scene now plays until a key is pressed, with a faint line that says so.
 - The judge let it in. Not taken over: dropping Enter or Space when they stop the scene, because a program cannot look at a key without taking it, and the first letter of a command would be lost.
+- Found by the user: zooming in and out while it moved left a trail of letters. The room was only checked at the start, so in a smaller window every frame pushed lines out at the top. Improved: it pauses while there is no room.
 - The atom lives in the framework as the one exception, by the user's choice. Its tilted paths are its own code, because only the atom needs them.
 - The colours moved to `python -m ascicle colours`. The greeting shows a first scene to copy instead, because naming a command and showing its result says the same thing twice.
 

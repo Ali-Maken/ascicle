@@ -9,11 +9,14 @@ from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import (
     add_stop_hint,
     check_terminal,
-    clear_small_screen,
+    clear_last_lines,
+    clear_stop_hint,
     full_screen,
     has_input,
+    has_room,
     has_terminal,
     measure_window,
+    print_if_any,
     print_picture_and_text,
     read_input,
     show_on_screen,
@@ -93,10 +96,16 @@ class Scene:
         self.rehearse()
         text = below if seconds else add_stop_hint(below)
         height = self.view.rows + len(text.splitlines())
-        has_room_for_all = height < measure_window()[1]
-        if has_room_for_all:
-            self.animate_small(seconds or math.inf, text, height)
-        print_picture_and_text(self.to_text(coloured=True), below)
+        if not has_room(self.view.columns, height):
+            print_picture_and_text(self.to_text(coloured=True), below)
+            return
+
+        self.animate_small(seconds or math.inf, text, height)
+        if has_room(self.view.columns, height):
+            clear_last_lines(height)
+            print_picture_and_text(self.to_text(coloured=True), below)
+        elif not seconds:
+            clear_stop_hint()
 
     def fill_small_box(self, columns, rows):
         window_columns, window_rows, letter_shape = measure_window()
@@ -128,9 +137,10 @@ class Scene:
             while time.monotonic() < end and not has_input():
                 next_frame = time.monotonic() + FRAME_TIME
                 self.move(FRAME_TIME)
-                show_on_small_screen(self.to_text(coloured=True), text, height)
+                picture = self.to_text(coloured=True)
+                if has_room(self.view.columns, height):
+                    show_on_small_screen(picture, text, height)
                 time.sleep(max(0, next_frame - time.monotonic()))
-        clear_small_screen(height)
 
     def fit_window(self):
         has_new_size = measure_window() != (self.view.columns, self.view.rows, self.view.letter_shape)
@@ -173,11 +183,6 @@ class Scene:
 
 def clean_memory_rarely():
     gc.set_threshold(1_000_000)
-
-
-def print_if_any(text):
-    if text:
-        print(text)
 
 
 def come_back_inside(position, first, last):

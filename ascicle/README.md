@@ -239,7 +239,7 @@ scene.play_small(columns=38, rows=14, below="Have a nice day.\nSee you tomorrow.
 - The scene plays until you press a key. A faint line at the bottom says so, and disappears when you do.
 - Add `seconds=5` when it should stop by itself, for example in a greeting for every new terminal. A key still stops it sooner.
 - Your program waits until the picture stops. Anything you `print` afterwards comes then.
-- If the window is too low for the picture and the text together, both appear at once, the picture stands still and nothing waits.
+- If the window is too low for the picture and the text together, both appear at once, the picture stands still and nothing waits. If you zoom in too far while it plays, it pauses until you zoom out again.
 - Choose one big, simple subject. There are few letters to draw it with.
 - Leave out `Backdrop`, and empty places show your terminal's own colour. A dark terminal looks best.
 - The mouse does nothing here. What you type while it plays is not lost: it lands in your prompt, or in the next `input()`. Ctrl+C ends only the animation, not the rest of the program.
