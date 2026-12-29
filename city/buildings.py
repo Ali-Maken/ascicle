@@ -5,9 +5,9 @@ from ascicle import Box, Group, Scene, Sprite, slide
 
 
 def add_buildings(scene):
-    add_row(scene, colours=[[60], [61]], brightness=0.5, tallest=48, speed=-1)
-    add_row(scene, colours=[[54], [24]], brightness=0.75, tallest=35, speed=-2)
-    add_row(scene, colours=[[17], [53]], brightness=0.8, tallest=22, speed=-4)
+    add_row(scene, colours=["haze", [61]], brightness=0.5, tallest=48, speed=-1)
+    add_row(scene, colours=[[54], "sea blue"], brightness=0.75, tallest=35, speed=-2)
+    add_row(scene, colours=["midnight blue", "midnight purple"], brightness=0.8, tallest=22, speed=-4)
 
 
 def add_row(scene, colours, brightness, tallest, speed):

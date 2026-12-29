@@ -5,7 +5,7 @@ from ascicle import Ring, Scene, Sprite
 
 def add_light_rain(scene):
     for _ in range(9):
-        drop = Sprite("|", "|\n|\n|", height=2.6, colour=[110], flat=True, layer=1)
+        drop = Sprite("|", "|\n|\n|", height=2.6, colour="pale blue", flat=True, layer=1)
         return_to_the_sky(drop, scene)
         drop.y = random.uniform(scene.top, 60)
         drop.every_frame(fall)

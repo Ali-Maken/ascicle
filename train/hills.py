@@ -4,9 +4,9 @@ from ascicle import Polygon, Scene, slide
 
 
 def add_hills(scene):
-    add_row(scene, y=76, height=32, speed=-0.8, colour=[60], brightness=0.4, letters="..::")
-    add_row(scene, y=80, height=26, speed=-1.6, colour=[24], brightness=0.4, letters=".:-=")
-    add_row(scene, y=81.7, height=18, speed=-3, colour=[23], brightness=0.45, letters=".:;+")
+    add_row(scene, y=76, height=32, speed=-0.8, colour="haze", brightness=0.4, letters="..::")
+    add_row(scene, y=80, height=26, speed=-1.6, colour="sea blue", brightness=0.4, letters=".:-=")
+    add_row(scene, y=81.7, height=18, speed=-3, colour="midnight teal", brightness=0.45, letters=".:;+")
 
 
 def add_row(scene, y, height, speed, **surface):
@@ -35,5 +35,5 @@ def make_hill(x, y, height, colour, brightness, letters, scale=1, layer=0):
 
 if __name__ == "__main__":
     scene = Scene()
-    scene.add(make_hill(x=0, y=70, height=30, colour=[60], brightness=0.5, letters=".:-=", scale=1.3))
+    scene.add(make_hill(x=0, y=70, height=30, colour="haze", brightness=0.5, letters=".:-=", scale=1.3))
     scene.play()

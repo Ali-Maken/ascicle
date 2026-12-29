@@ -17,6 +17,15 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 - The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
 
+## Colour names instead of numbers
+
+- Found: scenes had 92 colour numbers that a beginner cannot read. `[60]` was already called `haze`, but lists took no names. Improved: a list may hold names, and each stands for its middle tone.
+- Added: pale haze, sea blue, soft blue, pale blue, soft purple and soft red. Each is used by at least two very different scenes.
+- The judge let it in with changes: fewer and truer names, and a chart that shows the tone each name has in a list.
+- Not added: soft brown, amber, indigo and soft grey, because only one scene wants them.
+- Now 40 numbers are left, for special mixes such as Saturn's. Colour 58 stays a number, because "dark brown" looks olive there.
+- Checked: every scene is the same, letter for letter and colour for colour.
+
 ## A review of all the code
 
 - Found: a tab in a drawing, or a line break in `letters`, broke the picture. Improved: each gets a plain sentence.
@@ -26,7 +35,6 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Found: two scenes had their own moon. Improved: one moon in `models`.
 - Tidied: the lake, the snow, the city's windows, and settings that were added after making a thing.
 - Checked: no scene changed, letter for letter, at three sizes.
-- Idea for the judge: scenes use more colour numbers than names, and 11 names are never used. The names may lack soft, dark tones.
 
 ## Two small fixes and a comparison tool
 

@@ -3,7 +3,8 @@ import random
 from ascicle import Group, Scene
 from ridges import add_with_reflection, find_point_between, make_rough_line
 
-ROCK = {"letters": ";:/x%#", "grain": 0.8}
+ROCK = {"colour": "haze", "brightness": 0.6, "outline": "pale haze", "letters": ";:/x%#", "grain": 0.8}
+SHADED_ROCK = {**ROCK, "colour": ["midnight blue", "haze"], "brightness": 0.32, "outline": "haze"}
 SNOW = {"letters": "%8#WM@", "grain": 0.4}
 SHADED_SNOW = {"letters": "=xn%#&", "grain": 0.5}
 
@@ -13,12 +14,12 @@ def make_snowy_mountain(x, y, scale=1, layer=0):
     left_side = make_rough_line([(-6, 54), (-20, 40), (-33, 35), (-54, 15), (-84, 0)])
     middle = make_rough_line([(-6, 54), (-1, 40), (-9, 27), (5, 12), (0, 0)])
     right_side = make_rough_line([(-6, 54), (10, 39), (24, 33), (42, 14), (74, 0)])
-    add_with_reflection(mountain, left_side + middle[::-1], colour=[60], brightness=0.6, outline=[103], **ROCK)
-    add_with_reflection(mountain, right_side + middle[::-1], colour=[17, 60], brightness=0.32, outline=[60], **ROCK)
+    add_with_reflection(mountain, left_side + middle[::-1], **ROCK)
+    add_with_reflection(mountain, right_side + middle[::-1], **SHADED_ROCK)
     bright_snow = make_snow(left_side, middle)
     shaded_snow = make_snow(right_side, middle)
     add_with_reflection(mountain, bright_snow, colour=[189, 231], brightness=0.85, outline=[231], **SNOW)
-    add_with_reflection(mountain, shaded_snow, colour=[103], brightness=0.65, outline=[146], **SHADED_SNOW)
+    add_with_reflection(mountain, shaded_snow, colour="pale haze", brightness=0.65, outline=[146], **SHADED_SNOW)
     return mountain
 
 

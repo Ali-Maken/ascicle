@@ -12,7 +12,7 @@ SMALL_FISH = ["><>", r"""
 
 def add_small_fish(scene):
     for _ in range(28):
-        scene.add(make_small_fish(x=random.gauss(5, 14), y=random.gauss(33, 5), colour=[67], speed=3))
+        scene.add(make_small_fish(x=random.gauss(5, 14), y=random.gauss(33, 5), colour="soft blue", speed=3))
     for colour in ["orange", "yellow", "pink"] * 5:
         x, y = random.randint(-110, 110), random.randint(20, 80)
         scene.add(make_small_fish(x, y, colour, speed=random.choice([-7, 7])))

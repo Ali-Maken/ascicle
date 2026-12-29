@@ -109,7 +109,7 @@ The person watching chooses how many letters fit, with their window and font siz
 
 `Ball`, `Box`, `Ring`, `Polygon`, `Drawn`, `Sprite` and groups have `x`, `y`, `layer` and `scale`. `Text` and particles take no `scale`. `Backdrop` and `Stars` fill the screen, so of these they only take a `layer`. Groups also have `flipped` to face the other way. Shapes also have:
 
-- `colour`: a name such as `"red"`, or a list of terminal colours from dark to bright.
+- `colour`: a name such as `"red"`, or a list of names or terminal colours from dark to bright. In a list, a name stands for its middle tone.
 - `brightness`: from 0 to 1.
 - `flat`: even light, for walls and signs.
 - `lit_by`: the thing that lights it. Otherwise light comes from the upper left.

@@ -2,7 +2,7 @@ import random
 
 from ascicle import Scene, Sprite
 
-FRESH_COLOURS = [[220], [214], [208], [166], [160]]
+FRESH_COLOURS = [["yellow"], [214], [208], ["orange"], [160]]
 LEAF_POSES = [("*", "d@\n@P"), ("&", "@b\nY@"), ("~", "d@b\n   "), ("%", "@,\n@P")]
 
 

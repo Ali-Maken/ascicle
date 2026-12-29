@@ -4,7 +4,7 @@ from ascicle import Ball, Scene
 
 
 def add_seabed(scene):
-    add_hills(scene, tallest=80, width=34, colour=[24], brightness=0.35)
+    add_hills(scene, tallest=80, width=34, colour="sea blue", brightness=0.35)
     add_hills(scene, tallest=44, width=26, colour="midnight teal", brightness=0.3, letters=".,:;/%", grain=0.6)
     add_hills(scene, tallest=18, width=50, colour="cream", brightness=0.3, letters=".,:;'o", grain=0.6)
 

@@ -18,8 +18,8 @@ def add_telegraph_line(scene, y):
 
 def make_pole(x, y, scale=1, layer=0):
     pole = Group(x=x, y=y, scale=scale, layer=layer)
-    pole.add(Sprite(SMALL_WIRE, LARGE_WIRE, x=25, y=-22.5, height=2.2, colour=[60], flat=True))
-    pole.add(Sprite(SMALL_POLE, LARGE_POLE, y=-12, height=24, colour=[95], flat=True))
+    pole.add(Sprite(SMALL_WIRE, LARGE_WIRE, x=25, y=-22.5, height=2.2, colour="haze", flat=True))
+    pole.add(Sprite(SMALL_POLE, LARGE_POLE, y=-12, height=24, colour="soft red", flat=True))
     return pole
 
 

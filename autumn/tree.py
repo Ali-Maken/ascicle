@@ -3,10 +3,10 @@ import random
 import tree_drawings as drawings
 from ascicle import Group, Polygon, Scene, Sprite
 
-DARK_RED = [[124], [88], [52]]
-RED = [[166], [130], [88]]
-ORANGE = [[208], [166], [130]]
-GOLD = [[220], [214], [172]]
+DARK_RED = [["red"], ["dark red"], "midnight red"]
+RED = [["orange"], ["brown"], ["dark red"]]
+ORANGE = [[208], ["orange"], ["brown"]]
+GOLD = [["yellow"], [214], [172]]
 
 
 def make_autumn_tree(x, y, scale=1, layer=0):
@@ -26,7 +26,7 @@ def add_wood(tree):
     high_branch = [(2, -22), (12, -32), (20, -44), (22, -44), (15, -30), (3, -17)]
     for corners in [low_branch, high_branch, trunk]:
         tree.add(make_bark(corners, colour=[137]))
-    tree.add(make_bark(shade, colour=[95]))
+    tree.add(make_bark(shade, colour="soft red"))
 
 
 def make_bark(corners, colour):

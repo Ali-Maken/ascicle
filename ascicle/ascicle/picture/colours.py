@@ -6,7 +6,15 @@ def find_colours(colour):
     check_colour(colour)
     if isinstance(colour, str):
         return tuple(NAMED_COLOURS[colour])
-    return tuple(colour)
+    return tuple(find_steady_tone(tone) for tone in colour)
+
+
+def find_steady_tone(tone):
+    is_number = isinstance(tone, int)
+    if is_number:
+        return tone
+    dark_to_bright = NAMED_COLOURS[tone]
+    return dark_to_bright[(len(dark_to_bright) - 1) // 2]
 
 
 STRENGTHS = 0, 0.37, 0.53, 0.69, 0.84, 1
@@ -54,19 +62,22 @@ def check_colour(colour):
     if is_number:
         raise TypeError(f"Put an exact colour in a list: colour=[{colour}], not colour={colour}.")
 
-    is_unknown_name = isinstance(colour, str) and colour not in NAMED_COLOURS
-    if is_unknown_name:
-        raise ValueError(f'There is no colour called "{colour}". {suggest_colour(colour)}')
+    is_list = isinstance(colour, list) and len(colour) > 0
+    tones = colour if is_list else [colour]
+    for tone in tones:
+        is_unknown_name = isinstance(tone, str) and tone not in NAMED_COLOURS
+        if is_unknown_name:
+            raise ValueError(f'There is no colour called "{tone}". {suggest_colour(tone)}')
 
-    is_usable = isinstance(colour, str) or is_list_of_terminal_numbers(colour)
+    is_usable = all(is_name_or_terminal_number(tone) for tone in tones)
     if not is_usable:
-        example = '"red" or [52, 124, 203]'
-        raise ValueError(f"A colour is a name or a list of numbers from 16 to 255, such as {example}, not {colour!r}.")
+        example = '"red", ["midnight blue", "haze"] or [52, 124, 203]'
+        raise ValueError(f"A colour is a name or a list of names or numbers from 16 to 255: {example}, not {colour!r}.")
 
 
-def is_list_of_terminal_numbers(colour):
-    is_filled_list = isinstance(colour, list) and len(colour) > 0
-    return is_filled_list and all(isinstance(number, int) and 16 <= number <= 255 for number in colour)
+def is_name_or_terminal_number(tone):
+    is_terminal_number = isinstance(tone, int) and 16 <= tone <= 255
+    return isinstance(tone, str) or is_terminal_number
 
 
 def suggest_colour(colour):
@@ -103,6 +114,12 @@ NAMED_COLOURS = {
     "midnight purple": [53],
     "midnight grey": [234],
     "haze": [60],
+    "pale haze": [103],
+    "sea blue": [24],
+    "soft blue": [67],
+    "pale blue": [110],
+    "soft purple": [96],
+    "soft red": [95],
     "moonlight": [17, 60, 103, 146, 189, 230],
     "fire": [52, 88, 130, 172, 214, 220, 228, 231],
     "ocean": [17, 18, 24, 25, 32, 39, 81],

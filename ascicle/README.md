@@ -48,7 +48,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | Setting | Meaning |
 |---|---|
 | `x`, `y`, `layer`, `scale` | Where it is and how big |
-| `colour` | A name or a list of numbers, see below |
+| `colour` | A name or a list, see below |
 | `brightness` | 0 to 1. At 0 it is solid black, not invisible |
 | `flat` | `True` gives even light, for walls, windows and signs. Otherwise it looks round |
 | `glow` | How far light spreads around it and onto what is behind, for suns, lamps and headlights. Try 10 to 30 |
@@ -66,15 +66,17 @@ See every colour with `python -m ascicle`:
 - black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
 - midnight blue, midnight teal, midnight red, midnight purple, midnight grey, which stay dark however bright the light, for walls and roads at night
-- haze, for things far away
+- haze, pale haze, sea blue, soft blue, pale blue, soft purple, soft red: one steady tone each, for quiet and far away things
 - moonlight, for a moon with `glow=40` that shines softly into a dark sky
 - fire and ocean, which change colour from dark to bright
 
 Light decides two things at once: the character, from `.` through `:-=+*#%` to `@`, and how bright its colour is. Shadows are dark letters. Nothing is painted behind the letters: they make the whole picture, in front of one nearly black night.
 
+Put names in a list to choose the tones yourself, from dark to bright: `colour=["midnight blue", "haze"]`. In a list, every name is one tone. So `"orange"` runs from dark to bright, while `["orange"]` is one steady orange. The chart shows the tone each name has in a list.
+
 A named colour or a list changes smoothly from dark to bright. Your terminal must show millions of colours, as Ghostty, iTerm2, Kitty and VS Code do.
 
-For exact colours, give a list of terminal numbers from dark to bright: `colour=[52, 124, 203]`. Dim things, with a light under 0.75, are shown a little darker than that. `Text` is always exact.
+For colours that have no name, use the numbers from the chart, also mixed with names: `colour=[52, 124, 203]`. Dim things, with a light under 0.75, are shown a little darker than that. `Text` is always exact.
 
 ## Make it look like a picture
 

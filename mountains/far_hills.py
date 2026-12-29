@@ -10,7 +10,7 @@ def make_far_hills(y):
     right_corners = [(30, 8), (58, 22), (84, 11), (112, 21), (150, 8)]
     ridge = make_rough_line(left_corners + right_corners)
     hill_line = [(-150, 0), *ridge, (150, 0)]
-    add_with_reflection(hills, hill_line, colour=[17, 60], brightness=0.5, outline=[60], **FAR_HILLS)
+    add_with_reflection(hills, hill_line, colour=["midnight blue", "haze"], brightness=0.5, outline="haze", **FAR_HILLS)
     return hills
 
 

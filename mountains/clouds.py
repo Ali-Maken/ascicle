@@ -1,6 +1,6 @@
 from ascicle import Ball, Group, Scene, slide
 
-VAPOUR = {"colour": [24, 67, 110], "flat": True, "letters": ".:coeO08", "grain": 0.3}
+VAPOUR = {"colour": ["sea blue", "soft blue", "pale blue"], "flat": True, "letters": ".:coeO08", "grain": 0.3}
 
 
 def add_clouds(scene):
