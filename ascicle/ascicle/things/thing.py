@@ -89,6 +89,17 @@ def find_place(thing):
     return place_inside(thing, outer_place)
 
 
+def move_on_screen(thing, right, down):
+    outer_place = find_place(thing.group) if thing.group else Place()
+    is_hidden = outer_place.scale == 0
+    if is_hidden:
+        return
+
+    direction = -1 if outer_place.flipped else 1
+    thing.x += direction * right / outer_place.scale
+    thing.y += down / outer_place.scale
+
+
 def find_with_groups(thing):
     found = []
     while thing:

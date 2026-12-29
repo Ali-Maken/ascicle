@@ -131,7 +131,7 @@ scene.play()
 
 - One sprite has one colour. For more, put several in a `Group`, one for each part. Give them the same number of rows and equally long rows, with spaces where the other parts are.
 - A letter is about twice as tall as wide, so 10 rows of 40 letters look twice as wide as tall. Give all versions the same proportions. A drawing of 10 rows with `height=10` fits a window of 100 rows exactly.
-- Start the drawing with `r"""`, so that `\` stays as you typed it.
+- Start the drawing with `r"""`, so that `\` stays as you typed it. Use spaces, not tabs.
 - Change the drawing while playing with `bird.versions = [small_wings_down, large_wings_down]`.
 - Heavy letters such as `@ # 8 %` look solid and stay good when they are stretched. Round letters such as `d b Y P ( )` make good edges.
 

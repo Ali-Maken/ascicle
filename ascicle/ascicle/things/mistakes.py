@@ -68,6 +68,10 @@ def check_light(light):
 @lru_cache(maxsize=10_000)
 def check_letter_width(text):
     for letter in text:
+        is_invisible = unicodedata.category(letter) == "Cc" and letter != "\n"
+        if is_invisible:
+            raise ValueError(f"Tabs and other invisible letters do not fit. Use spaces instead: {text!r}.")
+
         is_wide = unicodedata.east_asian_width(letter) in "WF"
         is_joined_to_the_last = unicodedata.category(letter) in ("Mn", "Me", "Cf")
         if is_wide or is_joined_to_the_last:
@@ -75,7 +79,7 @@ def check_letter_width(text):
 
 
 def check_letters(letters):
-    is_usable = isinstance(letters, str) and letters
+    is_usable = isinstance(letters, str) and letters and "\n" not in letters
     if not is_usable:
         raise ValueError(f'letters needs text from dark to bright, such as letters=".:x%#", not {letters!r}.')
     check_letter_width(letters)

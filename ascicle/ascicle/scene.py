@@ -9,7 +9,7 @@ from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import check_terminal, full_screen, measure_window, read_input, show_on_screen
 from ascicle.things.mistakes import check_is_inside, check_is_new, check_not_zero, check_thing
 from ascicle.things.particles import Particles
-from ascicle.things.thing import Place, Thing, find_visible_things, find_with_groups
+from ascicle.things.thing import Place, Thing, find_place, find_visible_things, find_with_groups, move_on_screen
 
 FRAME_TIME = 1 / 15
 
@@ -43,8 +43,10 @@ class Scene:
         self.things.remove(thing)
 
     def wrap_around(self, thing, margin=10):
-        thing.x = come_back_inside(thing.x, self.left - margin, self.right + margin)
-        thing.y = come_back_inside(thing.y, self.top - margin, self.bottom + margin)
+        place = find_place(thing)
+        new_x = come_back_inside(place.x, self.left - margin, self.right + margin)
+        new_y = come_back_inside(place.y, self.top - margin, self.bottom + margin)
+        move_on_screen(thing, new_x - place.x, new_y - place.y)
 
     def wave(self, seconds=2, delay=0):
         check_not_zero("seconds", seconds)

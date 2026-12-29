@@ -41,15 +41,23 @@ def make_tail_light():
 
 
 def make_smoke():
-    smoke = Particles(x=-12, y=4, lifetime=(1, 2), speed_x=(-13, -9), speed_y=(-7, -4), size=2.5, growth=3)
-    smoke.per_second = 0
+    smoke = Particles(
+        x=-12,
+        y=4,
+        per_second=0,
+        lifetime=(1, 2),
+        speed_x=(-13, -9),
+        speed_y=(-7, -4),
+        size=2.5,
+        growth=3,
+    )
     smoke.every_frame(puff_now_and_then)
     return smoke
 
 
 def puff_now_and_then(smoke, scene):
     is_time_for_a_puff = scene.wave(seconds=4) > 0.8
-    smoke.per_second = 14 * scene.pace if is_time_for_a_puff else 0
+    smoke.per_second = 14 if is_time_for_a_puff else 0
 
 
 if __name__ == "__main__":
