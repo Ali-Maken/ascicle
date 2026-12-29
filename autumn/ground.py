@@ -8,10 +8,9 @@ def add_ground(scene, horizon):
 
 
 def add_meadow(scene, top, height, colour, brightness):
-    meadow = Box(y=top + height / 2, width=400, height=height, colour=colour, flat=True, brightness=brightness)
-    meadow.letters = ".,'\";"
-    meadow.grain = 0.8
-    scene.add(meadow)
+    middle = top + height / 2
+    grass = {"colour": colour, "brightness": brightness, "flat": True, "letters": ".,'\";", "grain": 0.8}
+    scene.add(Box(y=middle, width=400, height=height, **grass))
 
 
 if __name__ == "__main__":

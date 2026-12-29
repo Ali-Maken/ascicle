@@ -18,8 +18,8 @@ def add_falling_leaves(scene, x, y, width, height, ground_y):
 
 
 def make_leaf(x, y, colours, layer=0):
-    leaf = Sprite(*random.choice(LEAF_POSES), x=x, y=y, height=2, layer=layer, flat=True)
-    leaf.colour = random.choice(colours)
+    pose, colour = random.choice(LEAF_POSES), random.choice(colours)
+    leaf = Sprite(*pose, x=x, y=y, height=2, colour=colour, flat=True, layer=layer)
     leaf.ground_y = y
     leaf.drift = random.uniform(1, 9)
     leaf.seconds_to_swing = random.uniform(3, 6)

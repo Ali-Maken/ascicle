@@ -15,10 +15,18 @@ def add_fallen_leaves(scene, x, y, width, height):
 
 
 def make_carpet(x, y, width, height):
-    carpet = Ball(x=x, y=y, width=width, height=height, layer=1, colour=[130], flat=True, brightness=0.6)
-    carpet.letters = ".,'~*"
-    carpet.grain = 1
-    return carpet
+    return Ball(
+        x=x,
+        y=y,
+        width=width,
+        height=height,
+        layer=1,
+        colour=[130],
+        flat=True,
+        brightness=0.6,
+        letters=".,'~*",
+        grain=1,
+    )
 
 
 if __name__ == "__main__":

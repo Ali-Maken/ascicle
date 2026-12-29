@@ -1,5 +1,7 @@
 from ascicle import Ball, Group, Scene, slide
 
+VAPOUR = {"colour": [24, 67, 110], "flat": True, "letters": ".:coeO08", "grain": 0.3}
+
 
 def add_clouds(scene):
     for x, y, scale in [(-60, 25, 0.75), (50, 17, 0.9), (125, 24, 0.6)]:
@@ -18,11 +20,7 @@ def make_cloud(x, y, scale=1):
 
 def add_puffs(cloud, x, y, brightness):
     for across, up, width, height in [(-19, 0, 12, 7), (-9, 3, 14, 12), (4, 5, 16, 15), (16, 1, 13, 9), (0, -2, 48, 5)]:
-        puff = Ball(x=x + across, y=y - up, width=width, height=height, colour=[24, 67, 110], flat=True)
-        puff.brightness = brightness
-        puff.letters = ".:coeO08"
-        puff.grain = 0.3
-        cloud.add(puff)
+        cloud.add(Ball(x=x + across, y=y - up, width=width, height=height, brightness=brightness, **VAPOUR))
 
 
 def drift_towards_the_mouse(cloud, scene):

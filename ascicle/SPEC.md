@@ -107,7 +107,7 @@ The person watching chooses how many letters fit, with their window and font siz
 | `Sprite` | Drawings made of letters: cruisers, fish, birds |
 | `Drawn` | Anything else: the user gives a function that returns the light at a point |
 
-Every shape and group has `x`, `y`, `layer` and `scale`. Groups also have `flipped` to face the other way. Shapes also have:
+`Ball`, `Box`, `Ring`, `Polygon`, `Drawn`, `Sprite` and groups have `x`, `y`, `layer` and `scale`. `Text` and particles take no `scale`. `Backdrop` and `Stars` fill the screen, so of these they only take a `layer`. Groups also have `flipped` to face the other way. Shapes also have:
 
 - `colour`: a name such as `"red"`, or a list of terminal colours from dark to bright.
 - `brightness`: from 0 to 1.
@@ -200,9 +200,9 @@ LOG.md              What each task taught us and improved
 TODO.md             What comes next
 ```
 
-Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
+Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`, `train/`, `autumn/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
 
-- **A part has its own file**, such as `city/moon.py`.
+- **A part has its own file**, such as `city/buildings.py`.
 - **It runs on its own.** The file ends with a small preview on an empty screen.
 - **It can be placed in any scene.** `make_...` builds one thing and returns it, and the scene decides where it goes. `add_...` puts things straight into a scene.
 

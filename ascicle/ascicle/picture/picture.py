@@ -18,12 +18,11 @@ class Drawing(NamedTuple):
 def draw_changed_things(things, view, old_drawings):
     drawings = {}
     for thing, place in find_visible_things(things, Place()):
-        if isinstance(thing, Shape):
-            thing.face_the_light()
+        lit_thing = thing.facing_the_light() if isinstance(thing, Shape) else thing
         drawing = old_drawings.get((thing, place))
-        if has_changed(thing, drawing):
-            solid, soft = draw_thing(thing, place, view)
-            drawing = Drawing(vars(thing).copy(), solid, soft)
+        if has_changed(lit_thing, drawing):
+            solid, soft = draw_thing(lit_thing, place, view)
+            drawing = Drawing(vars(lit_thing).copy(), solid, soft)
         drawings[thing, place] = drawing
     return drawings
 

@@ -17,6 +17,17 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 - The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
 
+## A review of all the code
+
+- Found: a tab in a drawing, or a line break in `letters`, broke the picture. Improved: each gets a plain sentence.
+- Found: `wrap_around` moved visible things inside a group. Improved: it goes by the place on the screen.
+- Found: the cruiser counted `scene.pace` twice, so its smoke got three times as thick at full speed. Improved: the framework alone counts it.
+- Found: drawing a shape changed its light direction. Improved: drawing changes nothing.
+- Found: two scenes had their own moon. Improved: one moon in `models`.
+- Tidied: the lake, the snow, the city's windows, and settings that were added after making a thing.
+- Checked: no scene changed, letter for letter, at three sizes.
+- Idea for the judge: scenes use more colour numbers than names, and 11 names are never used. The names may lack soft, dark tones.
+
 ## Two small fixes and a comparison tool
 
 - Found: `lifetime=(3, 4, 5)`, and empty `letters` while playing, gave puzzling errors. Improved: each gets a plain sentence.

@@ -10,12 +10,18 @@ def add_far_trees(scene, y):
 
 
 def make_far_tree(x, y, size, layer=0):
-    tree = Ball(x=x, y=y - size / 3, width=size, height=size, layer=layer, flat=True)
-    tree.colour = random.choice([[58], [94], [95]])
-    tree.brightness = 0.4
-    tree.letters = ".:;%"
-    tree.grain = 0.7
-    return tree
+    return Ball(
+        x=x,
+        y=y - size / 3,
+        width=size,
+        height=size,
+        layer=layer,
+        colour=random.choice([[58], [94], [95]]),
+        flat=True,
+        brightness=0.4,
+        letters=".:;%",
+        grain=0.7,
+    )
 
 
 if __name__ == "__main__":

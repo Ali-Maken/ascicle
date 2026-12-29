@@ -23,12 +23,18 @@ def make_snowy_mountain(x, y, scale=1, layer=0):
 
 
 def make_snow(side, middle):
-    snowy_side, snowy_middle = side[:11], middle[:9]
+    snowy_side = take_upper_part(side, share=0.65)
+    snowy_middle = take_upper_part(middle, share=0.55)
     lower_edge = []
-    for step in range(1, 12):
-        x, height = find_point_between(snowy_side[-1], snowy_middle[-1], step / 12)
+    steps = 12
+    for step in range(1, steps):
+        x, height = find_point_between(snowy_side[-1], snowy_middle[-1], step / steps)
         lower_edge.append((x, height - random.choice([0, 1, 2, 4, 9])))
     return snowy_side + lower_edge + snowy_middle[::-1]
+
+
+def take_upper_part(line, share):
+    return line[: int(len(line) * share)]
 
 
 if __name__ == "__main__":

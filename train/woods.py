@@ -12,9 +12,17 @@ def add_woods(scene, y):
 
 def make_tree(x, y, height, scale=1, layer=0):
     corners = [(-5, 0), (0, -height), (5, 0)]
-    tree = Polygon(corners, x=x, y=y, scale=scale, layer=layer, colour="midnight teal", flat=True, letters="^")
-    tree.brightness = random.uniform(0.35, 0.6)
-    return tree
+    return Polygon(
+        corners,
+        x=x,
+        y=y,
+        scale=scale,
+        layer=layer,
+        colour="midnight teal",
+        flat=True,
+        brightness=random.uniform(0.35, 0.6),
+        letters="^",
+    )
 
 
 if __name__ == "__main__":

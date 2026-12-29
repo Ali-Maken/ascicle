@@ -7,13 +7,18 @@ def make_path(x, y, scale=1, layer=0):
     bends = far_bends + near_bends
     left_edge = [(middle - width / 2, down) for middle, down, width in bends]
     right_edge = [(middle + width / 2, down) for middle, down, width in bends]
-    path = Polygon(left_edge + right_edge[::-1], x=x, y=y, scale=scale, layer=layer)
-    path.colour = [137]
-    path.flat = True
-    path.brightness = 0.72
-    path.letters = "-=~=+"
-    path.grain = 0.5
-    return path
+    return Polygon(
+        left_edge + right_edge[::-1],
+        x=x,
+        y=y,
+        scale=scale,
+        layer=layer,
+        colour=[137],
+        flat=True,
+        brightness=0.72,
+        letters="-=~=+",
+        grain=0.5,
+    )
 
 
 if __name__ == "__main__":

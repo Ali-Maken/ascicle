@@ -12,10 +12,8 @@ def make_mountains(x, y, scale=1, layer=0):
 
 
 def make_ridge(corners, colour, brightness):
-    ridge = Polygon(corners, colour=colour, flat=True, brightness=brightness, outline=colour)
-    ridge.letters = ".,:;/"
-    ridge.grain = 0.5
-    return ridge
+    rock = {"letters": ".,:;/", "grain": 0.5, "outline": colour}
+    return Polygon(corners, colour=colour, flat=True, brightness=brightness, **rock)
 
 
 if __name__ == "__main__":

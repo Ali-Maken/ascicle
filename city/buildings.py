@@ -1,3 +1,4 @@
+import itertools
 import random
 
 from ascicle import Box, Group, Scene, Sprite, slide
@@ -30,11 +31,12 @@ def make_tower(x, y, height, colour, brightness):
 
 def add_windows(tower, width, height):
     light = random.choice(["yellow", "cream", "orange", "white"])
-    for x in range(3 - width // 2, width // 2 - 1, 4):
-        for y in range(4, height, 5):
-            is_someone_home = random.random() < 0.4
-            if is_someone_home:
-                tower.add(Sprite("#", x=x, y=-y, height=2.4, colour=light, flat=True))
+    columns = range(3 - width // 2, width // 2 - 1, 4)
+    floors = range(4, height, 5)
+    for x, y in itertools.product(columns, floors):
+        is_someone_home = random.random() < 0.4
+        if is_someone_home:
+            tower.add(Sprite("#", x=x, y=-y, height=2.4, colour=light, flat=True))
 
 
 if __name__ == "__main__":

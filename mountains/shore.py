@@ -11,10 +11,18 @@ def add_shore(scene):
 
 def make_pine(x, y, height, scale=1, layer=0):
     corners = [(0, -height), (6, 0), (-6, 0)]
-    pine = Polygon(corners, x=x, y=y, scale=scale, layer=layer, colour="midnight teal", flat=True, brightness=0.4)
-    pine.letters = "!|^A"
-    pine.grain = 0.6
-    return pine
+    return Polygon(
+        corners,
+        x=x,
+        y=y,
+        scale=scale,
+        layer=layer,
+        colour="midnight teal",
+        flat=True,
+        brightness=0.4,
+        letters="!|^A",
+        grain=0.6,
+    )
 
 
 if __name__ == "__main__":

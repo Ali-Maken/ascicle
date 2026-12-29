@@ -51,14 +51,18 @@ class Shape(Thing):
         self.letters = letters
         self.light_direction = UPPER_LEFT
 
-    def face_the_light(self):
+    def facing_the_light(self):
+        lit_shape = copy.copy(self)
+        lit_shape.light_direction = self.find_light_direction()
+        return lit_shape
+
+    def find_light_direction(self):
         is_glowing = self.glow > 0
         if is_glowing:
-            self.light_direction = FROM_THE_FRONT
-        elif self.lit_by:
-            self.light_direction = find_direction(find_place(self), find_place(self.lit_by))
-        else:
-            self.light_direction = UPPER_LEFT
+            return FROM_THE_FRONT
+        if self.lit_by:
+            return find_direction(find_place(self), find_place(self.lit_by))
+        return UPPER_LEFT
 
     def shade(self, tilt_x, tilt_y):
         if self.flat:

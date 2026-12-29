@@ -19,10 +19,18 @@ def add_row(scene, y, height, speed, **surface):
 def make_hill(x, y, height, colour, brightness, letters, scale=1, layer=0):
     corners = [(-55, 0), (-38, -0.35), (-20, -0.8), (-4, -1), (12, -0.85), (30, -0.45), (55, 0)]
     slope = [(across, up * height) for across, up in corners]
-    hill = Polygon(slope, x=x, y=y, scale=scale, layer=layer, colour=colour, flat=True, brightness=brightness)
-    hill.letters = letters
-    hill.outline = colour
-    return hill
+    return Polygon(
+        slope,
+        x=x,
+        y=y,
+        scale=scale,
+        layer=layer,
+        colour=colour,
+        flat=True,
+        brightness=brightness,
+        letters=letters,
+        outline=colour,
+    )
 
 
 if __name__ == "__main__":
