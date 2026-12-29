@@ -56,9 +56,14 @@ def check_colour(colour):
 
     is_unknown_name = isinstance(colour, str) and colour not in NAMED_COLOURS
     if is_unknown_name:
-        similar_names = difflib.get_close_matches(colour, NAMED_COLOURS, n=1, cutoff=0.5)
-        suggestion = f'Did you mean "{similar_names[0]}"?' if similar_names else f"Choose from {', '.join(NAMED_COLOURS)}."
-        raise ValueError(f'There is no colour called "{colour}". {suggestion}')
+        raise ValueError(f'There is no colour called "{colour}". {suggest_colour(colour)}')
+
+
+def suggest_colour(colour):
+    similar_names = difflib.get_close_matches(colour, NAMED_COLOURS, n=1, cutoff=0.5)
+    if similar_names:
+        return f'Did you mean "{similar_names[0]}"?'
+    return f"Choose from {', '.join(NAMED_COLOURS)}."
 
 
 NAMED_COLOURS = {

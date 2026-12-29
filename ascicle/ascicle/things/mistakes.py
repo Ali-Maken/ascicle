@@ -38,6 +38,14 @@ def check_letters(letters):
 
 
 def check_sprite(versions):
+    is_list = any(isinstance(version, (list, tuple)) for version in versions)
+    if is_list:
+        raise TypeError("Put a star before a list of drawings: Sprite(*drawings), not Sprite(drawings).")
+
+    is_text = all(isinstance(version, str) for version in versions)
+    if not is_text:
+        raise TypeError('A Sprite needs a drawing made of letters, such as Sprite("><>", height=5).')
+
     has_letters = versions and all(version.strip() for version in versions)
     if not has_letters:
         raise ValueError('A Sprite needs a drawing made of letters, such as Sprite("><>", height=5).')

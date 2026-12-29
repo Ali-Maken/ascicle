@@ -2,7 +2,7 @@ import subprocess
 import sys
 import unittest
 
-from ascicle import Ball, Box, Group, Particles, Polygon, Scene
+from ascicle import Ball, Box, Group, Particles, Polygon
 from tests.helpers import make_scene
 
 

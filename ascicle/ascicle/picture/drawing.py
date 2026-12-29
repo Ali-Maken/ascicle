@@ -3,13 +3,13 @@ import math
 import random
 
 from ascicle.picture.colours import blend_colours, find_colours, pick_colour
-from ascicle.picture.edges import draw_outline
 from ascicle.picture.light import fade_towards_edge, roughness
+from ascicle.picture.outline import draw_outline
 from ascicle.picture.point import Point, fill_cell
 from ascicle.picture.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop, Box, Polygon, Shape, StraightShape
+from ascicle.things.shapes import Backdrop, Box, Shape, StraightShape
 from ascicle.things.sprite import Sprite
 from ascicle.things.stars import Stars
 
@@ -112,27 +112,34 @@ def draw_shape(shape, place, view):
     if is_gone:
         return {}
 
-    visible_width = max(width, view.smallest_size)
-    visible_height = max(height, view.smallest_size)
     shape = shape.mirrored() if place.flipped else shape
-    colours = find_colours(shape.colour)
+    width = max(width, view.smallest_size)
+    height = max(height, view.smallest_size)
     is_evenly_lit = shape.flat and not shape.grain
-    even_point = shade_point(1, shape, 0, 0, colours)
-    if is_evenly_lit and isinstance(shape, Box):
-        return dict.fromkeys(view.spots_in_box(place, visible_width, visible_height), even_point)
-    if is_evenly_lit and isinstance(shape, Polygon):
-        return dict.fromkeys(view.spots_in_polygon(shape, place, visible_width, visible_height), even_point)
+    if is_evenly_lit and isinstance(shape, StraightShape):
+        return fill_evenly(shape, place, width, height, view)
+    return shade_every_point(shape, place, width, height, view)
 
+
+def fill_evenly(shape, place, width, height, view):
+    if isinstance(shape, Box):
+        spots = view.spots_in_box(place, width, height)
+    else:
+        spots = view.spots_in_polygon(shape, place, width, height)
+    return dict.fromkeys(spots, shade_point(1, shape, 0, 0, find_colours(shape.colour)))
+
+
+def shade_every_point(shape, place, width, height, view):
+    own_width, own_height = shape.size()
+    colours = find_colours(shape.colour)
     points = {}
-    for spot, x, y in view.points_around(place, visible_width, visible_height):
-        own_x = x * own_width / visible_width
-        own_y = y * own_height / visible_height
+    for spot, x, y in view.points_around(place, width, height):
+        own_x = x * own_width / width
+        own_y = y * own_height / height
         light = shape.light_at(own_x, own_y)
-        is_dark = light <= 0
-        if is_dark:
-            continue
-        is_even = is_evenly_lit and light == 1
-        points[spot] = even_point if is_even else shade_point(light, shape, own_x, own_y, colours)
+        is_lit = light > 0
+        if is_lit:
+            points[spot] = shade_point(light, shape, own_x, own_y, colours)
     return points
 
 

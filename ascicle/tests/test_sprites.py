@@ -72,6 +72,12 @@ class SpriteTest(unittest.TestCase):
     def test_nothing_is_drawn_without_height(self):
         self.assertEqual(print_things(Sprite(LARGE, y=50, height=0)).strip(), "")
 
+    def test_a_list_of_drawings_without_a_star_is_explained(self):
+        with self.assertRaisesRegex(TypeError, r"Sprite\(\*drawings\)"):
+            Sprite(["><>", LARGE])
+        with self.assertRaisesRegex(TypeError, "Sprite needs"):
+            Sprite(None)
+
     def test_a_sprite_without_letters_is_explained(self):
         for versions in ([], [""], ["  \n "]):
             with self.subTest(versions=versions), self.assertRaisesRegex(ValueError, "Sprite needs"):

@@ -228,7 +228,8 @@ class GlowTest(unittest.TestCase):
     def test_every_shape_can_glow(self):
         square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
         drawn = Drawn(lambda x, y: 0.5, y=50, width=20, height=20, glow=20)
-        for shape in (Ball(y=50, glow=20), Box(y=50, glow=20), Ring(y=50, glow=20), Polygon(square, y=50, glow=20), drawn):
+        polygon = Polygon(square, y=50, glow=20)
+        for shape in (Ball(y=50, glow=20), Box(y=50, glow=20), Ring(y=50, glow=20), polygon, drawn):
             self.assertNotEqual(print_things(shape).split("\n")[12][47], " ")
 
 

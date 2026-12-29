@@ -59,8 +59,9 @@ def save_picture(text, wishes):
         page = Path(folder) / "scene.html"
         page.write_text(make_page(text, wishes))
         picture = f"--screenshot={Path(wishes.picture).resolve()}"
-        options = ["--headless", "--disable-gpu", "--force-device-scale-factor=2", "--hide-scrollbars", f"--user-data-dir={folder}/chrome"]
-        subprocess.run([CHROME, *options, size, picture, page.as_uri()], capture_output=True, check=True)
+        options = ["--headless", "--disable-gpu", "--force-device-scale-factor=2", "--hide-scrollbars"]
+        own_profile = f"--user-data-dir={folder}/chrome"
+        subprocess.run([CHROME, *options, own_profile, size, picture, page.as_uri()], capture_output=True, check=True)
 
 
 def make_page(text, wishes):
@@ -68,7 +69,8 @@ def make_page(text, wishes):
     font_size = wishes.letter_width * 1.66
     style = f"""
         body {{ margin: 0; background: #16181b }}
-        div {{ display: flex; height: {height}px; white-space: pre; font: 500 {font_size}px/{height}px "JetBrains Mono", Menlo }}
+        div {{ display: flex; height: {height}px; white-space: pre }}
+        div {{ font: 500 {font_size}px/{height}px "JetBrains Mono", Menlo }}
         b {{ height: {height}px; font-weight: 500 }}
     """
     lines = []

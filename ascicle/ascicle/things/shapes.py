@@ -3,8 +3,9 @@ import math
 
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, light_from
+from ascicle.picture.point import SMOOTH_LETTERS
+from ascicle.things.corners import find_polygon_size, is_inside
 from ascicle.things.mistakes import check_letters, check_polygon
-from ascicle.things.outline import find_polygon_size, is_inside
 from ascicle.things.thing import Thing, find_place
 
 
@@ -33,7 +34,7 @@ class Shape(Thing):
         glow=0,
         grain=0,
         lit_by=None,
-        letters=".:-=+*#%@",
+        letters=SMOOTH_LETTERS,
         layer=0,
     ):
         check_colour(colour)

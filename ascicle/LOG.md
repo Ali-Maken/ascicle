@@ -16,6 +16,13 @@ Starts as its own spec, once 2D passes all of these:
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
 
+## Code quality check
+
+- Found: `Sprite(drawings)` without the `*` gave a puzzling Python error. Improved: it now says to write `Sprite(*drawings)`.
+- Two files had each other's name. `picture/outline.py` now draws outlines, and `things/corners.py` holds the maths of polygons.
+- Drawing a shape was one long function with three jobs. It is now three short ones.
+- Every scene stayed the same, letter for letter, at three sizes, and just as fast.
+
 ## Task 16c: The aquarium and solar system in letters
 
 - Big fish: scales, stripes, fins and an eye, as four sprites in two sizes. Plants: leaves on a stem. Sand and nearer hills, the sun and the planets: their own `letters`. Nothing changed place or size.
