@@ -76,6 +76,6 @@ Every scene: `main.py` tells the story, every file is under 100 lines, only `asc
 
 ## Phase 5: Final check
 
-- [ ] 19 A fresh judge checks the whole framework, and its findings are fixed. The judge also checks the three rules in `SPEC.md`, "What Belongs in the Framework": no scene code inside, tools instead of finished results, a small `Thing`
-- [ ] 20 Every success criterion in `SPEC.md` is checked and reported
+- [x] 19 A fresh judge checks the whole framework, and its findings are fixed. The judge also checks the three rules in `SPEC.md`, "What Belongs in the Framework": no scene code inside, tools instead of finished results, a small `Thing`
+- [x] 20 Every success criterion in `SPEC.md` is checked and reported
 - [ ] You make a small scene of your own using only the guide

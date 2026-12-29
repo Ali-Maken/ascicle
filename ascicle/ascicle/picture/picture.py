@@ -81,7 +81,8 @@ def paint_night():
 
 def find_cells(picture):
     points = list(picture.values())
-    return map(blend_into_cell, points[::3], points[1::3], points[2::3])
+    tops, middles, bottoms = points[::3], points[1::3], points[2::3]
+    return map(blend_into_cell, tops, middles, bottoms)
 
 
 @lru_cache(maxsize=100_000)

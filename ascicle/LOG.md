@@ -4,7 +4,7 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Next
 
-- The final judge, and every success criterion in `SPEC.md`.
+- A beginner makes a small scene of their own, using only the guide.
 - Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
 
@@ -15,6 +15,18 @@ Starts as its own spec, once 2D passes all of these:
 - All seven scenes work, and the last ones needed few or no framework changes.
 - A fresh judge finds no serious bugs.
 - A beginner makes their own scene using only the guide.
+
+## Task 19: The final judge
+
+- A fresh judge read everything and tried to break it. All three rules pass. The verdict: not ready for a beginner until one serious bug and the silent mistakes are fixed.
+- Serious, fixed: a click function that adds another click function froze the scene.
+- Fixed: two quick clicks on a thing that removes itself, and a thing that still belonged to its old group after it was taken out.
+- Now explained in a plain sentence: the same thing added twice, a group inside itself, wrong colours such as `(255, 0, 0)`, emoji, a `Drawn` function without `return`, a range where one number is needed, one drawing where a list is needed, and 0 for `seconds` or `loop`.
+- Now simply works: `Text(5)`, corner points as lists, and `scale = 0` to hide anything.
+- Guide: a lamp you can switch, how to hide and stop things, what lies behind what, which settings a `Sprite` takes, and honest words about how wide 300 is. The window and fish recipes now follow the guide's own advice.
+- Found while fixing: a drawing of one row looks doubled when it is stretched over two.
+- Left as it is: changing a colour list in place is not noticed. Give the thing a new list instead. Copying every list in every frame would slow all scenes down.
+- Idea for the judge: a see-through shape, for beams of light and glass.
 
 ## Tasks 17 and 18: The train and the autumn day
 

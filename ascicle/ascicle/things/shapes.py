@@ -153,7 +153,7 @@ class Polygon(StraightShape):
     def __init__(self, points, **settings):
         check_polygon(points, settings)
         super().__init__(**settings)
-        self.points = tuple(points)
+        self.points = tuple((x, y) for x, y in points)
 
     def find_size(self):
         return find_polygon_size(tuple(self.points))

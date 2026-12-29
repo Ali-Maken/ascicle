@@ -15,4 +15,6 @@ class Canvas(Group):
         self.add(Text(text, x, y, colour))
 
     def clear(self):
+        for thing in self.things:
+            thing.group = None
         self.things = []

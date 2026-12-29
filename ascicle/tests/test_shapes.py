@@ -411,3 +411,10 @@ class LettersTest(unittest.TestCase):
         plain = print_things(Ball(y=50, width=80, height=80))
         with_usual_letters = print_things(Ball(y=50, width=80, height=80, letters=".:-=+*#%@"))
         self.assertEqual(plain, with_usual_letters)
+
+
+class PointsTest(unittest.TestCase):
+    def test_points_may_be_lists(self):
+        with_lists = Polygon([[-20, 10], [0, -15], [20, 10]], y=50)
+        with_pairs = Polygon([(-20, 10), (0, -15), (20, 10)], y=50)
+        self.assertEqual(print_things(with_lists), print_things(with_pairs))

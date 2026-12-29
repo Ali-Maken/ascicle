@@ -59,6 +59,21 @@ class TextTest(unittest.TestCase):
         self.assertIn("BUS", line)
         self.assertLess(line.index("BUS"), 40)
 
+    def test_a_number_is_written_as_text(self):
+        sign = Text(5, y=50)
+        self.assertEqual("".join(print_things(sign)).strip(), "5")
+        sign.text = 42
+        self.assertEqual("".join(print_things(sign)).strip(), "42")
+
+    def test_scale_zero_hides_everything(self):
+        group = Group(y=50, scale=0)
+        group.add(Text("HELLO"), Ball(), Particles(pushed_by_mouse=True))
+        scene = make_scene()
+        scene.add(group)
+        scene.mouse.follow([(0, 50), (5, 50)])
+        scene.move(1 / 15)
+        self.assertEqual(scene.to_text().strip(), "")
+
     def test_text_beyond_the_edge_is_cut_off(self):
         scene = make_scene()
         scene.add(Text("HELLO", x=scene.left - 30, y=50))

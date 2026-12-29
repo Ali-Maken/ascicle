@@ -8,8 +8,9 @@ from ascicle.picture.outline import draw_outline
 from ascicle.picture.point import SMOOTH_LETTERS, Point, fill_cell
 from ascicle.picture.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
+from ascicle.things.mistakes import check_light
 from ascicle.things.particles import Particles
-from ascicle.things.shapes import Backdrop, Box, Shape, StraightShape
+from ascicle.things.shapes import Backdrop, Box, Drawn, Shape, StraightShape
 from ascicle.things.sprite import Sprite
 from ascicle.things.stars import Stars
 
@@ -139,11 +140,14 @@ def fill_evenly(shape, place, width, height, view):
 def shade_every_point(shape, place, width, height, view):
     own_width, own_height = shape.find_size()
     colours = find_colours(shape.colour)
+    is_made_by_the_user = isinstance(shape, Drawn)
     points = {}
     for spot, x, y in view.points_around(place, width, height):
         own_x = x * own_width / width
         own_y = y * own_height / height
         light = shape.light_at(own_x, own_y)
+        if is_made_by_the_user:
+            check_light(light)
         is_lit = light > 0
         if is_lit:
             points[spot] = shade_point(light, shape, own_x, own_y, colours)

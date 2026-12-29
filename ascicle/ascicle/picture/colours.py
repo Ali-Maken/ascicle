@@ -58,6 +58,16 @@ def check_colour(colour):
     if is_unknown_name:
         raise ValueError(f'There is no colour called "{colour}". {suggest_colour(colour)}')
 
+    is_usable = isinstance(colour, str) or is_list_of_terminal_numbers(colour)
+    if not is_usable:
+        example = '"red" or [52, 124, 203]'
+        raise ValueError(f"A colour is a name or a list of numbers from 16 to 255, such as {example}, not {colour!r}.")
+
+
+def is_list_of_terminal_numbers(colour):
+    is_filled_list = isinstance(colour, list) and len(colour) > 0
+    return is_filled_list and all(isinstance(number, int) and 16 <= number <= 255 for number in colour)
+
 
 def suggest_colour(colour):
     similar_names = difflib.get_close_matches(colour, NAMED_COLOURS, n=1, cutoff=0.5)

@@ -7,7 +7,7 @@ from ascicle.picture.picture import draw_changed_things, find_front_thing, pictu
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
 from ascicle.terminal.screen import check_terminal, full_screen, measure_window, read_input, show_on_screen
-from ascicle.things.mistakes import check_is_inside, check_thing
+from ascicle.things.mistakes import check_is_inside, check_is_new, check_not_zero, check_thing
 from ascicle.things.particles import Particles
 from ascicle.things.thing import Place, Thing, find_visible_things, find_with_groups
 
@@ -35,6 +35,7 @@ class Scene:
     def add(self, *things):
         for thing in things:
             check_thing(thing, Thing)
+            check_is_new(thing, self.things)
             self.things.append(thing)
 
     def remove(self, thing):
@@ -46,6 +47,7 @@ class Scene:
         thing.y = come_back_inside(thing.y, self.top - margin, self.bottom + margin)
 
     def wave(self, seconds=2, delay=0):
+        check_not_zero("seconds", seconds)
         return math.sin((self.time - delay) / seconds * 2 * math.pi)
 
     def play(self):
@@ -97,7 +99,9 @@ class Scene:
 
     def find_things_at(self, x, y):
         front_thing = find_front_thing(self.drawings, self.view, x, y)
-        return find_with_groups(front_thing)
+        things = find_with_groups(front_thing)
+        is_still_in_scene = things and things[-1] in self.things
+        return things if is_still_in_scene else []
 
     def click_things(self):
         clicks = self.mouse.clicks

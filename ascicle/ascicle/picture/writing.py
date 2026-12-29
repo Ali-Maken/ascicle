@@ -1,9 +1,12 @@
 from ascicle.picture.colours import find_colours
 from ascicle.picture.point import Point, fill_cell
+from ascicle.things.mistakes import check_letter_width, check_sprite
 
 
 def draw_text(text, place, view):
-    lines = text.text.split("\n")
+    words = str(text.text)
+    check_letter_width(words)
+    lines = words.split("\n")
     longest_line = max(len(line) for line in lines)
     first_row = view.row_of(place.y) - (len(lines) - 1) // 2
     first_column = view.column_of(place.x) - longest_line // 2
@@ -15,6 +18,7 @@ def draw_text(text, place, view):
 
 
 def draw_sprite(sprite, place, view):
+    check_sprite(sprite.versions)
     height = sprite.height * place.scale * view.rows_per_unit
     is_gone = height <= 0
     if is_gone:

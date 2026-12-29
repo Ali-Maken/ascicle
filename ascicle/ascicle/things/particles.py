@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 
 from ascicle.picture.colours import check_colour
 from ascicle.picture.light import fade_towards_edge
-from ascicle.things.mistakes import check_letters, check_range
+from ascicle.things.mistakes import check_letters, check_range, check_single_numbers
 from ascicle.things.thing import Thing
 
 
@@ -50,6 +50,8 @@ class Particles(Thing):
         check_range("speed_x", speed_x)
         check_range("speed_y", speed_y)
         check_range("size", size)
+        check_single_numbers(width=width, height=height, per_second=per_second)
+        check_single_numbers(gravity=gravity, sway=sway, growth=growth, thickness=thickness)
         super().__init__(x, y, layer)
         self.width = width
         self.height = height

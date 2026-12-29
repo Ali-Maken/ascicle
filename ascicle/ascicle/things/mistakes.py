@@ -1,4 +1,6 @@
 import inspect
+import unicodedata
+from functools import lru_cache
 
 
 def check_thing(thing, thing_type):
@@ -9,6 +11,17 @@ def check_thing(thing, thing_type):
     if inspect.isclass(thing):
         raise TypeError(f"add() needs a thing. Write {thing.__name__}() with brackets, not {thing.__name__}.")
     raise TypeError(f"add() needs a thing, such as Ball() or Box(), not {thing!r}.")
+
+
+def check_is_new(thing, things=()):
+    is_already_there = thing.group or thing in things
+    if is_already_there:
+        raise ValueError("add() was given something that is already in the scene or a group. Make a new one each time.")
+
+
+def check_is_not_around(thing, groups_around):
+    if thing in groups_around:
+        raise ValueError("A group cannot be put inside itself.")
 
 
 def check_is_inside(thing, things):
@@ -31,13 +44,43 @@ def check_range(name, value):
         raise ValueError(f"{name}={value} is backwards. Write the smaller number first: {value[::-1]}.")
 
 
+def check_single_numbers(**settings):
+    for name, value in settings.items():
+        is_range = isinstance(value, (tuple, list))
+        if is_range:
+            raise TypeError(f"{name} takes one number, not a range such as {value}.")
+
+
+def check_not_zero(name, value):
+    if value == 0:
+        raise ValueError(f"{name} cannot be 0.")
+
+
+def check_light(light):
+    if light is None:
+        raise TypeError("The function you gave to Drawn returned nothing for a point. Does it always end with return?")
+
+
+@lru_cache(maxsize=10_000)
+def check_letter_width(text):
+    for letter in text:
+        is_wide = unicodedata.east_asian_width(letter) in "WF"
+        is_joined_to_the_last = unicodedata.category(letter) in ("Mn", "Me", "Cf")
+        if is_wide or is_joined_to_the_last:
+            raise ValueError(f"Every letter must be one letter wide, so emoji do not fit: {text!r}.")
+
+
 def check_letters(letters):
     is_usable = isinstance(letters, str) and letters
     if not is_usable:
         raise ValueError(f'letters needs text from dark to bright, such as letters=".:x%#", not {letters!r}.')
+    check_letter_width(letters)
 
 
 def check_sprite(versions):
+    if isinstance(versions, str):
+        raise TypeError("versions needs a list, also for one drawing: bird.versions = [drawing].")
+
     is_list = any(isinstance(version, (list, tuple)) for version in versions)
     if is_list:
         raise TypeError("Put a star before a list of drawings: Sprite(*drawings), not Sprite(drawings).")
@@ -49,6 +92,8 @@ def check_sprite(versions):
     has_letters = versions and all(version.strip() for version in versions)
     if not has_letters:
         raise ValueError('A Sprite needs a drawing made of letters, such as Sprite("><>", height=5).')
+    for version in versions:
+        check_letter_width(version)
 
 
 def check_polygon(points, settings):

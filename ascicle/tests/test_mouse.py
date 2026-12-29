@@ -214,3 +214,61 @@ class WayToTest(unittest.TestCase):
 
     def test_never_freezes_a_thing_right_under_the_mouse(self):
         self.assertEqual(self.make_mouse_at(40, 50).way_to(Ball(x=40, y=50)), (1, 0))
+
+
+class ChangingWhileClickingTest(unittest.TestCase):
+    def show(self, *things):
+        scene = make_scene()
+        scene.add(*things)
+        scene.to_text()
+        return scene
+
+    def click_in_the_middle(self, scene, times=1):
+        scene.mouse.read(f"\033[<0;{MIDDLE}M" * times, scene.view)
+        scene.move(1 / 15)
+
+    def test_a_click_that_adds_another_click_ends(self):
+        clicks = []
+
+        def click_again_later(ball, scene):
+            clicks.append(ball)
+            self.assertLess(len(clicks), 10)
+            ball.on_click(click_again_later)
+
+        ball = Ball(y=50, width=40, height=40)
+        ball.on_click(click_again_later)
+        self.click_in_the_middle(self.show(ball))
+        self.assertEqual(len(clicks), 1)
+
+    def test_a_movement_that_adds_a_movement_ends(self):
+        moves = []
+
+        def move_again_later(ball, scene):
+            moves.append(ball)
+            self.assertLess(len(moves), 10)
+            ball.every_frame(move_again_later)
+
+        ball = Ball(y=50)
+        ball.every_frame(move_again_later)
+        self.show(ball).move(1 / 15)
+        self.assertEqual(len(moves), 1)
+
+    def test_two_quick_clicks_remove_a_thing_once(self):
+        ball = Ball(y=50, width=40, height=40)
+        ball.on_click(lambda ball, scene: scene.remove(ball))
+        scene = self.show(ball)
+        self.click_in_the_middle(scene, times=2)
+        self.assertEqual(scene.things, [])
+
+    def test_a_thing_taken_out_of_its_group_no_longer_clicks_it(self):
+        clicked = []
+        group = Group(x=30, y=20)
+        ball = Ball(y=50, width=40, height=40)
+        group.add(ball)
+        group.on_click(lambda group, scene: clicked.append("group"))
+        ball.on_click(lambda ball, scene: clicked.append("ball"))
+        group.remove(ball)
+        scene = self.show(group, ball)
+        self.click_in_the_middle(scene)
+        self.assertEqual(clicked, ["ball"])
+        self.assertTrue(scene.mouse.is_near(ball, distance=5))

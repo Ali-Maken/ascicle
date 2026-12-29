@@ -1,6 +1,12 @@
 from dataclasses import dataclass
 
-from ascicle.things.mistakes import check_function, check_is_inside, check_thing
+from ascicle.things.mistakes import (
+    check_function,
+    check_is_inside,
+    check_is_new,
+    check_is_not_around,
+    check_thing,
+)
 
 
 class Thing:
@@ -24,11 +30,11 @@ class Thing:
         self.click_functions.append(function)
 
     def move(self, scene):
-        for function in self.movements:
+        for function in list(self.movements):
             function(self, scene)
 
     def click(self, scene):
-        for function in self.click_functions:
+        for function in list(self.click_functions):
             function(self, scene)
 
 
@@ -41,12 +47,15 @@ class Group(Thing):
     def add(self, *things):
         for thing in things:
             check_thing(thing, Thing)
+            check_is_new(thing)
+            check_is_not_around(thing, find_with_groups(self))
             thing.group = self
             self.things.append(thing)
 
     def remove(self, thing):
         check_is_inside(thing, self.things)
         self.things.remove(thing)
+        thing.group = None
 
     def move(self, scene):
         super().move(scene)
@@ -67,9 +76,10 @@ def find_visible_things(things, outer_place):
     for thing in sorted(things, key=lambda thing: thing.layer):
         place = place_inside(thing, outer_place)
         is_group = isinstance(thing, Group)
+        is_visible = place.scale > 0
         if is_group:
             visible_things += find_visible_things(thing.things, place)
-        else:
+        elif is_visible:
             visible_things.append((thing, place))
     return visible_things
 

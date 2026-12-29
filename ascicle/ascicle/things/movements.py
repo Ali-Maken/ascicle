@@ -1,7 +1,10 @@
 import math
 
+from ascicle.things.mistakes import check_not_zero
+
 
 def slide(thing, speed, loop=300):
+    check_not_zero("loop", loop)
     thing.speed = speed
 
     def slide_and_come_back(thing, scene):
@@ -12,6 +15,7 @@ def slide(thing, speed, loop=300):
 
 
 def orbit(thing, around, width, height, seconds, start=0):
+    check_not_zero("seconds", seconds)
     usual_scale = thing.scale
     thing.way_round = start
 

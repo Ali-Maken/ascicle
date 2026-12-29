@@ -26,8 +26,10 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 - `x=0` is the middle. `y=0` is the top, `y=50` the middle and `y=100` the bottom.
 - `scene.left`, `scene.right`, `scene.top` and `scene.bottom` are the real edges of your window. A wide window shows about -85 to 85.
 - `x` and `y` are always the centre of a thing.
-- A higher `layer` is in front. On the same layer, the thing added last is in front.
+- A higher `layer` is in front. On the same layer, the thing added last is in front. Inside a group, `layer` only sorts the parts of that group.
+- `ball.scale = 0` hides a thing and `ball.scale = 1` brings it back. Something in an `orbit` sets its own `scale`, so use `scene.remove(moon)` there.
 - Whatever you leave empty stays black.
+- Shapes hide what is behind them. Only `glow` and particles let it shine through. To keep the stars in front of a beam of light, give the beam `layer=-99.5`: `Stars` are on -99 and `Backdrop` on -100.
 
 ## Shapes
 
@@ -38,7 +40,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `Ball`, `Box` | `width`, `height` |
 | `Ring` | `width`, `height`, `thickness` (at least 2 looks best) |
 | `Polygon` | corner points around its own centre: `Polygon([(-20, 10), (0, -15), (20, 10)], y=50)` |
-| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big, and spaces are see-through. Change the words with `sign.text = "CLOSED"`. Text stays readable in a flipped group |
+| `Text` | the words: `Text("OPEN", y=20)`. Write downwards with `"O\nP\nE\nN"`. Letters are always one character big, and spaces are see-through. Emoji do not fit, because they are two wide. Change the words with `sign.text = "CLOSED"`. Text stays readable in a flipped group |
 | `Sprite` | a drawing you type: `Sprite("><>", y=50, height=5)`. It keeps its size however small the letters are, and turns around in a flipped group |
 
 `Ball`, `Box`, `Ring`, `Polygon` and `Drawn` share these settings:
@@ -55,7 +57,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `letters` | Your own letters from dark to bright, for rough things, see below |
 | `outline` | A colour for a line around it: `outline="haze"`. Only for `Box` and `Polygon`, best on big, flat ones |
 
-`Backdrop` also takes `brightness` (0.35 if you leave it out) and `layer`. `Stars` and `Text` also take `colour` and `layer`.
+`Backdrop` also takes `brightness` (0.35 if you leave it out) and `layer`. `Stars` and `Text` also take `colour` and `layer`. `Sprite` takes `x`, `y`, `layer`, `scale`, `height`, `colour`, `brightness` and `flat`.
 
 ## Colour and brightness
 
@@ -90,7 +92,7 @@ Less space between the rows makes it look even more solid. This opens a scene in
 open -na Ghostty --args --window-save-state=never --maximize=true --font-size=8 --adjust-cell-height=-25% -e "$(which python)" "$PWD/main.py"
 ```
 
-Make wide things such as water wider than any window, with `width=300`. A width worked out from `scene.right` stays as it was at the start.
+Make wide things such as water 300 wide. That fills every normal window, up to three times as wide as it is tall. For a low, wide strip of a window, take more. A width worked out from `scene.right` stays as it was at the start.
 
 ## Letters that look like the material
 
@@ -151,11 +153,11 @@ scene.play()
 ```
 
 - `scene.seconds` is the time since the last frame. `scene.time` is the time since the start.
-- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill any window. For a few things that should come back sooner, `loop=220` is just wider than most windows. Change `house.speed` whenever you like.
+- `slide(house, speed=-10)` slides for ever and comes back on the other side. Place a row from -150 to 150 to fill every normal window. `house.speed = 0` stops it. For a few things that should come back sooner, `loop=220` is just wider than most windows. Change `house.speed` whenever you like.
 - `scene.pace = 0.5` halves the speed of particles and of everything that slides or orbits, and 0 stops it.
 - `scene.wave(seconds=4)` goes smoothly from -1 to 1 and back, for ever. Use it for anything that sways, floats or breathes: `boat.y = 50 + 2 * scene.wave(seconds=4)`. `delay=1` lags a second behind, so a plant bends from the bottom up.
 - `scene.wrap_around(ball, margin=10)` brings a thing back on the other side once it has left the screen, sideways or up and down.
-- `orbit(earth, around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way.
+- `orbit(earth, around=sun, width=100, height=30, seconds=20)` circles another thing, passing in front and behind. `start=0` begins on the right, `0.25` in front, `0.5` on the left and `0.75` behind. Negative `seconds` circles the other way. It counts with the `x` and `y` of the thing in the middle, so put both straight into the scene, or both into the same group.
 - `slide` and `orbit` are ready-made movements: `from ascicle import orbit, slide`. Make your own the same way, with `every_frame`.
 - `scene.add(sun, earth, moon)` adds several things at once. `scene.remove(ball)` takes one away.
 - A thing can carry your own numbers: write `ball.speed = 20`, then use `ball.speed` in your function.
@@ -236,7 +238,7 @@ scene.play()
 | `pushed_by_mouse` | `False` | `True` lets the mouse blow them around |
 | `letters` | none | Your own letters from dark to bright, such as `letters=".:coeO08"` for smoke |
 
-`(5, 8)` means each particle picks its own value between 5 and 8.
+`lifetime`, `speed_x`, `speed_y` and `size` also take a range: with `(5, 8)`, each particle picks its own value between 5 and 8.
 
 Particles make what is behind them brighter, like steam or snow. With `letters`, a thick cloud hides what is behind it, like the smoke of a train.
 
@@ -273,12 +275,34 @@ scene.play()
 
 ## Recipes
 
+**A lamp you can switch on and off**
+
+```python
+from ascicle import Ball, Scene
+
+
+def switch(lamp, scene):
+    lamp.is_on = not lamp.is_on
+    lamp.colour = "yellow" if lamp.is_on else "dark grey"
+    lamp.glow = 20 if lamp.is_on else 0
+
+
+scene = Scene()
+lamp = Ball(y=50, width=20, height=20, colour="dark grey")
+lamp.is_on = False
+lamp.on_click(switch)
+scene.add(lamp)
+scene.play()
+```
+
+Call `on_click` once for each thing. Calling it again adds a second function instead of replacing the first.
+
 **A building with lit windows**
 
 ```python
 import random
 
-from ascicle import Backdrop, Box, Group, Scene, Text
+from ascicle import Backdrop, Box, Group, Scene
 
 
 def make_building(x, height):
@@ -291,7 +315,7 @@ def make_building(x, height):
 
 
 def make_window(x, y):
-    return Text("▪", x=x, y=y, colour=random.choice(["yellow", "cream", "midnight blue"]))
+    return Box(x=x, y=y, width=1.2, height=2, colour=random.choice(["yellow", "cream", "midnight blue"]), flat=True)
 
 
 scene = Scene()
@@ -355,7 +379,20 @@ Far rows move slowly and near rows quickly, which makes a flat picture look deep
 **Something that shies away from the mouse**
 
 ```python
-from ascicle import Backdrop, Scene, Text
+from ascicle import Backdrop, Group, Scene, Sprite
+
+drawing = r"""
+|\ .d88b.
+|888888(o)>
+|/ 'Y88P'
+"""
+
+
+def make_fish(x):
+    fish = Group(x=x, y=50)
+    fish.add(Sprite(drawing, height=7, colour="orange"))
+    fish.every_frame(swim_away)
+    return fish
 
 
 def swim_away(fish, scene):
@@ -364,15 +401,13 @@ def swim_away(fish, scene):
         away_x, away_y = scene.mouse.way_to(fish)
         fish.x += 30 * away_x * scene.seconds
         fish.y += 30 * away_y * scene.seconds
-        fish.text = "><>" if away_x > 0 else "<><"
+        fish.flipped = away_x < 0
 
 
 scene = Scene()
 scene.add(Backdrop(top="teal", bottom="midnight blue"))
-for x in range(-60, 61, 20):
-    fish = Text("><>", x=x, y=50, colour="orange")
-    fish.every_frame(swim_away)
-    scene.add(fish)
+for x in range(-60, 61, 30):
+    scene.add(make_fish(x))
 scene.play()
 ```
 

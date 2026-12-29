@@ -2,8 +2,8 @@ import subprocess
 import sys
 import unittest
 
-from ascicle import Ball, Box, Group, Particles, Polygon
-from tests.helpers import make_scene
+from ascicle import Ball, Box, Canvas, Drawn, Group, Particles, Polygon, Sprite, Text, orbit, slide
+from tests.helpers import make_scene, print_things
 
 
 class MistakeTest(unittest.TestCase):
@@ -72,6 +72,58 @@ scene.play()
         for letters in ("", [".", "#"]):
             with self.subTest(letters=letters), self.assertRaisesRegex(ValueError, "from dark to bright"):
                 Ball(letters=letters)
+
+    def test_colours_that_are_not_terminal_numbers(self):
+        for colour in ((255, 0, 0), [], [300], [0, 100], ["red", "blue"], None):
+            with self.subTest(colour=colour):
+                self.assert_explained(lambda: Ball(colour=colour), "from 16 to 255")
+
+    def test_adding_the_same_thing_twice(self):
+        scene, group, ball = make_scene(), Group(), Ball()
+        scene.add(ball)
+        self.assert_explained(lambda: scene.add(ball), "already")
+        part = Box()
+        group.add(part)
+        self.assert_explained(lambda: group.add(part), "already")
+        self.assert_explained(lambda: scene.add(part), "already")
+
+    def test_a_removed_thing_can_be_added_again(self):
+        scene, group, canvas, ball = make_scene(), Group(), Canvas(), Ball()
+        group.add(ball)
+        group.remove(ball)
+        canvas.add(ball)
+        canvas.clear()
+        scene.add(ball)
+        scene.remove(ball)
+        scene.add(ball)
+        self.assertEqual(scene.things, [ball])
+
+    def test_a_group_inside_itself(self):
+        outer, inner = Group(), Group()
+        outer.add(inner)
+        self.assert_explained(lambda: outer.add(outer), "inside itself")
+        self.assert_explained(lambda: inner.add(outer), "inside itself")
+
+    def test_a_drawn_function_without_return(self):
+        self.assert_explained(lambda: print_things(Drawn(lambda x, y: None, y=50)), "return")
+
+    def test_a_range_where_one_number_is_needed(self):
+        self.assert_explained(lambda: Particles(sway=(1, 3)), "sway", "one number")
+
+    def test_one_drawing_instead_of_a_list_of_versions(self):
+        bird = Sprite("-v-", y=50)
+        bird.versions = "-v-"
+        self.assert_explained(lambda: print_things(bird), "[drawing]")
+
+    def test_zero_where_it_makes_no_sense(self):
+        self.assert_explained(lambda: orbit(Ball(), around=Ball(), width=10, height=10, seconds=0), "seconds")
+        self.assert_explained(lambda: slide(Ball(), speed=5, loop=0), "loop")
+        self.assert_explained(lambda: make_scene().wave(seconds=0), "seconds")
+
+    def test_letters_that_are_two_wide(self):
+        self.assert_explained(lambda: print_things(Text("a 🚀", y=50)), "🚀", "one letter wide")
+        self.assert_explained(lambda: Sprite("🚀"), "one letter wide")
+        self.assert_explained(lambda: Ball(letters=".🚀"), "one letter wide")
 
     def test_playing_without_a_terminal_is_explained(self):
         code = "from ascicle import Scene; Scene().play()"
