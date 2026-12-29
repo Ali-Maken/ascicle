@@ -110,6 +110,26 @@ scene.play()
     def test_a_range_where_one_number_is_needed(self):
         self.assert_explained(lambda: Particles(sway=(1, 3)), "sway", "one number")
 
+    def test_a_range_without_exactly_two_numbers(self):
+        for lifetime in ((3,), (3, 4, 5), ()):
+            with self.subTest(lifetime=lifetime):
+                self.assert_explained(lambda: Particles(lifetime=lifetime), "lifetime", "two numbers")
+
+    def test_a_wrong_range_while_playing(self):
+        snow = Particles(y=50)
+        snow.speed_x = (3, 4, 5)
+        scene = make_scene()
+        scene.add(snow)
+        self.assert_explained(lambda: scene.move(1), "speed_x", "two numbers")
+
+    def test_no_letters_while_playing(self):
+        for thing in (Ball(y=50), Particles(y=50)):
+            thing.letters = ""
+            scene = make_scene()
+            scene.add(thing)
+            with self.subTest(thing=thing):
+                self.assert_explained(scene.rehearse, "from dark to bright")
+
     def test_one_drawing_instead_of_a_list_of_versions(self):
         bird = Sprite("-v-", y=50)
         bird.versions = "-v-"

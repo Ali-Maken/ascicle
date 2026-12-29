@@ -44,12 +44,6 @@ class Particles(Thing):
         letters=None,
     ):
         check_colour(colour)
-        if letters is not None:
-            check_letters(letters)
-        check_range("lifetime", lifetime)
-        check_range("speed_x", speed_x)
-        check_range("speed_y", speed_y)
-        check_range("size", size)
         check_single_numbers(width=width, height=height, per_second=per_second)
         check_single_numbers(gravity=gravity, sway=sway, growth=growth, thickness=thickness)
         super().__init__(x, y, layer)
@@ -70,8 +64,10 @@ class Particles(Thing):
         self.alive = []
         self.births_due = 0
         self.is_flowing = False
+        check_letters_and_ranges(self)
 
     def flow(self, place, seconds, mouse_path):
+        check_letters_and_ranges(self)
         if not self.is_flowing:
             self.fill_with_earlier_particles(place)
         self.give_birth(place, seconds)
@@ -91,6 +87,15 @@ class Particles(Thing):
         births = int(self.births_due)
         self.births_due -= births
         self.alive = self.alive + [new_particle(self, place) for _ in range(births)]
+
+
+def check_letters_and_ranges(particles):
+    if particles.letters is not None:
+        check_letters(particles.letters)
+    check_range("lifetime", particles.lifetime)
+    check_range("speed_x", particles.speed_x)
+    check_range("speed_y", particles.speed_y)
+    check_range("size", particles.size)
 
 
 def new_particle(source, place):

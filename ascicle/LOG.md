@@ -8,13 +8,14 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - Ideas: one number to view a whole scene from farther away, a ring that passes behind its planet, stripes and spots.
 - A faint line shows above some bright edges against the sky.
 
-## Later: 3D
+## Later, maybe: 3D
 
-Starts as its own spec, once 2D passes all of these:
+- The user decided on 2026-12-29 not to do 3D now. Nothing was built. The spec, plan and trials are kept in `tasks/drafts/3d`.
 
-- All seven scenes work, and the last ones needed few or no framework changes.
-- A fresh judge finds no serious bugs.
-- A beginner makes their own scene using only the guide.
+## Two small fixes and a comparison tool
+
+- Found: `lifetime=(3, 4, 5)`, and empty `letters` while playing, gave puzzling errors. Improved: each gets a plain sentence.
+- Found: the script that compares scenes was lost with its temporary folder. Improved: `python -m tests.compare_scenes` is part of the tests, and takes 8 seconds.
 
 ## Task 19: The final judge
 

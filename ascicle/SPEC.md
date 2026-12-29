@@ -186,6 +186,7 @@ Print one frame:    python ../city/main.py --frame 30
 Play one part:      python models/cruiser.py
 Run all tests:      mise exec -- python -m unittest discover tests
 Measure speed:      mise exec -- python -m tests.measure_speed
+Compare scenes:     mise exec -- python -m tests.compare_scenes
 Take a picture:     mise exec -- python -m tests.take_picture ../city/main.py city.png
 ```
 
@@ -282,7 +283,7 @@ Tests use `unittest`, which comes with Python.
 
 ## Out of Scope (Deferred)
 
-- Real 3D and a movable camera: the next big step, with its own spec. `LOG.md` says when it can start.
+- Real 3D and a movable camera: not now. The research is kept in `tasks/drafts/3d`.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.
 - Turning photos into ASCII: a separate feature.

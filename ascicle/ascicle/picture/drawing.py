@@ -8,7 +8,7 @@ from ascicle.picture.outline import draw_outline
 from ascicle.picture.point import SMOOTH_LETTERS, Point, fill_cell
 from ascicle.picture.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
-from ascicle.things.mistakes import check_light
+from ascicle.things.mistakes import check_letters, check_light
 from ascicle.things.particles import Particles
 from ascicle.things.shapes import Backdrop, Box, Drawn, Shape, StraightShape
 from ascicle.things.sprite import Sprite
@@ -113,6 +113,7 @@ def puff_thickness(particle, view):
 
 
 def draw_shape(shape, place, view):
+    check_letters(shape.letters)
     own_width, own_height = shape.find_size()
     width = own_width * place.scale
     height = own_height * place.scale

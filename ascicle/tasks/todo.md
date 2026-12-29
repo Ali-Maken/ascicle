@@ -9,11 +9,9 @@ Every task also requires: `LOG.md` and `README.md` are up to date, all tests pas
 1. [ ] You look at the train and the autumn day while they play. So far they were only judged in still pictures. Does the smoke billow calmly? Do the leaves fall gently? Does the treetop sway smoothly? Does the land slide past at a calm pace?
 2. [ ] You make a small scene of your own, using only the guide. Every spot where you get stuck is a gap in the guide, and gets fixed.
 3. [ ] You decide whether the branch `more-letters-and-parts` goes into `main`. Everything is committed there.
-4. [ ] 3D: first a spec and a plan of its own, then you decide. Nothing is built before that.
 
 Small things left over, none of them urgent:
 
-- A range with one or three numbers, such as `lifetime=(3, 4, 5)`, and `ball.letters = ""` while playing still give a puzzling Python error.
 - The judge has not looked again after its findings were fixed. Its own trials were run again instead.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply, standing one thing on another. More ideas are in `LOG.md`.
 

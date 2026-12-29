@@ -39,7 +39,11 @@ def check_range(name, value):
     if is_list:
         raise TypeError(f"{name} needs round brackets for a range: {tuple(value)}, not {value}.")
 
-    is_backwards = isinstance(value, tuple) and value[0] > value[-1]
+    is_range = isinstance(value, tuple)
+    if is_range and len(value) != 2:
+        raise ValueError(f"{name} needs one number or a range of two numbers, such as (3, 5), not {value}.")
+
+    is_backwards = is_range and value[0] > value[1]
     if is_backwards:
         raise ValueError(f"{name}={value} is backwards. Write the smaller number first: {value[::-1]}.")
 
