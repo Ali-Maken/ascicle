@@ -17,6 +17,16 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 - The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
 
+## A small greeting
+
+- Wanted: `python -m ascicle` shows a small moving atom, a line of text and the colours, without taking the whole window.
+- Missing: a scene could only fill the window. Added `scene.play_small(columns, rows, seconds)`, which plays between lines of text and lets the program carry on.
+- The judge let it in with changes: its own method instead of settings on `play()`, one still picture when there is no terminal, and a kill signal that ends the program.
+- Found by the user: the text came only after the animation, which felt stuck. Added `below`, text that shows under the picture from the start. The judge let it in, with a still picture for low windows.
+- Found by the user: the atom looked hollow. Improved: more and bigger balls in the middle, glowing electrons and a faint electron cloud.
+- The atom lives in the framework as the one exception, by the user's choice. Its tilted paths are its own code, because only the atom needs them.
+- The colours moved to `python -m ascicle colours`. The greeting shows a first scene to copy instead, because naming a command and showing its result says the same thing twice.
+
 ## Colour names instead of numbers
 
 - Found: scenes had 92 colour numbers that a beginner cannot read. `[60]` was already called `haze`, but lists took no names. Improved: a list may hold names, and each stands for its middle tone.

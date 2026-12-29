@@ -61,7 +61,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 
 ## Colour and brightness
 
-See every colour with `python -m ascicle`:
+See every colour with `python -m ascicle colours`:
 
 - black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
@@ -216,6 +216,34 @@ from models.cruiser import make_cruiser
 ```
 
 Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no preview.
+
+## Play it small, between lines of text
+
+`scene.play()` fills the window until you press Ctrl+C. `scene.play_small(...)` plays in a small box where the next line of text would be, stops by itself, and your program carries on:
+
+```python
+from ascicle import Ball, Scene, orbit
+
+scene = Scene()
+sun = Ball(y=50, width=40, height=40, colour="yellow")
+earth = Ball(width=14, height=14, colour="blue")
+orbit(earth, around=sun, width=80, height=20, seconds=3)
+scene.add(sun, earth)
+
+print("Good evening.")
+scene.play_small(columns=38, rows=14, seconds=5, below="Have a nice day.\nSee you tomorrow.")
+```
+
+- `columns` is how many letters wide the box is, and `rows` how many lines high. Twice as many columns as rows looks square.
+- `below` is text that shows under the picture from the start. `\n` starts a new line. You may leave it out.
+- Your program waits until the picture stops. Anything you `print` afterwards comes then.
+- If the window is too low for the picture and the text together, both appear at once and the picture stands still.
+- Choose one big, simple subject. There are few letters to draw it with.
+- Leave out `Backdrop`, and empty places show your terminal's own colour. A dark terminal looks best.
+- The mouse does nothing here. Ctrl+C skips the animation, not the rest of the program.
+- When the output goes to a file, it holds one still picture.
+
+`python -m ascicle` is made this way.
 
 ## Particles
 

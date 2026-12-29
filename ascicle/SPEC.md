@@ -88,7 +88,7 @@ main()
 The person watching chooses how many letters fit, with their window and font size. The scene never does.
 
 - A scene is written once, in scene units, and shows the same picture at any size. More letters add detail, never more space from top to bottom.
-- There is no setting for rows, columns or quality. When the window or font size changes while a scene plays, the picture fits itself again.
+- `scene.play()` has no setting for rows, columns or quality. Only `scene.play_small()` takes a size. When the window or font size changes while a scene plays, the picture fits itself again.
 - From 80x24 up to 100 rows, every scene stays recognisable and under 67 ms per frame. Beyond that it still works, but may be less smooth.
 - The framework asks the terminal how tall and wide a letter really is, so a ball stays round with any font or line spacing. If the terminal does not say, a letter counts as twice as tall as wide.
 - `Text` is for words and is always one character per letter. A drawing made of letters has a size in scene units, like any shape.
@@ -163,6 +163,8 @@ Particles are born where their group is, then stay behind when it moves, so smok
 ### Playing
 
 - `scene.play()` runs until Ctrl+C, then leaves the terminal exactly as it was, even after an error or a kill signal.
+- `scene.play_small(columns=38, rows=14, seconds=5, below="Good evening.")` plays in a small box between the lines of text, leaves the last picture there, and the program carries on. The text in `below` is optional and shows under the picture from the start. In a window too low for both, the picture stands still. It suits simple scenes with one big subject. It paints no night behind the letters and does not use the mouse. Ctrl+C skips only the animation, and a kill signal ends the program. Without a terminal it prints one plain frame.
+- `python -m ascicle` greets with a small atom, one line of text, a first scene to copy and the command for the colours. `python -m ascicle colours` prints the colour chart.
 - Any scene run with `--frame 30` prints its 30th frame as plain text and exits.
 
 ### Mistakes
@@ -194,6 +196,7 @@ ascicle/            The framework
   things/           What you add: shapes, groups, particles, text, canvas
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
+  greeting/         What `python -m ascicle` shows: the atom and the colours
 models/             Parts that any scene can use, such as a cruiser. Not part of the framework
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
@@ -220,7 +223,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 
 Ascicle stays general however many scenes are made with it.
 
-1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`.
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`. The one exception is the atom in `greeting/`, because `python -m ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
 

@@ -6,8 +6,18 @@ import time
 from ascicle.picture.picture import draw_changed_things, find_front_thing, picture_to_text, stack_drawings
 from ascicle.picture.view import View
 from ascicle.terminal.mouse import Mouse
-from ascicle.terminal.screen import check_terminal, full_screen, measure_window, read_input, show_on_screen
-from ascicle.things.mistakes import check_is_inside, check_is_new, check_not_zero, check_thing
+from ascicle.terminal.screen import (
+    check_terminal,
+    full_screen,
+    has_terminal,
+    measure_window,
+    print_picture_and_text,
+    read_input,
+    show_on_screen,
+    show_on_small_screen,
+    small_screen,
+)
+from ascicle.things.mistakes import check_is_inside, check_is_new, check_not_zero, check_small_box, check_thing
 from ascicle.things.particles import Particles
 from ascicle.things.thing import Place, Thing, find_place, find_visible_things, find_with_groups, move_on_screen
 
@@ -24,7 +34,9 @@ class Scene:
         self.pace = 1
 
     def fill_window(self):
-        columns, rows, letter_shape = measure_window()
+        self.fill(*measure_window())
+
+    def fill(self, columns, rows, letter_shape):
         self.view = View(columns, rows, letter_shape)
         self.left = self.view.x_of(-0.5)
         self.right = self.view.x_of(columns - 0.5)
@@ -65,6 +77,28 @@ class Scene:
         with full_screen():
             self.animate()
 
+    def play_small(self, columns, rows, seconds, below=""):
+        check_small_box(columns, rows, seconds, below)
+        self.fill_small_box(columns, rows)
+        frame_number = read_frame_number()
+        is_one_frame_wanted = frame_number is not None or not has_terminal()
+        if is_one_frame_wanted:
+            self.print_frame(frame_number or 1)
+            print_if_any(below)
+            return
+
+        self.rehearse()
+        height = self.view.rows + len(below.splitlines())
+        has_room_for_both = height < measure_window()[1]
+        if has_room_for_both:
+            self.animate_small(seconds, below)
+        else:
+            print_picture_and_text(self.to_text(coloured=True), below)
+
+    def fill_small_box(self, columns, rows):
+        window_columns, window_rows, letter_shape = measure_window()
+        self.fill(min(columns, window_columns), min(rows, max(1, window_rows - 1)), letter_shape)
+
     def rehearse(self):
         self.move(FRAME_TIME)
         self.to_text()
@@ -84,6 +118,16 @@ class Scene:
             self.move(seconds)
             show_on_screen(self.to_text(coloured=True))
             time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
+
+    def animate_small(self, seconds, below):
+        end = time.monotonic() + seconds
+        with small_screen(self.view.rows + len(below.splitlines())):
+            while time.monotonic() < end:
+                next_frame = time.monotonic() + FRAME_TIME
+                self.move(FRAME_TIME)
+                show_on_small_screen(self.to_text(coloured=True), below)
+                time.sleep(max(0, next_frame - time.monotonic()))
+        show_on_small_screen(self.to_text(coloured=True), below)
 
     def fit_window(self):
         has_new_size = measure_window() != (self.view.columns, self.view.rows, self.view.letter_shape)
@@ -126,6 +170,11 @@ class Scene:
 
 def clean_memory_rarely():
     gc.set_threshold(1_000_000)
+
+
+def print_if_any(text):
+    if text:
+        print(text)
 
 
 def come_back_inside(position, first, last):

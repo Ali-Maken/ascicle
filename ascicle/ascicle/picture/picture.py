@@ -70,12 +70,7 @@ def shine_over(point, behind):
 def picture_to_text(picture, view, coloured):
     cells = find_cells(picture)
     lines = [cells_to_text(line, coloured) for line in itertools.batched(cells, view.columns)]
-    text = "\n".join(lines)
-    return paint_night() + text if coloured else text
-
-
-def paint_night():
-    return "\033[48;2;4;5;10m"
+    return "\n".join(lines)
 
 
 def find_cells(picture):
