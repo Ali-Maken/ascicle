@@ -17,6 +17,16 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 - The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
 
+## A black hole in the greeting
+
+- Wanted: a black hole like the one in Interstellar, with real physics. It takes the place of the atom, which is in git: `git show 175292e`.
+- Improved: the path of the light is worked out for every letter. The arch over the top and the bowl below come out by themselves; nobody drew them.
+- Real: the bent light, the speed of the gas, its heat, and the brighter side that comes towards us. Softened only at the end, when light becomes letters.
+- Chosen by hand: the streaks in the gas, the colours, the speed of time, and how wide and bright the thin ring is. Left out: a spinning hole, and the time light needs to reach us.
+- Found: a very large window was too slow. Improved: the light path behind each letter is remembered, because it never changes.
+- The first scene to copy is now a planet with a moon, because a still ball does not show that things move.
+- Next: finer streaks, and richer letters and colours, one step at a time.
+
 ## A small greeting
 
 - Wanted: `python -m ascicle` shows a small moving atom, a line of text and the colours, without taking the whole window.

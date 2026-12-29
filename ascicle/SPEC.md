@@ -164,7 +164,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `scene.play()` runs until Ctrl+C, then leaves the terminal exactly as it was, even after an error or a kill signal.
 - `scene.play_small(columns=38, rows=14, below="Good evening.")` plays in a small box between the lines of text, leaves the last picture there, and the program carries on. The text in `below` is optional and shows under the picture from the start. In a window too low for both, the picture stands still. It suits simple scenes with one big subject. It paints no night behind the letters and does not use the mouse. It plays until a key is pressed, and a faint line under everything says so until then. With `seconds=5` it stops by itself, or sooner with a key, and shows no line. The key is not a control: typed letters stay for the prompt. Ctrl+C ends only the animation. A kill signal ends the program. Without a terminal it prints one plain frame.
-- `python -m ascicle` greets with a small atom, one line of text, a first scene to copy and the command for the colours. `python -m ascicle colours` prints the colour chart.
+- `python -m ascicle` greets with a small black hole, one line of text, a first scene to copy and the command for the colours. `python -m ascicle colours` prints the colour chart.
 - Any scene run with `--frame 30` prints its 30th frame as plain text and exits.
 
 ### Mistakes
@@ -196,7 +196,7 @@ ascicle/            The framework
   things/           What you add: shapes, groups, particles, text, canvas
   picture/          How it becomes characters: light, colours, drawing
   terminal/         Screen and mouse
-  greeting/         What `python -m ascicle` shows: the atom and the colours
+  greeting/         What `python -m ascicle` shows: the black hole and the colours
 models/             Parts that any scene can use, such as a cruiser. Not part of the framework
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
@@ -223,7 +223,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 
 Ascicle stays general however many scenes are made with it.
 
-1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`. The one exception is the atom in `greeting/`, because `python -m ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `models`. The one exception is the black hole in `greeting/`, because `python -m ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **`Thing` stays small.** It holds only what every object needs: position, layer, size, clicking and `every_frame`. Ready-made movements live in their own file and are built on `every_frame`.
 
