@@ -4,6 +4,19 @@ Plan: `tasks/plan.md` · Spec: `SPEC.md` · What we learned: `LOG.md`
 
 Every task also requires: `LOG.md` and `README.md` are up to date, all tests pass, and the code follows the code style file.
 
+## Next, in this order
+
+1. [ ] You look at the train and the autumn day while they play. So far they were only judged in still pictures. Does the smoke billow calmly? Do the leaves fall gently? Does the treetop sway smoothly? Does the land slide past at a calm pace?
+2. [ ] You make a small scene of your own, using only the guide. Every spot where you get stuck is a gap in the guide, and gets fixed.
+3. [ ] You decide whether the branch `more-letters-and-parts` goes into `main`. Everything is committed there.
+4. [ ] 3D: first a spec and a plan of its own, then you decide. Nothing is built before that.
+
+Small things left over, none of them urgent:
+
+- A range with one or three numbers, such as `lifetime=(3, 4, 5)`, and `ball.letters = ""` while playing still give a puzzling Python error.
+- The judge has not looked again after its findings were fixed. Its own trials were run again instead.
+- Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply, standing one thing on another. More ideas are in `LOG.md`.
+
 ## Done
 
 - [x] 1 to 5: a first picture, colour, layers, groups, speed
@@ -69,10 +82,10 @@ Every scene: `main.py` tells the story, every file is under 100 lines, only `asc
   5. Done: `outline` for big, flat shapes (16c, step 3)
   6. Scenes. Done: all seven
   7. Done: parts like Lego. Every part of every scene has its own file and preview, and fits any scene. The cruiser and highway are in `models/`
-  8. Guide and log, then the train and autumn
+  8. Done: guide and log, then the train and autumn
 - [x] 17 Train: crosses the countryside, smoke trails behind and the mouse pushes it
 - [x] 18 Autumn: a tree, leaves falling gently in the wind, a path towards the mountains
-- [ ] **You look at all four**
+- [ ] **You look at the train and autumn**, see Next
 
 ## Phase 5: Final check
 
