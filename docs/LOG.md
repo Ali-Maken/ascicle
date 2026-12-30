@@ -9,6 +9,10 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## Examples from simple to complex
+
+- Wanted: the menu starts with the simplest example. Improved: it sorts by the amount of code, so a new example finds its own place.
+
 ## Ready for GitHub
 
 - The library sits at the top of the project now. `README.md` is a short front page with pictures, and the old one is `docs/GUIDE.md`.

@@ -35,7 +35,12 @@ def open_example_menu():
 
 
 def find_examples():
-    return sorted(main_file.parent.name for main_file in EXAMPLES.glob("*/main.py"))
+    names = [main_file.parent.name for main_file in EXAMPLES.glob("*/main.py")]
+    return sorted(names, key=count_lines_of_code)
+
+
+def count_lines_of_code(name):
+    return sum(len(file.read_text().splitlines()) for file in (EXAMPLES / name).glob("*.py"))
 
 
 def choose_example(names, marked):
@@ -68,7 +73,7 @@ def count_steps_down(keys):
 def write_menu(names, marked):
     pale_blue = 110
     lines = [paint(f"  > {name}", pale_blue) if name == marked else f"    {name}" for name in names]
-    return "\n".join(["", "  Pick an example:", "", *lines, "", *HINTS, ""])
+    return "\n".join(["", "  Pick an example, from simple to complex:", "", *lines, "", *HINTS, ""])
 
 
 def count_lines(names):
