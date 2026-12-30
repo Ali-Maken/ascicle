@@ -9,6 +9,20 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## The rider sits on the bike
+
+- Found by the user: in the city, the rider jumped up and down while the bike stood still. The two moved at their own pace, and the smallest step is a whole letter.
+- Improved: bike and rider are one group. Every five seconds they rise and sink softly together, while the wheels stay on the road.
+- The examples menu now says to zoom out first, because more letters make a sharper picture.
+
+## Examples inside the library, with a menu
+
+- Wanted: `ascicle examples` should just work for everyone who installs ascicle.
+- Improved: the seven scenes live in `ascicle/examples`. All together they are 60 KB. The moon that two of them share is in `examples/shared`.
+- Added: a menu with the arrow keys. It finds every folder with a `main.py`, so a new example shows up by itself. Each example runs as its own program, because several have a file with the same name, such as `sky.py`.
+- Found while testing with real keys: Ctrl+C in the menu played the marked scene instead of leaving. Fixed.
+- The name is `examples`, not `scenes`: a stranger should see at once that they are for fun and not part of the framework.
+
 ## Folders that only use what is below them
 
 - Found: `things`, `picture` and `tools` needed each other in a circle, so none could be understood alone. The cause: what they share was scattered over all three.

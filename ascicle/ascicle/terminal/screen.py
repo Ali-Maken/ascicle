@@ -122,6 +122,10 @@ def has_input():
 def read_input():
     if not has_input():
         return ""
+    return wait_for_keys()
+
+
+def wait_for_keys():
     return os.read(sys.stdin.fileno(), 4096).decode(errors="ignore")
 
 

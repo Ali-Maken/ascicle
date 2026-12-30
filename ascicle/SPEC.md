@@ -168,7 +168,7 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 - `scene.play()` runs until Ctrl+C, then leaves the terminal exactly as it was, even after an error or a kill signal.
 - `scene.play_small(columns=38, rows=14, below="Good evening.")` plays in a small box between the lines of text, leaves the last picture there, and the program carries on. The text in `below` is optional and shows under the picture from the start. In a window too low for both, the picture stands still. When the window gets too small while it plays, it pauses until there is room again. It suits simple scenes with one big subject. It paints no night behind the letters and does not use the mouse. It plays until a key is pressed, and a faint line under everything says so until then. With `seconds=5` it stops by itself, or sooner with a key, and shows no line. The key is not a control: typed letters stay for the prompt. Ctrl+C ends only the animation. A kill signal ends the program. Without a terminal it prints one plain frame.
-- `ascicle` greets with a small black hole, one line of text, a first scene to copy and the command for help. `ascicle colours` prints the colour chart. `ascicle help` shows all commands and where to read more, on less than one screen. An unknown command gets one plain sentence. `python -m ascicle` does the same as `ascicle`.
+- `ascicle` greets with a small black hole, one line of text, a first scene to copy and the command for help. `ascicle colours` prints the colour chart. `ascicle examples` opens a menu: the arrows move, Enter plays, Ctrl+C in a scene comes back to the menu, and `q` leaves. `ascicle examples city` plays one straight away. Without a terminal, or in a very low window, the menu is a plain list of names. `ascicle help` shows all commands and where to read more, on less than one screen. An unknown command gets one plain sentence. `python -m ascicle` does the same as `ascicle`.
 - Any scene run with `--frame 30` prints its 30th frame as plain text and exits.
 
 ### Mistakes
@@ -187,9 +187,10 @@ Run from this folder:
 
 ```
 Install once:       python -m pip install -e .
-Play a scene:       python ../city/main.py
-Print one frame:    python ../city/main.py --frame 30
-Play one part:      python ../city/cruiser.py
+Pick an example:    ascicle examples
+Play one example:   ascicle examples city
+Print one frame:    python ascicle/examples/city/main.py --frame 30
+Play one part:      python ascicle/examples/city/cruiser.py
 ```
 
 ## Project Structure
@@ -201,28 +202,28 @@ ascicle/            The framework
   tools/            What can I tell a thing to do? Place, turn, resize and move it
   drawing/          How do things become letters?
   terminal/         How does it play? The window, the keys and the mouse
-  commands/         What can I type? `ascicle`, `ascicle colours` and `ascicle help`
-shared/             Parts that two or more scenes use, such as the moon. Not part of the framework
+  commands/         What can I type? `ascicle`, `ascicle colours`, `ascicle examples` and `ascicle help`
+  examples/         What is made with it? Seven scenes, and `shared/` with parts that two or more of them use
 LEARN.md            The one page to start with: rules, things and tools
 README.md           Guide: how to use it
 LOG.md              What each task taught us and improved
 TODO.md             What comes next
 ```
 
-Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`, `train/`, `autumn/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
+The examples live in `examples/`, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`, `train/`, `autumn/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
 
 - **A part has its own file**, such as `city/buildings.py`.
 - **It runs on its own.** The file ends with a small preview on an empty screen.
 - **It can be placed in any scene.** `make_...` builds one thing and returns it, and the scene decides where it goes. `add_...` puts things straight into a scene.
 
-A part starts in its scene's folder. It moves to `shared/` when a second scene wants it. The framework never uses `shared/`.
+A part starts in its scene's folder. It moves to `examples/shared/` when a second scene wants it.
 
 The folders inside the framework follow four rules:
 
 1. **A folder answers one question**, and its name is the answer.
 2. **A folder only uses the ones below it:** `scene.py`, then `drawing/`, then `things/`, then `tools/`. `terminal/` only uses `tools/`. So you can read `tools/` first and never need the rest to understand it.
 3. **What two folders need lives in the lower one.** Colours are in `things/`, because things have them and `drawing/` only shows them. Places and corners are in `tools/`, because moving starts there.
-4. **Nothing uses `commands/`.** Take it away, and every scene still plays.
+4. **Nothing uses `commands/` or `examples/`.** Take them away, and every scene of your own still plays. Only the menu in `commands/` starts the examples.
 
 Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 
@@ -236,7 +237,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 
 Ascicle stays general however many scenes are made with it.
 
-1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `shared`. The one exception is the black hole in `commands/`, because `ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes into the framework itself. Behaviour for one scene stays in that scene's folder in `examples/`, and parts that scenes share go in `examples/shared/`. The one exception is the black hole in `commands/`, because `ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **A tool works on every thing, or it says why not.** `Thing` itself stays small: place, size, layer, clicking and `every_frame`. The tools live in `tools/` and know no shapes. Each kind of thing only tells its outline, and every tool works from that.
 
@@ -278,7 +279,7 @@ There are no test files. After a change, run every scene and part with `--frame 
    - **train**: crosses the countryside with trailing smoke; the mouse pushes the smoke.
    - **autumn**: a tree, leaves falling gently in the wind, and a path towards the mountains.
 2. Every new scene improves the framework, and `LOG.md` records what was found and changed. The last scenes should need few or no changes. This shows the framework works for scenes it was not designed around.
-3. Each scene's `main.py` tells its story, and every file is short and easy to read, under 100 lines. A lot of code for something general is a sign that the framework is missing a tool. Scenes use only names imported from `ascicle`, `shared`, their own folder and the standard library, and contain no terminal codes.
+3. Each scene's `main.py` tells its story, and every file is short and easy to read, under 100 lines. A lot of code for something general is a sign that the framework is missing a tool. Scenes use only names imported from `ascicle`, `ascicle.examples.shared`, their own folder and the standard library, and contain no terminal codes.
 4. The new cup without steam matches the original character for character at 120x40.
 5. In every scene except coffee_cup and solar_system, at least 80% of the screen is filled with visible characters.
 6. Every scene averages under 67 ms per frame at 363x100 on this Mac.

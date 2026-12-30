@@ -10,7 +10,7 @@ Install it once, from this folder. After that it works from anywhere:
 python -m pip install -e .
 ```
 
-Then type `ascicle` for a greeting, and `ascicle help` for everything else.
+Then type `ascicle` for a greeting, `ascicle examples` to pick a finished scene and watch it, and `ascicle help` for everything else.
 
 Save this as `my_scene.py` and run `python my_scene.py`:
 
@@ -232,11 +232,7 @@ Save it as `lamp.py`. `python lamp.py` shows only the lamp, on an empty screen. 
 - Let a part take `x`, `y`, `scale` and `layer`, as far as they make sense. Then it fits into any scene.
 - If a part needs a partner, add one to its preview: a planet needs a sun to light it.
 
-Does a second scene want the part? Move its file to the `shared` folder beside this guide. Every scene can use what is in there:
-
-```
-from shared.moon import make_moon
-```
+Does a second scene want the part? Keep both scenes in one folder, and both can import it.
 
 Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no preview.
 
@@ -429,7 +425,7 @@ add_row(scene, speed=-14, height=20, colour="midnight blue")
 scene.play()
 ```
 
-Far rows move slowly and near rows quickly, which makes a flat picture look deep. See the `city` folder beside this one for a whole city.
+Far rows move slowly and near rows quickly, which makes a flat picture look deep. See `ascicle/examples/city` for a whole city.
 
 **Something that shies away from the mouse**
 
@@ -466,7 +462,7 @@ for x in range(-60, 61, 30):
 scene.play()
 ```
 
-See the `aquarium` folder for a whole school, and `mountains` for a lake that ripples.
+See `ascicle/examples/aquarium` for a whole school, and `ascicle/examples/mountains` for a lake that ripples.
 
 **A mountain and its reflection**
 
@@ -485,7 +481,7 @@ scene.add(Box(y=64, width=300, height=3, colour="black"))
 scene.play()
 ```
 
-The dark line at the shore is what makes the lower half look like water. See `mountains/clouds.py` for clouds: a few overlapping flat balls, drawn twice, with the darker ones a little lower.
+The dark line at the shore is what makes the lower half look like water. See `ascicle/examples/mountains/clouds.py` for clouds: a few overlapping flat balls, drawn twice, with the darker ones a little lower.
 
 **A planet lit by its sun**
 
@@ -511,7 +507,7 @@ for planet in [earth, mars, saturn]:
     planet.lit_by = sun
 ```
 
-A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/saturn.py` beside this folder.
+A ring such as Saturn's is many small balls, each with its own `start`. See `ascicle/examples/solar_system/saturn.py`.
 
 **Keep it fast.** Things that stand still cost almost nothing. Big moving things cost the most, above all with `glow` or `Drawn`. A `Box` or `Polygon` with `flat=True` is the cheapest. `grain` on a big thing that moves is slow: leave it out there, or let the thing stand still. Moving the whole scene slowly, such as `scene.scale_to(2, seconds=5)`, draws everything again each time: fine in a normal window, jerky in a very large one.
 

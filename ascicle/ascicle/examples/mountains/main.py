@@ -1,11 +1,11 @@
 import random
 
 from ascicle import Scene
+from ascicle.examples.shared.moon import make_moon
 from birds import add_birds
 from clouds import add_clouds
 from far_hills import make_far_hills
 from lake import add_lake
-from shared.moon import make_moon
 from rain import add_light_rain
 from shore import add_shore
 from sky import add_dusk

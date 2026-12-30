@@ -7,20 +7,27 @@ SILVER = [243, 250, 231]
 
 def make_cruiser(x, y, scale=1, layer=0):
     cruiser = Group(x=x, y=y, scale=scale, layer=layer)
-    cruiser.add(make_smoke(), make_tail_light(), make_wheels(), make_frame(), make_rider())
+    cruiser.add(make_smoke(), make_wheels(), make_bike_and_rider())
     return cruiser
+
+
+def make_bike_and_rider():
+    bike_and_rider = Group()
+    bike_and_rider.add(make_tail_light(), make_frame(), make_rider())
+    bike_and_rider.every_frame(ride_softly)
+    return bike_and_rider
+
+
+def ride_softly(bike_and_rider, scene):
+    rise = max(0, scene.wave(seconds=5))
+    bike_and_rider.y = -1.3 * rise**2
 
 
 def make_rider():
     rider = Group()
     rider.add(Sprite(drawings.SMALL_HELMET, drawings.LARGE_HELMET, height=14, colour=SILVER))
     rider.add(Sprite(drawings.SMALL_CLOTHES, drawings.LARGE_CLOTHES, height=14, colour=[67, 110, 153]))
-    rider.every_frame(breathe)
     return rider
-
-
-def breathe(rider, scene):
-    rider.y = 0.65 * scene.wave(seconds=2) - 0.65
 
 
 def make_frame():
@@ -28,16 +35,11 @@ def make_frame():
     frame.add(Ball(x=6, y=-1, width=1, height=1, colour="cream", glow=7))
     frame.add(Sprite(drawings.SMALL_ENGINE, drawings.LARGE_ENGINE, height=14, colour=SILVER))
     frame.add(Sprite(drawings.SMALL_TANK, drawings.LARGE_TANK, height=14, colour=[88, 160, 210]))
-    frame.every_frame(rock)
     return frame
 
 
-def rock(frame, scene):
-    frame.y = 0.3 * scene.wave(seconds=1.2) - 0.3
-
-
 def make_tail_light():
-    return Particles(x=-11, y=1, per_second=30, lifetime=0.5, speed_x=-20, size=1, colour="red")
+    return Particles(x=-11, y=0, per_second=30, lifetime=0.5, speed_x=-20, size=1, colour="red")
 
 
 def make_smoke():
