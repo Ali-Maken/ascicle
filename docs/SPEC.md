@@ -183,7 +183,7 @@ A wrong value stops the scene before the screen opens, with one plain sentence. 
 
 ## Commands
 
-Run from this folder:
+Run from the project folder:
 
 ```
 Install once:       python -m pip install -e .
@@ -204,10 +204,11 @@ ascicle/            The framework
   terminal/         How does it play? The window, the keys and the mouse
   commands/         What can I type? `ascicle`, `ascicle colours`, `ascicle examples` and `ascicle help`
   examples/         What is made with it? Seven scenes, and `shared/` with parts that two or more of them use
+README.md           The front page
 LEARN.md            The one page to start with: rules, things and tools
-README.md           Guide: how to use it
-LOG.md              What each task taught us and improved
-TODO.md             What comes next
+docs/GUIDE.md       Guide: all the details
+docs/LOG.md         What each task taught us and improved
+docs/TODO.md        What comes next
 ```
 
 The examples live in `examples/`, one folder each: `city/`, `solar_system/`, `coffee_cup/`, `aquarium/`, `mountains/`, `train/`, `autumn/`. Every scene starts from its `main.py`, which tells the story. A part is anything worth looking at, changing or using again on its own.
@@ -229,7 +230,7 @@ Files are kept in balance: a folder holds a few related files, never just one, a
 
 ## Code Style
 
-One code style applies to the framework and the scenes. The example above shows the target style.
+Code reads from top to bottom like a description of the task, so that someone who only knows "hello world" can follow it. Plain names, small functions, no comments. The example above shows the target style.
 
 One rule bends: "no mutated arguments". Things in a scene move, so a function given to `every_frame` changes the thing it receives. Only things, the scene and the mouse hold changing data. Shading, colour and picture code takes data in and returns results.
 
@@ -264,9 +265,9 @@ There are no test files. After a change, run every scene and part with `--frame 
 
 ## Boundaries
 
-- **Always**: log what each task taught us in `LOG.md`, follow the code style file, run every scene after each task, restore the terminal on exit.
+- **Always**: log what each task taught us in `LOG.md`, follow the code style above, run every scene after each task, restore the terminal on exit.
 - **Ask first**: adding any package, changing how scenes are written, removing something a scene already uses.
-- **Never**: change the `../coffee/` folder, put terminal codes in a scene, put scene code in the framework, add a finished result where a general tool would do.
+- **Never**: put terminal codes in a scene, put scene code in the framework, add a finished result where a general tool would do.
 
 ## Success Criteria
 
@@ -292,7 +293,7 @@ There are no test files. After a change, run every scene and part with `--frame 
 - An app window or a web page: ascicle is terminal art.
 - Placing everything automatically: all scenes would look alike.
 - Fading, going to an edge and slow colour changes: later, once the tools have proven themselves.
-- Real 3D and a movable camera: not now. The research is in git: `git show 5a11e9e`.
+- Real 3D and a movable camera: not now. The research is in git: `git show dffa450`.
 - Keyboard controls: V1 is about the mouse.
 - Collisions and physics between things: not needed by any V1 scene.
 - Turning photos into ASCII: a separate feature.

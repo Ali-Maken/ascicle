@@ -3,7 +3,7 @@
 ## Now
 
 1. [ ] You look at `solar_system` with its new light: planets in front of the sun are now dark. Is that good, or too dark? And does the new Milky Way look real?
-2. [ ] Get ready for GitHub, then merge the branch `one-idea` into `main`.
+2. [ ] You look at the front page, `README.md`. Then it goes to GitHub, private first.
 
 ## Still open
 

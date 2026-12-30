@@ -1,14 +1,14 @@
-# Ascicle
+# The ascicle guide
 
-Make moving ASCII scenes in the terminal.
+**New here? Read [LEARN.md](../LEARN.md) first.** It is one page with the rules, the things and the tools. This guide has the details.
 
-**New here? Read `LEARN.md` first.** It is one page with the rules, the things and the tools. This guide has the details.
-
-Install it once, from this folder. After that it works from anywhere:
+Install it once. After that it works from anywhere:
 
 ```
-python -m pip install -e .
+python -m pip install git+https://github.com/Ali-Maken/ascicle
 ```
+
+Do you want to change ascicle itself? Download the project and run `python -m pip install -e .` in its folder instead.
 
 Then type `ascicle` for a greeting, `ascicle examples` to pick a finished scene and watch it, and `ascicle help` for everything else.
 

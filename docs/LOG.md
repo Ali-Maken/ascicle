@@ -9,6 +9,11 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## Ready for GitHub
+
+- The library sits at the top of the project now. `README.md` is a short front page with pictures, and the old one is `docs/GUIDE.md`.
+- `LEARN.md` stays at the top, because it is the first thing to read. The notes for building ascicle are in `docs/`.
+
 ## The rider sits on the bike
 
 - Found by the user: in the city, the rider jumped up and down while the bike stood still. The two moved at their own pace, and the smallest step is a whole letter.
@@ -76,15 +81,15 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 
 ## Later, maybe: 3D
 
-- The user decided on 2026-12-29 not to do 3D now. Nothing was built. The spec, plan and trials are in git: `git show 5a11e9e`.
+- The user decided on 2026-12-29 not to do 3D now. Nothing was built. The spec, plan and trials are in git: `git show dffa450`.
 
 ## Cleaning up
 
-- The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `5a11e9e`.
+- The user wants the project simple. Removed: all tests and their tools, the task files, drafts and pictures. Everything but the pictures is still in git, in commit `dffa450`.
 
 ## A black hole in the greeting
 
-- Wanted: a black hole like the one in Interstellar, with real physics. It takes the place of the atom, which is in git: `git show 175292e`.
+- Wanted: a black hole like the one in Interstellar, with real physics. It takes the place of the atom, which is in git: `git show e09e06d`.
 - Improved: the path of the light is worked out for every letter. The arch over the top and the bowl below come out by themselves; nobody drew them.
 - Real: the bent light, the speed of the gas, its heat, and the brighter side that comes towards us. Softened only at the end, when light becomes letters.
 - Chosen by hand: the size and life of the clouds, the colours, the speed of time, and how wide and bright the thin ring is. Left out: a spinning hole, and the time light needs to reach us.

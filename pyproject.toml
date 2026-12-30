@@ -6,7 +6,13 @@ build-backend = "flit_core.buildapi"
 name = "ascicle"
 version = "0.1.0"
 description = "Make moving ASCII scenes in the terminal"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
+
+[project.urls]
+Home = "https://github.com/Ali-Maken/ascicle"
 
 [project.scripts]
 ascicle = "ascicle.__main__:main"

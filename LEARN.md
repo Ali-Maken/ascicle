@@ -73,4 +73,4 @@ For anything else, `thing.every_frame(function)` runs `function(thing, scene)` a
 - `Text` is always one letter high. In a group that grows, the words move but keep their size.
 - A `Backdrop` always runs from the top of the window to the bottom, also in a scene that turns. It looks the same from left to right, so you cannot see it move sideways.
 
-The guide, `README.md`, has everything else: colours, the mouse, clicks, parts and recipes.
+[The guide](docs/GUIDE.md) has everything else: colours, the mouse, clicks, parts and recipes.
