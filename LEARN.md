@@ -2,7 +2,9 @@
 
 **Everything is a thing. Every thing has a place and a size.** What you can do to a ball, you can do to a train and to a whole scene.
 
-Start every scene file with `from ascicle import Scene, Ball, ...`: the names of the things you use.
+Start every scene file with `from ascicle import Scene, Ball, ...`: the names of the things you use. Then make a scene with `scene = Scene()`, add your things to it, and end with `scene.play()`.
+
+Save it as `my_scene.py` and play it with `python my_scene.py`. Ctrl+C stops it. `python my_scene.py --frame 30` prints one still picture.
 
 ## Six rules
 
@@ -28,9 +30,9 @@ Start every scene file with `from ascicle import Scene, Ball, ...`: the names of
 | `Backdrop` | The sky, from top to bottom | `top`, `middle`, `bottom`: colours |
 | `Stars` | A night sky full of stars | `count` |
 
-**Place.** Every thing takes `x` and `y`, except the scene and the sky, which fill the window. `x=0` is the middle of the window, `y=0` the top and `y=100` the bottom. A step sideways is as long as a step down, so a wide window reaches from about -85 to 85. Inside a group, `x` and `y` count from the group's own place.
+**Place.** Every thing takes `x` and `y`, except the scene and the sky, which fill the window. `x=0` is the middle of the window, `y=0` the top and `y=100` the bottom. A step sideways is as long as a step down, so a wide window reaches from about -85 to 85. `width` and `height` use the same steps. Inside a group, `x` and `y` count from the group's own place, so `y=-10` is above it.
 
-A thing's place is its middle. For a `Group` and a `Polygon`, it is the point `(0, 0)` that you count the parts or corners from.
+A thing's place is its middle. For a `Group` and a `Polygon`, it is the point `(0, 0)` that you count the parts or corners from. It turns and grows around that point, so give something that stands on the ground its `(0, 0)` at the foot.
 
 **Look.** Shapes also take `colour`, `brightness` (0 to 1), `flat=True` for even light, `glow` for lamps (10 to 30 shines well), and `letters` with `grain` for rough things.
 
@@ -63,9 +65,42 @@ Two movements never end by themselves:
 | `thing.orbit(around=sun, width=100, height=30, seconds=20, start=0.5)` | Circles another thing, and looks smaller at the back. `start` is how far round it begins, from 0 to 1 |
 
 - **Add first, then place.** Put both things in their group or scene before you place one beside the other.
-- **The newest wins.** Movements do not wait for each other. A new one takes the place of an old one that moves the same way.
+- **The newest wins.** Movements do not wait for each other. A new one takes the place of an old one that moves the same way, and goes on from where it is. So a short `rotate` also ends one that was `forever`.
 
 For anything else, `thing.every_frame(function)` runs `function(thing, scene)` about 15 times a second. `scene.wave(seconds=4)` goes smoothly from -1 to 1 and back. That is how things sway: inside such a function, `thing.angle = 20 * scene.wave(seconds=4)` swings it 20 degrees each way.
+
+## Make your own things
+
+Put a few things in a group, and you have a new thing. This function makes a lamp:
+
+```python
+def make_lamp(x, y):
+    lamp = Group(x=x, y=y)
+    lamp.add(Box(width=2, height=30, colour="grey"))
+    lamp.add(Ball(y=-18, width=8, height=8, colour="yellow", glow=20))
+    lamp.on_click(spin)
+    return lamp
+
+
+def spin(lamp, scene):
+    lamp.rotate(360, seconds=2)
+```
+
+Now use it like any other thing, as often as you like:
+
+```python
+left = make_lamp(x=-40, y=60)
+right = make_lamp(x=40, y=60)
+scene.add(left, right)
+right.scale_to(1.5, seconds=3)
+```
+
+- **Every tool works on it**, because your lamp is a thing too.
+- **`on_click(spin)`** runs `spin(lamp, scene)` when someone clicks the lamp. Give the name without brackets.
+- **A group has no colour of its own.** Each of its parts has one.
+- **A group can hold other groups.** The sails of a windmill can be a group that turns by itself and has its own `on_click`. A click on the sails also counts as a click on the windmill.
+
+The guide shows how to [keep a thing in its own file](docs/GUIDE.md#build-from-parts-like-lego), and how to [draw a shape](docs/GUIDE.md#go-deeper) that balls and boxes cannot make.
 
 ## What a terminal cannot do
 

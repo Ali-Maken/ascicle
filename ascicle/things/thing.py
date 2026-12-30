@@ -4,6 +4,7 @@ from ascicle.things.mistakes import (
     check_is_new,
     check_is_not_a_scene,
     check_is_not_around,
+    check_may_have_colour,
 )
 from ascicle.tools.mistakes import check_thing
 from ascicle.tools.place import find_with_groups, place_inside
@@ -60,6 +61,11 @@ class Group(Thing):
         super().__init__(x, y, layer, scale)
         self.flipped = flipped
         self.things = []
+
+    def __setattr__(self, name, value):
+        if name == "colour":
+            check_may_have_colour(self)
+        super().__setattr__(name, value)
 
     def add(self, *things):
         for thing in things:

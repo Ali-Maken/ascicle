@@ -9,6 +9,13 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## Make your own things
+
+- Found: the front page says "make your own", but `LEARN.md` never showed how. It does now, with a lamp made by a function. A class would do the same with more to learn, so it is not taught.
+- Improved: colouring a whole group, and a function that takes the wrong number of values, each get one plain sentence.
+- Dropped after two reviews: refusing names that ascicle uses itself. It broke code that works.
+- Checked: a beginner with only `LEARN.md` made a windmill that worked at once. What they had to guess is now on the page: how to play a scene, where a group turns and grows, and groups inside groups.
+
 ## Examples from simple to complex
 
 - Wanted: the menu starts with the simplest example. Improved: it sorts by the amount of code, so a new example finds its own place.

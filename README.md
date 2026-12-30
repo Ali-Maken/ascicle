@@ -1,6 +1,8 @@
 # ascicle
 
-Moving scenes made of letters, in your terminal.
+**Moving scenes made of letters, in your terminal.**
+
+Everything is a thing: a ball, a lamp, a whole train. Use ours, or make your own.
 
 ![A solar system made of letters: planets lit by the sun, in front of the Milky Way](docs/pictures/solar_system.png)
 
@@ -36,6 +38,7 @@ Save it as `my_scene.py` and run `python my_scene.py`. The moon circles the plan
 There is one idea to learn: **everything is a thing with a place and a size.** What you can do to a ball, you can do to a train.
 
 - [LEARN.md](LEARN.md) teaches it on one page.
+- [Make your own things](LEARN.md#make-your-own-things), such as a lamp, and use them like ours.
 - [The guide](docs/GUIDE.md) has the details: colours, smoke, clicks, the mouse and recipes.
 
 ## The examples

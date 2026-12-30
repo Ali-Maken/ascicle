@@ -1,4 +1,6 @@
+import inspect
 import unicodedata
+from annotationlib import Format
 from functools import lru_cache
 
 
@@ -26,6 +28,24 @@ def check_is_inside(thing, things):
 def check_function(function):
     if not callable(function):
         raise TypeError("Give the function by its name, without brackets: every_frame(move), not every_frame(move()).")
+    if not takes_two_values(function):
+        raise TypeError("This function needs two values, the thing and the scene: def move(thing, scene).")
+
+
+def takes_two_values(function):
+    try:
+        inspect.signature(function, annotation_format=Format.STRING).bind("thing", "scene")
+    except TypeError:
+        return False
+    except ValueError:
+        return True
+    return True
+
+
+def check_may_have_colour(group):
+    is_from_ascicle = type(group).__module__.startswith("ascicle.")
+    if is_from_ascicle:
+        raise TypeError("A group has no colour of its own. Give each of its parts a colour.")
 
 
 def check_range(name, value):

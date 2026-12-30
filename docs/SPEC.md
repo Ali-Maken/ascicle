@@ -175,6 +175,10 @@ Particles are born where their group is, then stay behind when it moves, so smok
 
 A wrong value stops the scene before the screen opens, with one plain sentence. Example: `There is no colour called "rde". Did you mean "red"?`
 
+- A `Group`, `Canvas` or `Scene` has no colour of its own, so setting one says to colour the parts. An author's own class may have a `colour`.
+- A function for `every_frame` or `on_click` must be able to take the thing and the scene.
+- Not checked: a value with a name that ascicle uses itself, such as `lamp.move = 5`. A check for this broke code that works.
+
 ## Tech Stack
 
 - Python 3.14, already set in `mise.toml`.
