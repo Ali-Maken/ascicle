@@ -21,6 +21,7 @@ class Thing(Tools):
         self.layer = layer
         self.scale = scale
         self.nearness = 1
+        self.depth = 0
         self.angle = 0
         self.flipped = False
         self.group = None

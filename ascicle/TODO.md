@@ -1,5 +1,10 @@
 # Next
 
+## Now
+
+1. [ ] You look at `solar_system` with its new light: planets in front of the sun are now dark. Is that good, or too dark? And does the new Milky Way look real?
+2. [ ] Commit the light, then merge the branch `one-idea` into `main`.
+
 ## Still open
 
 1. [ ] You watch the train and the autumn day while they play. Does the smoke billow calmly? Do the leaves fall gently? Does the treetop sway smoothly? Does the land slide past at a calm pace?

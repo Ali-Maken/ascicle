@@ -1,6 +1,6 @@
 from ascicle import Scene, Stars
 from jupiter import make_jupiter
-from milky_way import add_milky_way
+from milky_way import make_milky_way
 from planet import make_planet
 from saturn import make_saturn
 from sun import make_sun
@@ -13,7 +13,7 @@ OCEANS = ".-~=wW%#@"
 def main():
     scene = Scene()
     scene.add(Stars(count=200, layer=-3))
-    add_milky_way(scene)
+    scene.add(make_milky_way())
     sun = make_sun(x=0, y=50)
     mercury = make_planet(size=6, colour="grey", sun=sun, letters=CRATERS)
     venus = make_planet(size=11, colour="pink", sun=sun, letters=CLOUDS)

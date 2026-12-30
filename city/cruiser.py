@@ -1,6 +1,6 @@
+import cruiser_drawings as drawings
 from ascicle import Ball, Group, Particles, Scene, Sprite
-from models import cruiser_drawings as drawings
-from models.cruiser_wheels import make_wheels
+from cruiser_wheels import make_wheels
 
 SILVER = [243, 250, 231]
 

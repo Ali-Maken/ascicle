@@ -9,6 +9,7 @@ class Place:
     scale: float = 1
     flipped: bool = False
     angle: float = 0
+    depth: float = 0
 
 
 def find_place(thing):
@@ -30,6 +31,7 @@ def place_inside(thing, outer_place):
         scale=outer_place.scale * (thing.scale * thing.nearness),
         flipped=outer_place.flipped != thing.flipped,
         angle=outer_place.angle + direction * thing.angle,
+        depth=outer_place.depth + thing.depth * outer_place.scale,
     )
 
 
@@ -57,6 +59,18 @@ def find_spot_of(other, thing):
 
     place, outer_place = find_place(other), find_outer_place(thing)
     return find_own_step(thing, place.x - outer_place.x, place.y - outer_place.y)
+
+
+def find_depth_of(other, thing):
+    are_in_the_same_group = thing.group is other.group
+    if are_in_the_same_group:
+        return other.depth
+
+    outer_place = find_outer_place(thing)
+    is_hidden = outer_place.scale == 0
+    if is_hidden:
+        return 0
+    return (find_place(other).depth - outer_place.depth) / outer_place.scale
 
 
 def find_own_step(thing, right, down):

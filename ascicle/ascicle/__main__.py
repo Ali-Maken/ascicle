@@ -3,6 +3,7 @@ import sys
 from ascicle import Scene
 from ascicle.greeting.black_hole import make_black_hole
 from ascicle.greeting.colour_chart import paint, print_colour_chart
+from ascicle.greeting.help_page import print_help_page
 
 FIRST_SCENE = """\
 from ascicle import Ball, Scene
@@ -16,11 +17,19 @@ scene.play()"""
 
 
 def main():
-    is_chart_wanted = sys.argv[1:] == ["colours"]
-    if is_chart_wanted:
+    command = " ".join(sys.argv[1:])
+    is_greeting_wanted = command == "" or command.startswith("--frame")
+    if is_greeting_wanted:
+        greet()
+    elif command == "colours":
         print_colour_chart()
-        return
+    elif command in ("help", "--help", "-h"):
+        print_help_page()
+    else:
+        sys.exit(f'There is no command called "{command}". See them all with: ascicle help')
 
+
+def greet():
     scene = Scene()
     scene.add(make_black_hole())
     print()
@@ -30,7 +39,7 @@ def main():
 def write_greeting():
     pale_blue = 110
     first_scene = "\n".join(paint(line, pale_blue) for line in FIRST_SCENE.splitlines())
-    colours_command = paint("python -m ascicle colours", pale_blue)
+    help_command = paint("ascicle help", pale_blue)
     return f"""
   Not even light can escape a black hole. These letters did.
 
@@ -38,8 +47,9 @@ def write_greeting():
 
 {first_scene}
 
-  See the colours:  {colours_command}
+  Colours, examples and more:  {help_command}
 """
 
 
-main()
+if __name__ == "__main__":
+    main()

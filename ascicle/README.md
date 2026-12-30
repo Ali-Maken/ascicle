@@ -10,6 +10,8 @@ Install it once, from this folder. After that it works from anywhere:
 python -m pip install -e .
 ```
 
+Then type `ascicle` for a greeting, and `ascicle help` for everything else.
+
 Save this as `my_scene.py` and run `python my_scene.py`:
 
 ```python
@@ -55,7 +57,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 | `flat` | `True` gives even light, for walls, windows and signs. Otherwise it looks round |
 | `glow` | How far light spreads around it and onto what is behind, for suns, lamps and headlights. Try 10 to 30 |
 | `grain` | How rough it looks, 0 to 1, for rock, trees and planets |
-| `lit_by` | The thing that lights it: `lit_by=sun`. Otherwise light comes from the upper left |
+| `lit_by` | The thing that lights it: `lit_by=sun`. When one circles the other, the light also comes from the front and from behind. Otherwise light comes from the upper left |
 | `letters` | Your own letters from dark to bright, for rough things, see below |
 | `outline` | A colour for a line around it: `outline="haze"`. Only for `Box` and `Polygon`, best on big, flat ones |
 
@@ -63,7 +65,7 @@ Press Ctrl+C to stop. Add `--frame 30` when you run it to print one still frame.
 
 ## Colour and brightness
 
-See every colour with `python -m ascicle colours`:
+See every colour with `ascicle colours`:
 
 - black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink
 - dark grey, dark brown, dark red, dark green, dark teal, dark blue, for night and shadows
@@ -230,10 +232,10 @@ Save it as `lamp.py`. `python lamp.py` shows only the lamp, on an empty screen. 
 - Let a part take `x`, `y`, `scale` and `layer`, as far as they make sense. Then it fits into any scene.
 - If a part needs a partner, add one to its preview: a planet needs a sun to light it.
 
-Does a second scene want the part? Move its file to the `models` folder beside this guide. Every scene can use what is in there:
+Does a second scene want the part? Move its file to the `shared` folder beside this guide. Every scene can use what is in there:
 
 ```
-from models.cruiser import make_cruiser
+from shared.moon import make_moon
 ```
 
 Pieces of a part are named after it, such as `cruiser_wheels.py`, and need no preview.
@@ -266,7 +268,7 @@ scene.play_small(columns=38, rows=14, below="Have a nice day.\nSee you tomorrow.
 - The mouse does nothing here. What you type while it plays is not lost: it lands in your prompt, or in the next `input()`. Ctrl+C ends only the animation, not the rest of the program.
 - When the output goes to a file, it holds one still picture.
 
-`python -m ascicle` is made this way.
+The greeting you see with `ascicle` is made this way.
 
 ## Particles
 
@@ -498,6 +500,15 @@ moon = Ball(width=4, height=4, lit_by=sun)
 moon.orbit(around=earth, width=24, height=10, seconds=5)
 scene.add(Stars(), sun, earth, moon)
 scene.play()
+```
+
+The planet is dark when it passes in front of the sun, because we then see its night side. Behind the sun, its whole face is bright.
+
+One sun for many planets is a loop:
+
+```
+for planet in [earth, mars, saturn]:
+    planet.lit_by = sun
 ```
 
 A ring such as Saturn's is many small balls, each with its own `start`. See `solar_system/saturn.py` beside this folder.

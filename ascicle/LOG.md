@@ -9,6 +9,35 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## A help command
+
+- Wanted: help that gets everyone unstuck in ten seconds, without repeating the greeting or `LEARN.md`.
+- Found: `python -m ascicle help` gave an ugly error. Improved: `ascicle help` shows the commands and where to read more, and a mistyped command gets one plain sentence.
+- The short `ascicle` command is new. The greeting now points only to the help, which points to the rest.
+- Not added: a cheat sheet, because it repeats `LEARN.md`. Later, maybe: `ascicle help orbit`, which shows one tool moving.
+
+## Shared parts are really shared
+
+- Found by the user: nobody could tell what belongs in `models`. It held the city's cruiser, in pieces, and its highway. Only the moon was used by two scenes.
+- Improved: it is now called `shared` and holds only the moon. The cruiser and highway live in `city/`, side by side, as the locomotive does in `train/`.
+
+## A real Milky Way
+
+- Found by the user: the Milky Way in the solar system was purple fog, not stars.
+- Improved: hundreds of tiny stars, crowded where the glow is bright, with dark dust along the middle and a brighter centre on the right.
+- Nothing was missing in the framework: `Canvas` holds the stars and `Drawn` the glow. One function gives both their shape.
+- The sun's halo is now made of dots and commas too, because a glow keeps the letters it shines on.
+- Faster than before, because it stands still and has no `glow` of its own.
+
+## Light from the front and from behind
+
+- Found by the user in their own first scene: a glowing moon circles a planet, and with the moon behind it, the planet's top stayed bright.
+- Missing: `lit_by` only knew left, right, up and down. Improved: `orbit` keeps how far in front or behind a thing is, and `lit_by` uses it. Authors write nothing new.
+- It also holds for a moon around a planet around a sun, inside groups that grow, and after `move_to` ends an orbit.
+- The judge let it in. Changed: only the solar system. Planets in front of the sun are darker, those behind it brighter. The other six scenes are the same, letter for letter, and all are just as fast.
+- Not added: one light for a whole scene, such as `scene.lit_by = sun`. The judge said no: it saves a few words, but brings hidden rules about which light wins. A loop does it, and the guide shows how.
+- `LEARN.md` now explains light.
+
 ## Everything is a thing with a place and a size
 
 - Wanted: a framework you can trust and predict, that starts from one idea and can be taught through its rules and tools.

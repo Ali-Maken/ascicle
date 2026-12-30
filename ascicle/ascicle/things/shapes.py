@@ -2,12 +2,12 @@ import copy
 import math
 
 from ascicle.picture.colours import check_colour
-from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, find_direction, light_from
+from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, find_direction, light_from, turn_light
 from ascicle.picture.point import SMOOTH_LETTERS
 from ascicle.things.corners import find_box_corners, find_polygon_size, is_inside
 from ascicle.things.mistakes import check_letters, check_polygon
 from ascicle.things.thing import Thing
-from ascicle.tools.place import find_place, turn_point
+from ascicle.tools.place import find_place
 
 
 class Shape(Thing):
@@ -43,7 +43,7 @@ class Shape(Thing):
 
     def facing_the_light(self, place):
         lit_shape = copy.copy(self)
-        lit_shape.light_direction = turn_point(*self.find_light_direction(place), -place.angle)
+        lit_shape.light_direction = turn_light(self.find_light_direction(place), -place.angle)
         return lit_shape
 
     def find_light_direction(self, place):
@@ -117,7 +117,7 @@ class Ring(RoundShape):
         return self.shade(bulge * right, bulge * down)
 
     def distance_from(self, x, y):
-        outer, inner = self.edges_towards(x, y)
+        _, inner = self.edges_towards(x, y)
         is_in_hole = inner > 1
         if is_in_hole:
             return math.hypot(x, y) * (inner - 1)

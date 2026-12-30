@@ -2,7 +2,7 @@ import math
 
 from ascicle.things.mistakes import check_not_zero
 from ascicle.tools.mistakes import check_numbers, check_time
-from ascicle.tools.place import find_own_direction, find_screen_direction, find_spot_of
+from ascicle.tools.place import find_depth_of, find_own_direction, find_screen_direction, find_spot_of
 
 
 def glide(thing, seconds, forever=False, **goals):
@@ -11,7 +11,7 @@ def glide(thing, seconds, forever=False, **goals):
     check_numbers(**goals)
     is_leaving_an_orbit = thing.nearness != 1 and ("x" in goals or "y" in goals)
     if is_leaving_an_orbit:
-        glide(thing, seconds, nearness=1)
+        glide(thing, seconds, nearness=1, depth=0)
     for name, goal in goals.items():
         stop(thing, name)
         is_at_once = seconds == 0
@@ -61,6 +61,7 @@ def orbit(thing, around, width, height, seconds, start):
     check_numbers(width=width, height=height, seconds=seconds, start=start)
     check_not_zero("seconds", seconds)
     thing.way_round = start
+    farthest_forward = math.sqrt(max(0, width**2 - height**2)) / 2
 
     def circle(thing, scene):
         thing.way_round += scene.pace * scene.seconds / seconds
@@ -72,8 +73,9 @@ def orbit(thing, around, width, height, seconds, start):
         thing.y = middle_y + height / 2 * way_forward
         thing.layer = middle_layer + (thing.y - middle_y) / 100
         thing.nearness = 1 + 0.3 * way_forward
+        thing.depth = find_depth_of(around, thing) + farthest_forward * way_forward
 
-    start_moving(thing, circle, "x", "y", "nearness")
+    start_moving(thing, circle, "x", "y", "nearness", "depth")
 
 
 def start_moving(thing, movement, *names):

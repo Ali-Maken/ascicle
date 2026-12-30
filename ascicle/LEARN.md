@@ -34,7 +34,9 @@ A thing's place is its middle. For a `Group` and a `Polygon`, it is the point `(
 
 **Look.** Shapes also take `colour`, `brightness` (0 to 1), `flat=True` for even light, `glow` for lamps (10 to 30 shines well), and `letters` with `grain` for rough things.
 
-**Colours.** black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink, haze, moonlight, fire, ocean, and some darker ones such as "dark green" and "midnight blue". `python -m ascicle colours` shows them all.
+**Light.** Light comes from the upper left. `planet.lit_by = sun` lights a shape from another thing instead, wherever that thing goes. When one of them circles the other with `orbit`, the light also comes from the front and from behind: with the sun behind it, a planet is dark with a faint edge. Give the sun a `glow`, so that it looks like a lamp. Each shape needs its own `lit_by`, also inside a group. Shapes with `flat=True` or `glow` ignore it, and nothing throws a shadow on anything else.
+
+**Colours.** black, grey, white, cream, brown, red, orange, yellow, green, teal, blue, navy, purple, pink, haze, moonlight, fire, ocean, and some darker ones such as "dark green" and "midnight blue". `ascicle colours` shows them all.
 
 ## Tools
 

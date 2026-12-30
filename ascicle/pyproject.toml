@@ -7,3 +7,6 @@ name = "ascicle"
 version = "0.1.0"
 description = "Make moving ASCII scenes in the terminal"
 requires-python = ">=3.14"
+
+[project.scripts]
+ascicle = "ascicle.__main__:main"
