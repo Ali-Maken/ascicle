@@ -3,11 +3,11 @@ import math
 import random
 from dataclasses import dataclass, replace
 
-from ascicle.picture.colours import check_colour
-from ascicle.picture.light import fade_towards_edge
-from ascicle.things.corners import find_box_corners
+from ascicle.things.colours import check_colour
+from ascicle.things.light import fade_towards_edge
 from ascicle.things.mistakes import check_letters, check_range, check_single_numbers
 from ascicle.things.thing import Thing
+from ascicle.tools.corners import find_box_corners
 from ascicle.tools.place import turn_point
 
 

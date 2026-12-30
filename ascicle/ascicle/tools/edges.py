@@ -1,6 +1,6 @@
 from typing import NamedTuple
 
-from ascicle.things.corners import find_edges
+from ascicle.tools.corners import find_edges
 from ascicle.tools.mistakes import check_has_ground, check_has_size
 from ascicle.tools.place import find_place, put_on_screen
 

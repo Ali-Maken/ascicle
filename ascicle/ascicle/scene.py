@@ -1,35 +1,15 @@
-import argparse
-import gc
 import math
-import time
 from dataclasses import replace
 
-from ascicle.picture.picture import draw_changed_parts, find_front_thing, picture_to_text, stack_drawings
-from ascicle.picture.view import View
+from ascicle.drawing.picture import draw_changed_parts, find_front_thing, picture_to_text, stack_drawings
+from ascicle.drawing.view import View
 from ascicle.terminal.mouse import Mouse
-from ascicle.terminal.screen import (
-    add_stop_hint,
-    check_terminal,
-    clear_last_lines,
-    clear_stop_hint,
-    full_screen,
-    has_input,
-    has_room,
-    has_terminal,
-    measure_window,
-    print_if_any,
-    print_picture_and_text,
-    read_input,
-    show_on_screen,
-    show_on_small_screen,
-    small_screen,
-)
-from ascicle.things.mistakes import check_not_zero, check_small_box
+from ascicle.terminal.playing import check_small_box, play_between_lines, play_in_window
+from ascicle.terminal.screen import measure_window
 from ascicle.things.particles import Particles
 from ascicle.things.thing import Group
+from ascicle.tools.mistakes import check_not_zero
 from ascicle.tools.place import find_own_step, find_place, find_visible_parts, find_with_groups, turn_point
-
-FRAME_TIME = 1 / 15
 
 
 class Scene(Group):
@@ -69,76 +49,16 @@ class Scene(Group):
         return math.sin((self.time - delay) / seconds * 2 * math.pi)
 
     def play(self):
-        frame_number = read_frame_number()
-        is_one_frame_wanted = frame_number is not None
-        if is_one_frame_wanted:
-            self.print_frame(frame_number)
-            return
-
-        self.rehearse()
-        check_terminal()
-        clean_memory_rarely()
-        with full_screen():
-            self.animate()
+        play_in_window(self)
 
     def play_small(self, columns, rows, seconds=None, below=""):
         check_small_box(columns, rows, seconds, below)
         self.fill_small_box(columns, rows)
-        frame_number = read_frame_number()
-        is_one_frame_wanted = frame_number is not None or not has_terminal()
-        if is_one_frame_wanted:
-            self.print_frame(frame_number or 1)
-            print_if_any(below)
-            return
-
-        self.rehearse()
-        text = below if seconds else add_stop_hint(below)
-        height = self.view.rows + len(text.splitlines())
-        if not has_room(self.view.columns, height):
-            print_picture_and_text(self.to_text(coloured=True), below)
-            return
-
-        self.animate_small(seconds or math.inf, text, height)
-        if has_room(self.view.columns, height):
-            clear_last_lines(height)
-            print_picture_and_text(self.to_text(coloured=True), below)
-        elif not seconds:
-            clear_stop_hint()
+        play_between_lines(self, seconds, below)
 
     def fill_small_box(self, columns, rows):
         window_columns, window_rows, letter_shape = measure_window()
         self.fill(min(columns, window_columns), min(rows, max(1, window_rows - 1)), letter_shape)
-
-    def rehearse(self):
-        self.move(FRAME_TIME)
-        self.to_text()
-
-    def print_frame(self, frame_number):
-        for _ in range(frame_number):
-            self.move(FRAME_TIME)
-        print(self.to_text())
-
-    def animate(self):
-        last_time = time.monotonic()
-        while True:
-            seconds = min(time.monotonic() - last_time, 0.1)
-            last_time = time.monotonic()
-            self.fit_window()
-            self.mouse.read(read_input(), self.view)
-            self.move(seconds)
-            show_on_screen(self.to_text(coloured=True))
-            time.sleep(max(0, last_time + FRAME_TIME - time.monotonic()))
-
-    def animate_small(self, seconds, text, height):
-        end = time.monotonic() + seconds
-        with small_screen(height):
-            while time.monotonic() < end and not has_input():
-                next_frame = time.monotonic() + FRAME_TIME
-                self.move(FRAME_TIME)
-                picture = self.to_text(coloured=True)
-                if has_room(self.view.columns, height):
-                    show_on_small_screen(picture, text, height)
-                time.sleep(max(0, next_frame - time.monotonic()))
 
     def fit_window(self):
         has_new_size = measure_window() != (self.view.columns, self.view.rows, self.view.letter_shape)
@@ -178,19 +98,9 @@ class Scene(Group):
         return picture_to_text(picture, self.view, coloured)
 
 
-def clean_memory_rarely():
-    gc.set_threshold(1_000_000)
-
-
 def come_back_inside(position, first, last):
     if position > last:
         return position - (last - first)
     if position < first:
         return position + (last - first)
     return position
-
-
-def read_frame_number():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--frame", type=int)
-    return parser.parse_args().frame

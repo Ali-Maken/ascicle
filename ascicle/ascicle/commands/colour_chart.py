@@ -1,4 +1,4 @@
-from ascicle.picture.colours import NAMED_COLOURS, find_steady_tone
+from ascicle.things.colours import NAMED_COLOURS, find_steady_tone
 
 
 def print_colour_chart():

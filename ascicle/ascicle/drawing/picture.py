@@ -2,9 +2,9 @@ import itertools
 from functools import lru_cache
 from typing import NamedTuple
 
-from ascicle.picture.colours import add_light, pick_colour, red_green_blue
-from ascicle.picture.drawing import draw_thing
-from ascicle.picture.point import NOTHING, PARTS, Point
+from ascicle.drawing.drawing import draw_thing
+from ascicle.drawing.point import NOTHING, PARTS, Point
+from ascicle.things.colours import add_light, pick_colour, red_green_blue
 from ascicle.things.shapes import Shape
 
 

@@ -2,8 +2,8 @@ import math
 from functools import lru_cache
 
 from ascicle import Drawn, Scene
-from ascicle.greeting.bent_light import find_glowing_gas
-from ascicle.greeting.gas import Gas
+from ascicle.commands.bent_light import find_glowing_gas
+from ascicle.commands.gas import Gas
 
 LEANING = math.radians(-10)
 UNITS_PER_STEP = 4.4

@@ -4,6 +4,7 @@ from functools import lru_cache
 
 from ascicle.tools.place import turn_point
 
+SMOOTH_LETTERS = ".:-=+*#%@"
 UPPER_LEFT = (-0.4, -0.3, 0.45)
 FROM_THE_FRONT = (0, 0, 0.45)
 

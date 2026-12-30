@@ -1,7 +1,6 @@
 import math
 
-from ascicle.things.mistakes import check_not_zero
-from ascicle.tools.mistakes import check_numbers, check_time
+from ascicle.tools.mistakes import check_not_zero, check_numbers, check_time
 from ascicle.tools.place import find_depth_of, find_own_direction, find_screen_direction, find_spot_of
 
 

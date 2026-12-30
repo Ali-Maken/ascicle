@@ -2,7 +2,7 @@ import math
 import random
 from typing import NamedTuple
 
-from ascicle.greeting.bent_light import DISC_END, DISC_START
+from ascicle.commands.bent_light import DISC_END, DISC_START
 
 RINGS = 46
 PLACES = 360

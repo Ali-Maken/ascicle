@@ -4,8 +4,8 @@ from ascicle.things.mistakes import (
     check_is_new,
     check_is_not_a_scene,
     check_is_not_around,
-    check_thing,
 )
+from ascicle.tools.mistakes import check_thing
 from ascicle.tools.place import find_with_groups, place_inside
 from ascicle.tools.tools import Tools
 

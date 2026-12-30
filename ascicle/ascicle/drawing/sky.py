@@ -2,8 +2,8 @@ import itertools
 import math
 import random
 
-from ascicle.picture.colours import blend_colours, find_colours, pick_colour
-from ascicle.picture.point import Point, fill_cell
+from ascicle.drawing.point import Point, fill_cell
+from ascicle.things.colours import blend_colours, find_colours, pick_colour
 from ascicle.tools.place import put_on_screen
 
 

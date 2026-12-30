@@ -1,5 +1,5 @@
-from ascicle.picture.colours import find_colours
-from ascicle.picture.point import Point, fill_cell
+from ascicle.drawing.point import Point, fill_cell
+from ascicle.things.colours import find_colours
 
 
 def draw_outline(shape, points, view):

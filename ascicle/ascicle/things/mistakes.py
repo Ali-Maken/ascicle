@@ -1,16 +1,5 @@
-import inspect
 import unicodedata
 from functools import lru_cache
-
-
-def check_thing(thing, thing_type, tool="add()"):
-    if isinstance(thing, thing_type):
-        return
-    if thing is None:
-        raise TypeError(f"{tool} was given None. Does the function that makes your thing end with return?")
-    if inspect.isclass(thing):
-        raise TypeError(f"{tool} needs a thing. Write {thing.__name__}() with brackets, not {thing.__name__}.")
-    raise TypeError(f"{tool} needs a thing, such as Ball() or Box(), not {thing!r}.")
 
 
 def check_is_not_a_scene(thing):
@@ -58,25 +47,6 @@ def check_single_numbers(**settings):
         is_range = isinstance(value, (tuple, list))
         if is_range:
             raise TypeError(f"{name} takes one number, not a range such as {value}.")
-
-
-def check_not_zero(name, value):
-    if value == 0:
-        raise ValueError(f"{name} cannot be 0.")
-
-
-def check_small_box(columns, rows, seconds, below):
-    for name, value in {"columns": columns, "rows": rows}.items():
-        is_usable = isinstance(value, int) and value >= 1
-        if not is_usable:
-            raise ValueError(f"play_small needs {name} as a whole number of 1 or more, not {value!r}.")
-
-    is_usable_time = isinstance(seconds, (int, float)) and seconds > 0
-    if seconds is not None and not is_usable_time:
-        raise ValueError(f"play_small needs seconds as a number above 0, not {seconds!r}.")
-
-    if not isinstance(below, str):
-        raise TypeError('below must be words in quotes, such as "Good evening.". Use \\n to start a new line.')
 
 
 def check_light(light):

@@ -1,7 +1,8 @@
 from typing import NamedTuple
 
+from ascicle.things.light import SMOOTH_LETTERS
+
 PARTS = "top", "middle", "bottom"
-SMOOTH_LETTERS = ".:-=+*#%@"
 
 
 class Point(NamedTuple):

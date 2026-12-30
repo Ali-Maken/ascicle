@@ -196,12 +196,12 @@ Play one part:      python ../city/cruiser.py
 
 ```
 ascicle/            The framework
-  scene.py          Scene: adding things, timing, playing
-  things/           What you add: shapes, groups, particles, text, canvas
-  tools/            What you can do to every thing: place, turn, resize and move it
-  picture/          How it becomes characters: light, colours, drawing
-  terminal/         Screen and mouse
-  greeting/         What `ascicle` shows: the black hole, the colours and the help
+  scene.py          What is a scene? Its things, its time and its size
+  things/           What can I add? Shapes, groups, particles and text, with their colour and light
+  tools/            What can I tell a thing to do? Place, turn, resize and move it
+  drawing/          How do things become letters?
+  terminal/         How does it play? The window, the keys and the mouse
+  commands/         What can I type? `ascicle`, `ascicle colours` and `ascicle help`
 shared/             Parts that two or more scenes use, such as the moon. Not part of the framework
 LEARN.md            The one page to start with: rules, things and tools
 README.md           Guide: how to use it
@@ -217,6 +217,13 @@ Scenes live beside this folder, one folder each: `city/`, `solar_system/`, `coff
 
 A part starts in its scene's folder. It moves to `shared/` when a second scene wants it. The framework never uses `shared/`.
 
+The folders inside the framework follow four rules:
+
+1. **A folder answers one question**, and its name is the answer.
+2. **A folder only uses the ones below it:** `scene.py`, then `drawing/`, then `things/`, then `tools/`. `terminal/` only uses `tools/`. So you can read `tools/` first and never need the rest to understand it.
+3. **What two folders need lives in the lower one.** Colours are in `things/`, because things have them and `drawing/` only shows them. Places and corners are in `tools/`, because moving starts there.
+4. **Nothing uses `commands/`.** Take it away, and every scene still plays.
+
 Files are kept in balance: a folder holds a few related files, never just one, and never a long unsorted list.
 
 ## Code Style
@@ -229,7 +236,7 @@ One rule bends: "no mutated arguments". Things in a scene move, so a function gi
 
 Ascicle stays general however many scenes are made with it.
 
-1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `shared`. The one exception is the black hole in `greeting/`, because `ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
+1. **Scene code stays in the scene.** Nothing about one scene, such as fish, towers or bikes, goes inside `ascicle`. Behaviour for one scene stays in that scene's folder, and parts that scenes share go in `shared`. The one exception is the black hole in `commands/`, because `ascicle` can only show what is inside the framework. Nothing else in the framework uses it.
 2. **Give tools, not results.** The framework does only its own job: drawing, light, colour, layers, time, movement, particles and the mouse. When scenes need the same thing, that alone is no reason to add it. First ask what they are missing, then add the smallest general tool that lets each scene make it itself. A ready-made tool may join if it is general and spares a beginner something hard, such as maths. If the tools already there are enough, add nothing and show how in the guide.
 3. **A tool works on every thing, or it says why not.** `Thing` itself stays small: place, size, layer, clicking and `every_frame`. The tools live in `tools/` and know no shapes. Each kind of thing only tells its outline, and every tool works from that.
 

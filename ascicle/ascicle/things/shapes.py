@@ -1,12 +1,11 @@
 import copy
 import math
 
-from ascicle.picture.colours import check_colour
-from ascicle.picture.light import FROM_THE_FRONT, UPPER_LEFT, find_direction, light_from, turn_light
-from ascicle.picture.point import SMOOTH_LETTERS
-from ascicle.things.corners import find_box_corners, find_polygon_size, is_inside
+from ascicle.things.colours import check_colour
+from ascicle.things.light import FROM_THE_FRONT, SMOOTH_LETTERS, UPPER_LEFT, find_direction, light_from, turn_light
 from ascicle.things.mistakes import check_letters, check_polygon
 from ascicle.things.thing import Thing
+from ascicle.tools.corners import find_box_corners, find_polygon_size, is_inside
 from ascicle.tools.place import find_place
 
 

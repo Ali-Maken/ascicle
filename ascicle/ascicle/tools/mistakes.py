@@ -1,4 +1,21 @@
+import inspect
+
 from ascicle.tools.place import find_whole
+
+
+def check_thing(thing, thing_type, tool="add()"):
+    if isinstance(thing, thing_type):
+        return
+    if thing is None:
+        raise TypeError(f"{tool} was given None. Does the function that makes your thing end with return?")
+    if inspect.isclass(thing):
+        raise TypeError(f"{tool} needs a thing. Write {thing.__name__}() with brackets, not {thing.__name__}.")
+    raise TypeError(f"{tool} needs a thing, such as Ball() or Box(), not {thing!r}.")
+
+
+def check_not_zero(name, value):
+    if value == 0:
+        raise ValueError(f"{name} cannot be 0.")
 
 
 def check_numbers(**settings):

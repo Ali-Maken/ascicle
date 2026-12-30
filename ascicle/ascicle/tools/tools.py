@@ -1,4 +1,3 @@
-from ascicle.things.mistakes import check_thing
 from ascicle.tools.edges import find_outer_edges, find_standing_height
 from ascicle.tools.mistakes import (
     check_are_together,
@@ -8,6 +7,7 @@ from ascicle.tools.mistakes import (
     check_numbers,
     check_scale,
     check_shift,
+    check_thing,
 )
 from ascicle.tools.movements import find_start, glide, orbit, slide
 from ascicle.tools.place import find_outer_place, find_own_step, find_place, find_spot_of

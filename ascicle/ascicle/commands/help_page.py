@@ -1,4 +1,4 @@
-from ascicle.greeting.colour_chart import paint
+from ascicle.commands.colour_chart import paint
 
 COMMANDS = {
     "ascicle": "a black hole, and your first scene",

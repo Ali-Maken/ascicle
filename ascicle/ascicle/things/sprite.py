@@ -1,4 +1,4 @@
-from ascicle.picture.colours import check_colour
+from ascicle.things.colours import check_colour
 from ascicle.things.mistakes import check_sprite
 from ascicle.things.thing import Thing
 

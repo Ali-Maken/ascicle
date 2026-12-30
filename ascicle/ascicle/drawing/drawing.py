@@ -1,13 +1,13 @@
 import math
 
-from ascicle.picture.colours import find_colours
-from ascicle.picture.light import fade_towards_edge, roughness
-from ascicle.picture.outline import draw_outline
-from ascicle.picture.point import SMOOTH_LETTERS, Point, fill_cell
-from ascicle.picture.sky import draw_backdrop, draw_stars
-from ascicle.picture.turning import find_size_when_turned, turn_back, turn_corners
-from ascicle.picture.writing import draw_sprite, draw_text
+from ascicle.drawing.outline import draw_outline
+from ascicle.drawing.point import Point, fill_cell
+from ascicle.drawing.sky import draw_backdrop, draw_stars
+from ascicle.drawing.turning import find_size_when_turned, turn_back, turn_corners
+from ascicle.drawing.writing import draw_sprite, draw_text
 from ascicle.things.canvas import Text
+from ascicle.things.colours import find_colours
+from ascicle.things.light import SMOOTH_LETTERS, fade_towards_edge, roughness
 from ascicle.things.mistakes import check_letters, check_light
 from ascicle.things.particles import Particles
 from ascicle.things.shapes import Box, Drawn, Polygon, Shape, StraightShape

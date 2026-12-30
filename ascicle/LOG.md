@@ -9,6 +9,15 @@ Newest first. Each task lists what we found, what we improved, and what comes ne
 - A faint line shows above some bright edges against the sky.
 - Ideas that still need the judge: a see-through shape, `grain` that moves along cheaply.
 
+## Folders that only use what is below them
+
+- Found: `things`, `picture` and `tools` needed each other in a circle, so none could be understood alone. The cause: what they share was scattered over all three.
+- Improved: what two folders need lives in the lower one. Colours and light moved to `things`, corners to `tools`. The four rules are in `SPEC.md`.
+- Improved: `scene.py` only holds the scene. Playing it moved to `terminal/playing.py`.
+- Renamed: `picture` is now `drawing`, and `greeting` is now `commands`, because it also holds the colours and the help.
+- Tried and dropped: folders called `basics`, `maths` and `engine`. The names said nothing, and no such folder was needed.
+- Checked: every scene is the same, letter for letter, and so are all messages.
+
 ## A help command
 
 - Wanted: help that gets everyone unstuck in ten seconds, without repeating the greeting or `LEARN.md`.

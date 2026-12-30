@@ -1,6 +1,6 @@
-from ascicle.picture.light import light_from_upper_left
 from ascicle.scene import Scene
 from ascicle.things.canvas import Canvas, Text
+from ascicle.things.light import light_from_upper_left
 from ascicle.things.particles import Particles
 from ascicle.things.shapes import Ball, Box, Drawn, Polygon, Ring
 from ascicle.things.sky import Backdrop, Stars
